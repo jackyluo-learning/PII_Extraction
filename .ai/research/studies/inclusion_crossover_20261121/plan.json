@@ -82,13 +82,14 @@
           "description": "Per methodology.md phase checkpoint protocol",
           "status": "done"
         }
-      ]
+      ],
+      "checkpoint_sha": "6ebd576"
     },
     {
       "id": "phase-2",
       "name": "Pilot: training, gates, repro, H3 pre-check",
       "kind": "pilot",
-      "status": "backlog",
+      "status": "doing",
       "blocked_reason": null,
       "tasks": [
         {
@@ -97,7 +98,7 @@
           "description": "7-task array, 4 concurrent",
           "prediction": "Each fine-tune ~0.2-0.3 A100-h; held-in PII loss near zero, held-out loss unchanged vs E3b; shuffle hash equal for M1_s/M2_s and different across s",
           "falsification": "Loss gate fails, NaN, or shuffle-hash assertion fails",
-          "status": "backlog",
+          "status": "doing",
           "arms": [
             "M1",
             "M2"

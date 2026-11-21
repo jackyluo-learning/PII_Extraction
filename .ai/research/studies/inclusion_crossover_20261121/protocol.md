@@ -89,7 +89,7 @@ Confirmed in the design (2026-11-21), copied here, fixed in advance:
 
 ## 5. Commands
 
-All commands run from a clean worktree checked out at the pinned code commit `<PIN>` (the commit
+All commands run from a clean worktree checked out at the pinned code commit `6ebd576` (the commit
 that closes the harness phase), on Cheaha, with `module load Python/3.11.5-GCCcore-13.2.0` and the
 E3b `.venv` (pip-freeze hash `b7516b82…`).
 
