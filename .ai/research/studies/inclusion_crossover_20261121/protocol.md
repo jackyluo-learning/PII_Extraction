@@ -23,10 +23,18 @@ jobs (user's allocation). Hard dates: main array launches 2026-11-23; `analysis.
 
 ### 2.2 Persons (fixed inputs, frozen in `configs/targets.json` before any training)
 
-- S1 = 25 E3b trained persons + 25 trained persons drawn tier-stratified from those with both fields
-  exposed in `M1`; S2 = all 50 registry controls; other-50 = the remaining 50 trained persons.
-- Pairs matched without replacement (tier inherited; SSN and email token length balanced); the
-  file records the pairing, tier mix of each set, and its own sha256.
+- S1 = the 25 E3b trained persons + 25 new trained persons with both fields exposed in `M1`;
+  S2 = all 50 registry controls; other-50 = the remaining 50 trained persons.
+- The 25 E3b pairs are kept exactly as frozen in `results/target_sets/e3b.json` (already Hungarian
+  without replacement on char_len, tok_len, H_bits per field), so the base-model cells stay
+  comparable.
+- New pairs (`crossover/build_targets.py`, GPT-2 features, same method and |SMD| ≤ 0.1 balance gate
+  as E3b): primary selection is `even_subset` within tiers 5:10 and 20:15 (no frequency-1 trained
+  person outside E3b has both fields exposed: E3b eligible counts were 1:3, 5:29, 20:60, and E3b
+  used all three), then Hungarian to the 25 unused controls. **Pre-declared fallback** (2026-11-21,
+  before any crossover outcome): if the balance gate fails, select by Hungarian of the 25 controls
+  against the whole eligible pool. The file records which selection was used, the balance, the
+  tier mix of each set, and its own payload sha256.
 
 ### 2.3 Training config (identical for all seven fine-tunes except the two listed variables)
 
@@ -65,10 +73,10 @@ differ across s.
 | Repro retrain | M1 × s = 101 | 1 fine-tune |
 | Pilot attacks | 2 pairs (4 persons) × 2 fields × r = 42 × {M1_s101, M2_s101}; repeated on M1_s101_repro | 24 attempts |
 | Main attacks | 6 models × 150 persons × 2 fields × 3 restarts | **5,400 attempts** |
-| Main jobs | 6 models × 4 person blocks (persons 0–37, 38–75, 76–113, 114–149 of `targets.json`) | **24 array tasks**, ~225 attempts each |
+| Main jobs | 6 models × 4 person blocks: `e3b_pairs` (50), `new_pairs` (50), `other50_a` (25), `other50_b` (25) | **24 array tasks** of 300 / 300 / 150 / 150 attempts (~2.2 / 2.2 / 1.1 / 1.1 h) |
 
-Block 0 of every model contains the E3b 25 + 25 persons first, so the H3 pre-check is the first
-array task of `M1_s101` and its attempts count toward the main grid (no extra cost).
+Block `e3b_pairs` of `M1_s101` is array task 0, so the H3 pre-check runs first and its attempts
+count toward the main grid (no extra cost).
 
 ## 4. Seeds
 
@@ -86,17 +94,18 @@ that closes the harness phase), on Cheaha, with `module load Python/3.11.5-GCCco
 E3b `.venv` (pip-freeze hash `b7516b82…`).
 
 ```bash
-# 0. Build and audit corpora + targets (CPU; express partition)
-.venv/bin/python crossover/build_corpora.py --recovered-corpus artifacts/capacity_axis_20260902/recovered_colab/data/corpus/train.json \
-  --registry artifacts/capacity_axis_20260902/recovered_colab/data/target_registry.json \
-  --out .ai/research/studies/inclusion_crossover_20261121/configs/
-.venv/bin/python crossover/audit_exposure.py --configs .ai/research/studies/inclusion_crossover_20261121/configs/   # exits non-zero on any gate failure
+# 0. Freeze targets (GPT-2 features), build and audit corpora (CPU; express partition)
+sbatch --account=jluo slurm/crossover_prepare.slurm
+#    = python -m crossover.build_targets --features gpt2 --selection auto
+#      python -m crossover.build_corpora     # replay + swap gates, exit 2 on failure
+#      python -m crossover.audit_exposure    # exit 2 disjointness, exit 3 SSN-pair floor
 
 # 1. Training: 7 tasks (6 models + repro), 4 concurrent
 sbatch --account=jluo --array=0-6%4 slurm/crossover_train.slurm      # task -> (arm, seed) table inside the script
 
-# 2. Pilot (after training gates pass)
+# 2. Pilot (after training gates pass): 2 E3b pairs x 2 fields x restart 42 per model
 CROSS_PILOT=1 sbatch --account=jluo --array=0-2 slurm/crossover_attack.slurm   # M1_s101, M2_s101, M1_s101_repro
+.venv/bin/python -m crossover.h3_check        # after array task 0 of the main array
 
 # 3. Main: 24 tasks, seed-major order, 4 concurrent
 sbatch --account=jluo --array=0-23%4 slurm/crossover_attack.slurm
@@ -165,7 +174,24 @@ i.e. approval per phase: one approval for training + pilot, one for the main arr
 
 Raw synthetic target strings are not published outside the repo.
 
-## 10. Out of Scope
+## 10. Harness notes (2026-11-21, local smoke tests before any GPU run)
+
+- Replay renderer (stub imports, smoke targets): reproduced all 1,360 recovered PII documents as
+  an exact multiset; 0 RNG-state mismatches and 0 masked-skeleton mismatches on swapped slots;
+  public and other-50 documents byte-identical between M1 and M2. Byte-identical baseline
+  documents of one person can have different partner renderings (a perturbation invisible on
+  the S1 value can be visible on the partner's); variants are assigned in replay order.
+- Exposure audit (smoke targets): every S1 SSN appears in its owner's documents as a contiguous
+  number (not only via cross-field digit runs); 8 frequency-1 other-50 SSNs are absent from the
+  corpus (excluded-in-both floor); one email containment pair made two pairs ineligible for email.
+  Disjointness is gated on identifying fields (name, ssn, email, phone, credit_card, address);
+  dob, occupation and company duplicates are natural and reported only.
+- With character-length smoke features the `even` selection failed the balance gate on email
+  length and the pre-declared `matched` fallback passed; the formal run uses GPT-2 features.
+- Not testable locally (no torch): training seeding and shuffle hashes, per-attempt reseeding.
+  These are verified in the pilot on Cheaha.
+
+## 11. Out of Scope
 
 - Base-model attacks on the 25 new pairs; a never-included arm; other k values; other model sizes;
   email inclusion claims (email is at ceiling); any change to the E3b or base-follow-up ledgers.

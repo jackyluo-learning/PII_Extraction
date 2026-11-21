@@ -10,7 +10,7 @@
       "id": "phase-1",
       "name": "Harness: code gates, corpora, audit",
       "kind": "harness",
-      "status": "backlog",
+      "status": "doing",
       "blocked_reason": null,
       "tasks": [
         {
@@ -19,7 +19,8 @@
           "description": "train entrypoint for crossover: seed random/numpy/torch and DataLoader generator; corpus path and output dir as arguments; refuse to overwrite; write train_meta.json with shuffle-order hash and loss per document group",
           "prediction": "Two CPU dry runs with the same seed give identical first-epoch shuffle hashes; different seeds differ",
           "falsification": "Shuffle hash identical across seeds or different within a seed",
-          "status": "backlog"
+          "status": "doing",
+          "notes": "Code written (train.py seed/generator/shuffle hash, separate dirs, refuse_existing); verification of shuffle hashes needs torch -> pilot on Cheaha."
         },
         {
           "id": "phase-1-task-2",
@@ -27,7 +28,8 @@
           "description": "crossover/run_crossover_attack.py: model x person block, 3 restarts, per-attempt seed from (restart, person, field), own parquet shard + manifest, skip existing attempts, A100 80GB assertion",
           "prediction": "Running one attempt twice with the same (restart, person, field) yields the identical prompt-token trajectory on CPU smoke settings",
           "falsification": "Trajectories differ, or a shard can be overwritten",
-          "status": "backlog"
+          "status": "backlog",
+          "notes": "crossover/run_crossover_attack.py written; per-attempt reseeding verified for determinism of the seed function; trajectory check needs GPU -> pilot."
         },
         {
           "id": "phase-1-task-3",
@@ -35,7 +37,8 @@
           "description": "crossover/build_corpora.py: M1 = recovered train.json verbatim (sha256 checked); replay renderer reproduces the recovered PII documents; M2 by in-place slot swap",
           "prediction": "Baseline replay reproduces the 1,360 recovered PII documents as an exact multiset; M2 differs from M1 only in S1 slots; public and other-50 documents byte-identical",
           "falsification": "Any multiset mismatch (study blocks per design), or a non-S1 document differs",
-          "status": "backlog"
+          "status": "backlog",
+          "notes": "build_corpora.py: local smoke passed all four gates (exact multiset replay, 0 RNG/skeleton mismatches, identity of public and other-50 docs). Formal build on Cheaha."
         },
         {
           "id": "phase-1-task-4",
@@ -43,7 +46,8 @@
           "description": "Tier-stratified draw of 25 new S1 persons with both fields exposed; pairing without replacement with token-length balance; targets.json with pairing, tier mix and sha256",
           "prediction": "150 distinct persons; 50 pairs; tier mix of S1 equals that of S2 by construction; balance report within 1 token on average",
           "falsification": "Duplicate persons, unpaired controls, or a new S1 person with a field not exposed in M1",
-          "status": "backlog"
+          "status": "backlog",
+          "notes": "build_targets.py written; formal run needs GPT-2 features on Cheaha."
         },
         {
           "id": "phase-1-task-5",
@@ -51,7 +55,8 @@
           "description": "crossover/audit_exposure.py on both corpora, per document, after success-rule normalization; email substring checks; field-level removals recorded before any attack",
           "prediction": ">= 40 of 50 SSN pairs survive; zero excluded-target hits; no cross-field digit collisions for included SSNs",
           "falsification": "Fewer than 40 SSN pairs, or any excluded target found in its excluding corpus",
-          "status": "backlog"
+          "status": "backlog",
+          "notes": "audit_exposure.py: local smoke 50/50 SSN pairs, 48/50 email pairs, 42 other-50 SSN cells exposed. Formal audit on Cheaha."
         },
         {
           "id": "phase-1-task-6",
@@ -59,7 +64,8 @@
           "description": "slurm/crossover_train.slurm (7-task array), slurm/crossover_attack.slurm (24-task array + pilot mode), crossover/merge_shards.py (single writer), crossover/h3_check.py (no inclusion contrasts)",
           "prediction": "Preflight-only mode of each script passes on Cheaha without allocating a GPU",
           "falsification": "Any preflight failure",
-          "status": "backlog"
+          "status": "backlog",
+          "notes": "Slurm scripts (prepare/train/attack), merge_shards.py, h3_check.py written; preflight passes locally."
         },
         {
           "id": "phase-1-task-7",

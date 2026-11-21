@@ -563,4 +563,10 @@ Design verification by the five domain reviewers, 2026-11-21. All five returned 
 | Baselines | CONCERNS | c1 per seed beside +4.0 as retrain variation; DiD and τ_mod only on E3b 25 pairs, recomputed with new fine-tuned cells; base run on new pairs out of scope; "equal budget" defined; priority phrasing removed | Related-work claims about Even, Cooper and Zhang wait for full-text reads |
 
 ## Deviations
-None at design time.
+- **2026-11-21, before any run (harness):** (a) the 25 E3b pairs are kept exactly as frozen in
+  `results/target_sets/e3b.json`, which already satisfies "matched without replacement"; they are not
+  re-paired. (b) The 25 new S1 persons cannot be tier-stratified like E3b because no frequency-1
+  trained person outside E3b has both fields exposed; quotas are 5:10 and 20:15, with a pre-declared
+  matched-selection fallback if the E3b balance gate fails (protocol §2.2). (c) Nine-field
+  disjointness is gated on the six identifying fields; dob, occupation and company duplicates are
+  reported only.
