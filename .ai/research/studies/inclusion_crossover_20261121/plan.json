@@ -108,7 +108,8 @@
             202,
             303
           ],
-          "est_accelerator_hours": 2.1
+          "est_accelerator_hours": 2.1,
+          "notes": "Launch attempt 1 (array 41490187 at 6ebd576): tasks 0-5 failed before Python started (bash 'set -u' on an empty array in crossover_train.slurm); task 6 (repro) was running and was cancelled with the array so all seven train from one pin. No checkpoint or manifest was written. Fixed the expansion; new pin recorded below."
         },
         {
           "id": "phase-2-task-2",

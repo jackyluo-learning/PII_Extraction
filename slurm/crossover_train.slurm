@@ -24,4 +24,4 @@ snap="$HF_HOME/hub/models--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd
 echo "[xover-train] task=$i arm=${ARMS[$i]} seed=${SEEDS[$i]} repro=${REPRO[$i]} job=$SLURM_JOB_ID"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 .venv/bin/python -m crossover.train_crossover --arm "${ARMS[$i]}" --seed "${SEEDS[$i]}" \
-  --base-snapshot "$snap" "${extra[@]}"
+  --base-snapshot "$snap" ${extra[@]+"${extra[@]}"}
