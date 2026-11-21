@@ -89,7 +89,7 @@
       "id": "phase-2",
       "name": "Pilot: training, gates, repro, H3 pre-check",
       "kind": "pilot",
-      "status": "doing",
+      "status": "blocked",
       "blocked_reason": null,
       "tasks": [
         {
@@ -126,7 +126,7 @@
           "description": "2 pairs x 2 fields x restart 42 on M1_s101, M2_s101 and M1_s101_repro",
           "prediction": "All 24 attempts complete with logged prompts; ~20-30 s per attempt; included targets stop earlier than excluded",
           "falsification": "Crash, missing prompt logs, or > 60 s per attempt",
-          "status": "doing",
+          "status": "done",
           "arms": [
             "M1",
             "M2"
@@ -135,7 +135,12 @@
             101
           ],
           "est_accelerator_hours": 0.2,
-          "notes": "Pilot array 41490450 (M1_s101, M2_s101, M1_s101_repro) submitted at 4d6f29b."
+          "notes": "Pilot array 41490450 (M1_s101, M2_s101, M1_s101_repro) submitted at 4d6f29b. | Array 41490450 COMPLETED (4:24-5:16 wall each). 24/24 attempts with non-empty logged prompts. Mean 17.5-22.0 s per attempt (max 48.8 s): the 20-30 s and <60 s predictions held. 'Included targets stop earlier than excluded' did not hold as a pattern at pilot n: mean steps to first success (M1_s101 + M2_s101) email trained 37.5 vs control 35.0, SSN trained 100 (3 successes) vs control 130; n=4 per cell, descriptive only. Raw successes: M1_s101 8/8, M2_s101 7/8 (Alexander Bradley SSN, trained in M2, missed), M1_s101_repro 8/8.",
+          "run_ids": [
+            "inclusion_crossover_20261121__7ee6e9e0__s101",
+            "inclusion_crossover_20261121__7ab418f2__s101",
+            "inclusion_crossover_20261121__8de81dee__s101"
+          ]
         },
         {
           "id": "phase-2-task-3",
@@ -143,7 +148,8 @@
           "description": "Compare M1_s101_repro with M1_s101",
           "prediction": "Held-in loss within 2% relative; pilot success rates inside a binomial band",
           "falsification": "Outside tolerance -> unpinned variation; block",
-          "status": "backlog"
+          "status": "blocked",
+          "blocked_reason": "Repro drift measured at 0 (identical weights; 8/8 identical attempt outputs). Waiting for the user to confirm the tolerance before judging pass/fail."
         },
         {
           "id": "phase-2-task-4",

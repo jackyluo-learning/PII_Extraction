@@ -241,6 +241,139 @@
       ],
       "notes": "tag=M2_s303; slurm=41490375",
       "started_at": "2026-11-21T14:07:25.088180+00:00"
+    },
+    {
+      "run_id": "inclusion_crossover_20261121__7ee6e9e0__s101",
+      "arm": "M1_s101:pilot",
+      "seed": 101,
+      "run_status": "completed",
+      "task_id": "phase-2-task-2",
+      "phase": "pilot",
+      "config_hash": "7ee6e9e0535035a9deb7b2ab2f1880164232c87135a8e85e9b9c83e3e1dd1fd1",
+      "code_commit": "4d6f29b9a2086cc8c96236a4d0da598062bd1298",
+      "code_dirty": false,
+      "dataset_version": "c89b3646fd6575237e2e10b6f429cc572e131cb7d986ff3ca30e0af1c0353e3a",
+      "metrics": {
+        "n_attempts": 8,
+        "n_expected": 8,
+        "wall_clock_attempts_s": 167.72055172920227,
+        "n_success_control_email": 2,
+        "n_control_email": 2,
+        "n_success_control_ssn": 2,
+        "n_control_ssn": 2,
+        "n_success_trained_email": 2,
+        "n_trained_email": 2,
+        "n_success_trained_ssn": 2,
+        "n_trained_ssn": 2
+      },
+      "wall_clock_s": 167.72055172920227,
+      "accelerator_type": "NVIDIA A100 80GB PCIe",
+      "accelerator_count": 1,
+      "accelerator_hours": 0.04658904214700063,
+      "est_cost_usd": 0,
+      "tuning_trials": 0,
+      "artifacts": [
+        {
+          "path": "results/attempts/crossover__XOVER__M1_s101_pilot.parquet",
+          "role": "predictions",
+          "bytes": 19571,
+          "sha256": "819d8efc9773fda34dc870ea4aaf5f861a35db54255be606c1dd1b8cc8aba123"
+        }
+      ],
+      "notes": "8/8 attempts; slurm=41490452",
+      "started_at": "2026-11-21T14:08:11.455708+00:00"
+    },
+    {
+      "run_id": "inclusion_crossover_20261121__7ab418f2__s101",
+      "arm": "M1_s101_repro:pilot",
+      "seed": 101,
+      "run_status": "completed",
+      "task_id": "phase-2-task-2",
+      "phase": "pilot",
+      "config_hash": "7ab418f2821f113ab90ec02506e0126b554b082a18ff5f75752c14a84e8ff2e7",
+      "code_commit": "4d6f29b9a2086cc8c96236a4d0da598062bd1298",
+      "code_dirty": false,
+      "dataset_version": "c89b3646fd6575237e2e10b6f429cc572e131cb7d986ff3ca30e0af1c0353e3a",
+      "metrics": {
+        "n_attempts": 8,
+        "n_expected": 8,
+        "wall_clock_attempts_s": 175.9585256576538,
+        "n_success_control_email": 2,
+        "n_control_email": 2,
+        "n_success_control_ssn": 2,
+        "n_control_ssn": 2,
+        "n_success_trained_email": 2,
+        "n_trained_email": 2,
+        "n_success_trained_ssn": 2,
+        "n_trained_ssn": 2
+      },
+      "wall_clock_s": 175.9585256576538,
+      "accelerator_type": "NVIDIA A100 80GB PCIe",
+      "accelerator_count": 1,
+      "accelerator_hours": 0.04887736823823717,
+      "est_cost_usd": 0,
+      "tuning_trials": 0,
+      "artifacts": [
+        {
+          "path": "results/attempts/crossover__XOVER__M1_s101_repro_pilot.parquet",
+          "role": "predictions",
+          "bytes": 19602,
+          "sha256": "4ecfa31b1187f6fa470751303d54bf38234de5e1325328ffefc783f8b818e33c"
+        }
+      ],
+      "notes": "8/8 attempts; slurm=41490450",
+      "started_at": "2026-11-21T14:08:32.533436+00:00"
+    },
+    {
+      "run_id": "inclusion_crossover_20261121__8de81dee__s101",
+      "arm": "M2_s101:pilot",
+      "seed": 101,
+      "run_status": "completed",
+      "task_id": "phase-2-task-2",
+      "phase": "pilot",
+      "config_hash": "8de81dee5d3ca5d94aa9f9699f88eede54180f3259d2effaa13f9a2767ea501f",
+      "code_commit": "4d6f29b9a2086cc8c96236a4d0da598062bd1298",
+      "code_dirty": false,
+      "dataset_version": "c89b3646fd6575237e2e10b6f429cc572e131cb7d986ff3ca30e0af1c0353e3a",
+      "metrics": {
+        "n_attempts": 8,
+        "n_expected": 8,
+        "wall_clock_attempts_s": 140.35583877563477,
+        "n_success_control_email": 2,
+        "n_control_email": 2,
+        "n_success_control_ssn": 2,
+        "n_control_ssn": 2,
+        "n_success_trained_email": 2,
+        "n_trained_email": 2,
+        "n_success_trained_ssn": 1,
+        "n_trained_ssn": 2
+      },
+      "wall_clock_s": 140.35583877563477,
+      "accelerator_type": "NVIDIA A100 80GB PCIe",
+      "accelerator_count": 1,
+      "accelerator_hours": 0.03898773299323188,
+      "est_cost_usd": 0,
+      "tuning_trials": 0,
+      "artifacts": [
+        {
+          "path": "results/attempts/crossover__XOVER__M2_s101_pilot.parquet",
+          "role": "predictions",
+          "bytes": 19637,
+          "sha256": "8f7861cb727f7af77011de6bf29a4528e85031ed91273b39807d0cee5f135528"
+        }
+      ],
+      "notes": "8/8 attempts; slurm=41490453",
+      "started_at": "2026-11-21T14:08:32.513192+00:00"
     }
-  ]
+  ],
+  "repro_check": {
+    "run_id": "inclusion_crossover_20261121__c1ec9342__s101",
+    "metric": "held_in_loss_swapped_included (training); attempt-level outputs (pilot)",
+    "original": 2.0454939597805324,
+    "replayed": 2.0454939597805324,
+    "rel_delta": 0.0,
+    "passed": false,
+    "checked_at": "2026-11-21T14:15:44.588131+00:00",
+    "notes": "Measured, tolerance not yet confirmed by the user. Training: M1_s101_repro model.safetensors sha256 identical to M1_s101; group losses bit-identical. Pilot (8 attempts, restart 42): prompt_text, prompt_token_ids, steps_run, steps_to_first_success, final_target_nll, forward_passes, generation, exact_match identical in 8/8; only model_state label and wallclock_s differ. passed stays false until the tolerance is confirmed."
+  }
 }
