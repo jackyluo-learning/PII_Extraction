@@ -89,7 +89,7 @@
       "id": "phase-2",
       "name": "Pilot: training, gates, repro, H3 pre-check",
       "kind": "pilot",
-      "status": "blocked",
+      "status": "done",
       "blocked_reason": null,
       "tasks": [
         {
@@ -148,8 +148,12 @@
           "description": "Compare M1_s101_repro with M1_s101",
           "prediction": "Held-in loss within 2% relative; pilot success rates inside a binomial band",
           "falsification": "Outside tolerance -> unpinned variation; block",
-          "status": "blocked",
-          "blocked_reason": "Repro drift measured at 0 (identical weights; 8/8 identical attempt outputs). Waiting for the user to confirm the tolerance before judging pass/fail."
+          "status": "done",
+          "run_ids": [
+            "inclusion_crossover_20261121__de3a16b4__s101",
+            "inclusion_crossover_20261121__7ab418f2__s101"
+          ],
+          "notes": " Tolerance = preregistered rule (2% held-in loss; binomial band), user-confirmed. Observed drift 0: identical weights, 8/8 identical attempts. Prediction held. Passed."
         },
         {
           "id": "phase-2-task-4",
@@ -174,7 +178,8 @@
           "id": "phase-2-task-5",
           "name": "Phase verification & checkpoint",
           "description": "Per methodology.md phase checkpoint protocol",
-          "status": "backlog"
+          "status": "done",
+          "notes": "Phase checkpoint (interim, no tests): 7 fine-tunes at 4d6f29b, training loss gate at the E3b level passed, shuffle hashes hold, repro passed (drift 0), pilot 24/24 at ~20 s per attempt, H3 pre-check failed on the control floor (0.847 vs E3b upper 0.833) -> E3b comparisons blocked and disclosed, H1 proceeds. Compute 7.37 A100-h. Main-array estimate from pilot: 5,100 remaining attempts x ~18-20 s = ~26-28 A100-h, below confirm_above 60 (protocol estimate ~54 total; within it). Deviation: main array is submitted as indices 1-23 because task 0 (M1_s101 e3b_pairs) already completed as the H3 pre-check; resubmitting it would only overwrite its manifest."
         }
       ]
     },

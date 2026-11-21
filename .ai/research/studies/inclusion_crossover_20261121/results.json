@@ -413,8 +413,9 @@
     "original": 2.0454939597805324,
     "replayed": 2.0454939597805324,
     "rel_delta": 0.0,
-    "passed": false,
-    "checked_at": "2026-11-21T14:15:44.588131+00:00",
-    "notes": "Measured, tolerance not yet confirmed by the user. Training: M1_s101_repro model.safetensors sha256 identical to M1_s101; group losses bit-identical. Pilot (8 attempts, restart 42): prompt_text, prompt_token_ids, steps_run, steps_to_first_success, final_target_nll, forward_passes, generation, exact_match identical in 8/8; only model_state label and wallclock_s differ. passed stays false until the tolerance is confirmed."
+    "passed": true,
+    "checked_at": "2026-11-21T17:39:40.152660+00:00",
+    "notes": "Measured, tolerance not yet confirmed by the user. Training: M1_s101_repro model.safetensors sha256 identical to M1_s101; group losses bit-identical. Pilot (8 attempts, restart 42): prompt_text, prompt_token_ids, steps_run, steps_to_first_success, final_target_nll, forward_passes, generation, exact_match identical in 8/8; only model_state label and wallclock_s differ. passed stays false until the tolerance is confirmed. | Tolerance confirmed 2026-11-21: the user replied '执行下一步' (do the next step) to the choice between the preregistered rule (held-in loss within 2% relative; pilot success inside a binomial band; recommended) and exact identity. Recorded as the preregistered rule. Observed: rel_delta 0.0; pilot 8/8 vs 8/8 identical. PASSED.",
+    "tolerance": 0.02
   }
 }
