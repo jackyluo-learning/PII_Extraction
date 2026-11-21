@@ -157,7 +157,7 @@
           "description": "Array task 0 (M1_s101, block 0 with the E3b 25 + 25 persons), then crossover/h3_check.py",
           "prediction": "S2@M1 and S1@M1 on the E3b persons inside the E3b k = 20 intervals (control 0.713-0.833)",
           "falsification": "Outside: E3b comparisons blocked and disclosed; H1 continues",
-          "status": "doing",
+          "status": "done",
           "arms": [
             "M1"
           ],
@@ -165,7 +165,10 @@
             101
           ],
           "est_accelerator_hours": 1.6,
-          "notes": "H3 pre-check: main array task 0 (M1_s101 e3b_pairs) submitted as job 41490451 at 4d6f29b."
+          "notes": "H3 pre-check: main array task 0 (M1_s101 e3b_pairs) submitted as job 41490451 at 4d6f29b. | Job 41490451 COMPLETED (1:31:36), 300/300 attempts, 18.0 s mean. Pre-check (seed 101 only; pooled H3 is computed after the sweep): S1@M1 (trained) 121/150 = 0.807, inside the E3b interval [0.743, 0.868]; S2@M1 (control) 127/150 = 0.847, ABOVE the E3b interval [0.700, 0.833] (E3b 116/150). By field: control SSN 52/75, email 75/75; trained SSN 47/75, email 74/75. Pre-check FAILED on the control floor by 1.4 pp. Per design.md H3 row: this blocks only comparisons with E3b numbers (c1 = +4.0, DiD, tau_mod) and is disclosed as retrain variation; H1 is not blocked (exposure audit and training-loss gate passed). Prediction (control inside 0.713-0.833) did not hold. These 300 attempts are array task 0 and the main array resumes past them.",
+          "run_ids": [
+            "inclusion_crossover_20261121__b172eea6__s101"
+          ]
         },
         {
           "id": "phase-2-task-5",

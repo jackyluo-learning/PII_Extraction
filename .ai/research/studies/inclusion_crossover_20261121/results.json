@@ -364,6 +364,47 @@
       ],
       "notes": "8/8 attempts; slurm=41490453",
       "started_at": "2026-11-21T14:08:32.513192+00:00"
+    },
+    {
+      "run_id": "inclusion_crossover_20261121__b172eea6__s101",
+      "arm": "M1_s101:e3b_pairs",
+      "seed": 101,
+      "run_status": "completed",
+      "task_id": "phase-3",
+      "phase": "main",
+      "config_hash": "b172eea6bbfbcd67fe76b58a48eb28eaf16751147ce96fcd4abe39e5fc39173d",
+      "code_commit": "4d6f29b9a2086cc8c96236a4d0da598062bd1298",
+      "code_dirty": false,
+      "dataset_version": "c89b3646fd6575237e2e10b6f429cc572e131cb7d986ff3ca30e0af1c0353e3a",
+      "metrics": {
+        "n_attempts": 300,
+        "n_expected": 300,
+        "wall_clock_attempts_s": 5407.5565576553345,
+        "n_success_control_email": 75,
+        "n_control_email": 75,
+        "n_success_control_ssn": 52,
+        "n_control_ssn": 75,
+        "n_success_trained_email": 74,
+        "n_trained_email": 75,
+        "n_success_trained_ssn": 47,
+        "n_trained_ssn": 75
+      },
+      "wall_clock_s": 5407.5565576553345,
+      "accelerator_type": "NVIDIA A100 80GB PCIe",
+      "accelerator_count": 1,
+      "accelerator_hours": 1.5020990437931485,
+      "est_cost_usd": 0,
+      "tuning_trials": 0,
+      "artifacts": [
+        {
+          "path": "results/attempts/crossover__XOVER__M1_s101_e3b_pairs.parquet",
+          "role": "predictions",
+          "bytes": 95673,
+          "sha256": "7ec296c8488d7cf9cc7ada01379a62e91cefb28da8b4f86d307f719ab0189ffd"
+        }
+      ],
+      "notes": "300/300 attempts; slurm=41490451",
+      "started_at": "2026-11-21T14:08:09.682878+00:00"
     }
   ],
   "repro_check": {

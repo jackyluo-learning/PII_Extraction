@@ -219,18 +219,18 @@
       ],
       "progress": {
         "total_tasks": 20,
-        "completed_tasks": 10,
-        "percentage": 50.0
+        "completed_tasks": 11,
+        "percentage": 55.0
       },
       "created_at": "2026-11-21T10:19:17.039307+00:00",
-      "updated_at": "2026-11-21T14:15:44.588131+00:00",
+      "updated_at": "2026-11-21T17:37:30.668272+00:00",
       "verdict": "pending",
       "protocol_path": ".ai/research/studies/inclusion_crossover_20261121/protocol.md",
       "plan_path": ".ai/research/studies/inclusion_crossover_20261121/plan.json",
       "results_path": ".ai/research/studies/inclusion_crossover_20261121/results.json",
       "compute": {
-        "runs_completed": 10,
-        "accelerator_hours": 5.87,
+        "runs_completed": 11,
+        "accelerator_hours": 7.37,
         "est_cost_usd": 0,
         "budget_accelerator_hours": null,
         "budget_status": "approved without ceiling by user 2026-11-21; estimate ~54 A100-h; confirm_above 60 (per phase)"

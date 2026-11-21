@@ -1,0 +1,39 @@
+{
+  "per_seed": {
+    "101": {
+      "control": {
+        "n": 150,
+        "rate": 0.8466666666666667,
+        "inside_e3b_interval": false
+      },
+      "trained": {
+        "n": 150,
+        "rate": 0.8066666666666666,
+        "inside_e3b_interval": true
+      }
+    }
+  },
+  "e3b_intervals": {
+    "control": [
+      0.6999966119167443,
+      0.8330191653502627
+    ],
+    "trained": [
+      0.7434413916324496,
+      0.8675766945029
+    ]
+  },
+  "pooled": {
+    "control": {
+      "n": 150,
+      "rate": 0.8466666666666667,
+      "inside_e3b_interval": false
+    },
+    "trained": {
+      "n": 150,
+      "rate": 0.8066666666666666,
+      "inside_e3b_interval": true
+    }
+  },
+  "passed": false
+}
