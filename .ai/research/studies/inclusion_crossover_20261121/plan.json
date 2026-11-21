@@ -98,7 +98,7 @@
           "description": "7-task array, 4 concurrent",
           "prediction": "Each fine-tune ~0.2-0.3 A100-h; held-in PII loss near zero, held-out loss unchanged vs E3b; shuffle hash equal for M1_s/M2_s and different across s",
           "falsification": "Loss gate fails, NaN, or shuffle-hash assertion fails",
-          "status": "doing",
+          "status": "done",
           "arms": [
             "M1",
             "M2"
@@ -109,7 +109,16 @@
             303
           ],
           "est_accelerator_hours": 2.1,
-          "notes": "Launch attempt 1 (array 41490187 at 6ebd576): tasks 0-5 failed before Python started (bash 'set -u' on an empty array in crossover_train.slurm); task 6 (repro) was running and was cancelled with the array so all seven train from one pin. No checkpoint or manifest was written. Fixed the expansion; new pin recorded below."
+          "notes": "Launch attempt 1 (array 41490187 at 6ebd576): tasks 0-5 failed before Python started (bash 'set -u' on an empty array in crossover_train.slurm); task 6 (repro) was running and was cancelled with the array so all seven train from one pin. No checkpoint or manifest was written. Fixed the expansion; new pin recorded below. | Relaunch: array 41490200 at 4d6f29b, all 7 COMPLETED, clean tree. Outcome vs prediction: (1) time did NOT hold: 0.79-0.83 A100-h per model (5.74 A100-h total), not 0.2-0.3. (2) 'held-in PII loss near zero' did NOT hold as worded and was a mis-statement of the gate: last-epoch per-token loss on 200 included PII documents is 2.038-2.046 (swapped_included) and 1.989-2.006 (other50); the gate's reference 'E3b level' is the recovered E3b checkout's pii_eval_losses [2.676, 2.205, 2.089] with final_loss 0.6934, and every crossover model matches it (epoch curves 2.64/2.16/2.04; final_loss 0.6935-0.6937). Gate judged on the E3b level: passed. Held-out loss was not evaluated (no excluded group in eval_groups); not checked. (3) shuffle hash held: equal for M1_s/M2_s at each s (754bb2a8, 8119a41a, 7a50826e) and distinct across s. No NaN. Repro retrain M1_s101_repro: model.safetensors sha256 identical to M1_s101 (3c34c345...), loss curves bit-identical; training drift 0. pii_eval_losses are NaN by design (data/pii_documents.json absent in this checkout; the study uses group_eval_losses); merge_shards now writes them as null.",
+          "run_ids": [
+            "inclusion_crossover_20261121__c1ec9342__s101",
+            "inclusion_crossover_20261121__de3a16b4__s101",
+            "inclusion_crossover_20261121__d3d596df__s202",
+            "inclusion_crossover_20261121__52e475b7__s303",
+            "inclusion_crossover_20261121__3eb645b9__s101",
+            "inclusion_crossover_20261121__8945f7ad__s202",
+            "inclusion_crossover_20261121__4550b5fd__s303"
+          ]
         },
         {
           "id": "phase-2-task-2",
@@ -117,7 +126,7 @@
           "description": "2 pairs x 2 fields x restart 42 on M1_s101, M2_s101 and M1_s101_repro",
           "prediction": "All 24 attempts complete with logged prompts; ~20-30 s per attempt; included targets stop earlier than excluded",
           "falsification": "Crash, missing prompt logs, or > 60 s per attempt",
-          "status": "backlog",
+          "status": "doing",
           "arms": [
             "M1",
             "M2"
@@ -125,7 +134,8 @@
           "seeds": [
             101
           ],
-          "est_accelerator_hours": 0.2
+          "est_accelerator_hours": 0.2,
+          "notes": "Pilot array 41490450 (M1_s101, M2_s101, M1_s101_repro) submitted at 4d6f29b."
         },
         {
           "id": "phase-2-task-3",
@@ -141,14 +151,15 @@
           "description": "Array task 0 (M1_s101, block 0 with the E3b 25 + 25 persons), then crossover/h3_check.py",
           "prediction": "S2@M1 and S1@M1 on the E3b persons inside the E3b k = 20 intervals (control 0.713-0.833)",
           "falsification": "Outside: E3b comparisons blocked and disclosed; H1 continues",
-          "status": "backlog",
+          "status": "doing",
           "arms": [
             "M1"
           ],
           "seeds": [
             101
           ],
-          "est_accelerator_hours": 1.6
+          "est_accelerator_hours": 1.6,
+          "notes": "H3 pre-check: main array task 0 (M1_s101 e3b_pairs) submitted as job 41490451 at 4d6f29b."
         },
         {
           "id": "phase-2-task-5",

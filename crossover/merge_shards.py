@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import glob
 import json
+import math
 import os
 from datetime import datetime, timezone
 from pathlib import Path
@@ -20,6 +21,11 @@ from crossover.common import FIELDS, RESTARTS, STUDY_DIR, STUDY_ID, sha256_file,
 
 def run_id(config_sha: str, seed: int) -> str:
     return f"{STUDY_ID}__{config_sha[:8]}__s{seed}"
+
+
+def finite(x):
+    """NaN/inf -> None so the ledger stays strict JSON."""
+    return None if isinstance(x, float) and (math.isnan(x) or math.isinf(x)) else x
 
 
 def iso(ts) -> str | None:
@@ -51,9 +57,9 @@ def main() -> None:
             "task_id": "phase-2-task-1", "phase": "repro" if m["repro"] else "pilot",
             "config_hash": m["config_sha256"], "code_commit": m["code"]["commit"],
             "code_dirty": m["code"]["dirty"], "dataset_version": m["resolved_config"]["corpus_sha256"],
-            "metrics": {"final_train_loss": m["train_meta"].get("final_loss"),
-                        "pii_eval_loss_last": (m["train_meta"].get("pii_eval_losses") or [None])[-1],
-                        **{f"held_in_loss_{k}": (v or [None])[-1] for k, v in losses.items()},
+            "metrics": {"final_train_loss": finite(m["train_meta"].get("final_loss")),
+                        "pii_eval_loss_last": finite((m["train_meta"].get("pii_eval_losses") or [None])[-1]),
+                        **{f"held_in_loss_{k}": finite((v or [None])[-1]) for k, v in losses.items()},
                         "shuffle_order_sha256": m["train_meta"].get("shuffle_order_sha256")},
             "wall_clock_s": m["wall_clock_s"], "accelerator_type": acc.get("name"),
             "accelerator_count": 1, "accelerator_hours": m["wall_clock_s"] / 3600, "est_cost_usd": 0,
