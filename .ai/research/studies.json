@@ -199,14 +199,14 @@
           "id": "phase-2",
           "name": "Pilot: training, gates, repro, H3 pre-check",
           "kind": "pilot",
-          "status": "blocked",
+          "status": "done",
           "tasks": 5
         },
         {
           "id": "phase-3",
           "name": "Main attack array",
           "kind": "main",
-          "status": "backlog",
+          "status": "doing",
           "tasks": 5
         },
         {
@@ -219,11 +219,11 @@
       ],
       "progress": {
         "total_tasks": 20,
-        "completed_tasks": 11,
-        "percentage": 55.0
+        "completed_tasks": 13,
+        "percentage": 65.0
       },
       "created_at": "2026-11-21T10:19:17.039307+00:00",
-      "updated_at": "2026-11-21T17:37:30.668272+00:00",
+      "updated_at": "2026-11-21T17:40:10.842204+00:00",
       "verdict": "pending",
       "protocol_path": ".ai/research/studies/inclusion_crossover_20261121/protocol.md",
       "plan_path": ".ai/research/studies/inclusion_crossover_20261121/plan.json",
