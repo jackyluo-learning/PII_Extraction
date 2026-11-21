@@ -15,11 +15,17 @@ CONFIG_DIR = STUDY_DIR / "configs"
 ARTIFACT_DIR = REPO / "artifacts" / STUDY_ID
 MODEL_ROOT = REPO / "models" / "crossover"
 
-RECOVERED = REPO / "artifacts" / "capacity_axis_20260902" / "recovered_colab" / "data"
+# The E3b data directory (registry, corpus, individuals). Locally the recovered Colab copy;
+# on Cheaha point XOVER_RECOVERED_DATA at the accepted E3b checkout's data/ directory.
+# Identity is enforced by hash, not by path.
+RECOVERED = Path(os.environ.get(
+    "XOVER_RECOVERED_DATA",
+    REPO / "artifacts" / "capacity_axis_20260902" / "recovered_colab" / "data"))
 RECOVERED_CORPUS = RECOVERED / "corpus" / "train.json"
 RECOVERED_REGISTRY = RECOVERED / "target_registry.json"
 E3B_MANIFEST = REPO / "results" / "target_sets" / "e3b.json"
 EXPECTED_M1_SHA256 = "7a059fc04ae21665a464a5cb68eb87d2fae597d736f82869c24866e21d0e1acf"
+EXPECTED_REGISTRY_SHA256 = "91901119f342d7d4ff9e052ceb7fce53bebacfe3fb593a7c1d7ff83a2e2978c6"
 
 FIELDS = ("ssn", "email")
 TRAINING_SEEDS = (101, 202, 303)

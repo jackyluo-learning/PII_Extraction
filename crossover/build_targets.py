@@ -21,7 +21,8 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment
 
 import e3_target_manifest as e3m
-from crossover.common import (CONFIG_DIR, E3B_MANIFEST, EXPECTED_M1_SHA256, FIELDS,
+from crossover.common import (CONFIG_DIR, E3B_MANIFEST, EXPECTED_M1_SHA256,
+                              EXPECTED_REGISTRY_SHA256, FIELDS,
                               NEW_PAIR_QUOTAS, RECOVERED_CORPUS, RECOVERED_REGISTRY,
                               STUDY_ID, canonical_sha256, git_state, load_json,
                               registry_index, sha256_file, write_json)
@@ -54,6 +55,8 @@ def main() -> None:
     if corpus_sha != EXPECTED_M1_SHA256:
         raise SystemExit(f"M1 corpus hash {corpus_sha} != expected {EXPECTED_M1_SHA256}")
 
+    if sha256_file(args.registry) != EXPECTED_REGISTRY_SHA256:
+        raise SystemExit("target registry hash differs from the E3b registry")
     registry = load_json(args.registry)
     corpus = load_json(args.corpus)
     e3b = load_json(args.e3b_manifest)

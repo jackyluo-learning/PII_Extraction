@@ -10,8 +10,8 @@
       "id": "phase-1",
       "name": "Harness: code gates, corpora, audit",
       "kind": "harness",
-      "status": "doing",
-      "blocked_reason": null,
+      "status": "blocked",
+      "blocked_reason": "Cheaha steps need the user: push branch codex/e3b-base-followup (approval), then on Cheaha run the access check and slurm/crossover_prepare.slurm (formal targets with GPT-2 features, corpus build, audit). No SSH key access from this machine.",
       "tasks": [
         {
           "id": "phase-1-task-1",
@@ -73,7 +73,7 @@
           "description": "sacctmgr association, four concurrent amperenodes A100 80GB jobs, HF cache snapshot present",
           "prediction": "Association shows account jluo; a 1-minute test array of 4 tasks starts concurrently",
           "falsification": "Missing association or fewer than 4 concurrent jobs",
-          "status": "backlog"
+          "status": "blocked"
         },
         {
           "id": "phase-1-task-8",
