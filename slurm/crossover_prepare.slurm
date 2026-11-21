@@ -16,7 +16,8 @@ export HF_HOME=/data/user/jluo/PII_Extraction/.hf_cache HF_HUB_OFFLINE=1 TRANSFO
 : "${XOVER_RECOVERED_DATA:?set to the accepted E3b checkout data/ directory}"
 export XOVER_RECOVERED_DATA
 export TOKENIZERS_PARALLELISM=false PYTHONUNBUFFERED=1
-.venv/bin/python -m crossover.build_targets --features gpt2 --selection auto
+accept=(); [[ -n "${XOVER_ACCEPT_BALANCE:-}" ]] && accept=(--accept-balance-failure "$XOVER_ACCEPT_BALANCE")
+.venv/bin/python -m crossover.build_targets --features gpt2 --selection "${XOVER_SELECTION:-auto}" "${accept[@]}"
 .venv/bin/python -m crossover.build_corpora
 .venv/bin/python -m crossover.audit_exposure
 echo "[xover-prep] DONE"

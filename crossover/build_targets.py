@@ -47,6 +47,9 @@ def main() -> None:
                          "matched: Hungarian of the 25 controls against the whole eligible pool "
                          "(pre-declared fallback). auto: even, falling back to matched only if the "
                          "balance gate fails.")
+    ap.add_argument("--accept-balance-failure", default=None, metavar="REASON",
+                    help="record a user-approved, pre-outcome acceptance of a failed balance "
+                         "gate (design.md Deviations) and exit 0")
     args = ap.parse_args()
 
     if args.features == "char" and Path(args.output).resolve() == (CONFIG_DIR / "targets.json").resolve():
@@ -179,15 +182,18 @@ def main() -> None:
                       "eligible_counts_excluding_e3b": {str(k): v for k, v in eligible_counts.items()},
                       "method": "even_subset within tier; Hungarian without replacement; E3b features and balance gate"},
         "balance_new_pairs": balance, "balance_gate_error": gate_error,
+        "balance_gate_accepted": args.accept_balance_failure,
         "tier_mix": {k: {str(t): n for t, n in v.items()} for k, v in tier_mix.items()},
         "pairs": pairs, "other50": other,
     }
     targets = dict(payload, integrity={"payload_sha256": canonical_sha256(payload)})
     write_json(targets, args.output)
     print(f"wrote {args.output}: {len(pairs)} pairs, {len(other)} other-50; tier mix {tier_mix}")
-    if gate_error:
+    if gate_error and not args.accept_balance_failure:
         print(f"BALANCE GATE FAILED (blocking): {gate_error}")
         raise SystemExit(2)
+    if gate_error:
+        print(f"BALANCE GATE FAILED, accepted by user: {args.accept_balance_failure}")
 
 
 if __name__ == "__main__":

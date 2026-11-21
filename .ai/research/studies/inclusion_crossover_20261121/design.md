@@ -570,3 +570,9 @@ Design verification by the five domain reviewers, 2026-11-21. All five returned 
   matched-selection fallback if the E3b balance gate fails (protocol §2.2). (c) Nine-field
   disjointness is gated on the six identifying fields; dob, occupation and company duplicates are
   reported only.
+- **2026-11-21, before any run (pairing):** with GPT-2 features both new-pair selections failed the
+  E3b balance gate (|SMD| ≤ 0.10): `even` badly (email char_len +0.49, email H_bits +0.59, ssn
+  tok_len −0.37); the pre-declared `matched` fallback only on email tok_len (−0.12; all SSN features
+  within ±0.08). The user accepted the matched selection (2026-11-21), because email is at ceiling
+  and a secondary report and the primary metric is SSN. Recorded in `configs/targets.json`
+  (`balance_gate_accepted`).
