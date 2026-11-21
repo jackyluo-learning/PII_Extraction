@@ -187,15 +187,54 @@
       "question": "Does the single-model trained-minus-control contrast agree with the paired within-target effect of including a record in fine-tuning (GPT-2 124M, k=20, three crossover replicates)?",
       "description": "Crossover inclusion/exclusion follow-up: a second GPT-2 124M fine-tune with the E3b trained and control persons' roles swapped, so every target is observed both included in and excluded from fine-tuning; compares the paired within-target estimate of the inclusion effect with the single-model trained-minus-control contrast. Targets PoPETs 2027 Issue 3 (2026-11-30).",
       "design_path": ".ai/research/studies/inclusion_crossover_20261121/design.md",
-      "phases_summary": [],
+      "phases_summary": [
+        {
+          "id": "phase-1",
+          "name": "Harness: code gates, corpora, audit",
+          "kind": "harness",
+          "status": "backlog",
+          "tasks": 8
+        },
+        {
+          "id": "phase-2",
+          "name": "Pilot: training, gates, repro, H3 pre-check",
+          "kind": "pilot",
+          "status": "backlog",
+          "tasks": 5
+        },
+        {
+          "id": "phase-3",
+          "name": "Main attack array",
+          "kind": "main",
+          "status": "backlog",
+          "tasks": 5
+        },
+        {
+          "id": "phase-4",
+          "name": "Preregistered analysis",
+          "kind": "analysis",
+          "status": "backlog",
+          "tasks": 2
+        }
+      ],
       "progress": {
-        "total_tasks": 0,
+        "total_tasks": 20,
         "completed_tasks": 0,
         "percentage": 0.0
       },
       "created_at": "2026-11-21T10:19:17.039307+00:00",
-      "updated_at": "2026-11-21T11:19:18.616644+00:00",
-      "verdict": "pending"
+      "updated_at": "2026-11-21T11:23:22.274873+00:00",
+      "verdict": "pending",
+      "protocol_path": ".ai/research/studies/inclusion_crossover_20261121/protocol.md",
+      "plan_path": ".ai/research/studies/inclusion_crossover_20261121/plan.json",
+      "results_path": ".ai/research/studies/inclusion_crossover_20261121/results.json",
+      "compute": {
+        "runs_completed": 0,
+        "accelerator_hours": 0,
+        "est_cost_usd": 0,
+        "budget_accelerator_hours": null,
+        "budget_status": "approved without ceiling by user 2026-11-21; estimate ~54 A100-h; confirm_above 60 (per phase)"
+      }
     }
   ]
 }

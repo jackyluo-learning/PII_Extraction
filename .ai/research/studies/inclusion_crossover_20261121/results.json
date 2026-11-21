@@ -1,0 +1,7 @@
+{
+  "$schema": "research-results-v1",
+  "study_id": "inclusion_crossover_20261121",
+  "headline_metric": "tau_pair_ssn: paired SSN inclusion effect at k=20 (pp)",
+  "determinism_level": "statistical",
+  "runs": []
+}

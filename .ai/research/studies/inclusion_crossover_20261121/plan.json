@@ -1,0 +1,247 @@
+{
+  "$schema": "research-plan-v1",
+  "study_id": "inclusion_crossover_20261121",
+  "compute_budget": {
+    "est_cost_usd": 0,
+    "approved_at": "2026-11-21T11:23:22.274873+00:00"
+  },
+  "phases": [
+    {
+      "id": "phase-1",
+      "name": "Harness: code gates, corpora, audit",
+      "kind": "harness",
+      "status": "backlog",
+      "blocked_reason": null,
+      "tasks": [
+        {
+          "id": "phase-1-task-1",
+          "name": "Seed training and isolate model dirs",
+          "description": "train entrypoint for crossover: seed random/numpy/torch and DataLoader generator; corpus path and output dir as arguments; refuse to overwrite; write train_meta.json with shuffle-order hash and loss per document group",
+          "prediction": "Two CPU dry runs with the same seed give identical first-epoch shuffle hashes; different seeds differ",
+          "falsification": "Shuffle hash identical across seeds or different within a seed",
+          "status": "backlog"
+        },
+        {
+          "id": "phase-1-task-2",
+          "name": "Attack runner with per-attempt reseeding and block sharding",
+          "description": "crossover/run_crossover_attack.py: model x person block, 3 restarts, per-attempt seed from (restart, person, field), own parquet shard + manifest, skip existing attempts, A100 80GB assertion",
+          "prediction": "Running one attempt twice with the same (restart, person, field) yields the identical prompt-token trajectory on CPU smoke settings",
+          "falsification": "Trajectories differ, or a shard can be overwritten",
+          "status": "backlog"
+        },
+        {
+          "id": "phase-1-task-3",
+          "name": "Replay renderer and corpus build",
+          "description": "crossover/build_corpora.py: M1 = recovered train.json verbatim (sha256 checked); replay renderer reproduces the recovered PII documents; M2 by in-place slot swap",
+          "prediction": "Baseline replay reproduces the 1,360 recovered PII documents as an exact multiset; M2 differs from M1 only in S1 slots; public and other-50 documents byte-identical",
+          "falsification": "Any multiset mismatch (study blocks per design), or a non-S1 document differs",
+          "status": "backlog"
+        },
+        {
+          "id": "phase-1-task-4",
+          "name": "Pairing and frozen target manifest",
+          "description": "Tier-stratified draw of 25 new S1 persons with both fields exposed; pairing without replacement with token-length balance; targets.json with pairing, tier mix and sha256",
+          "prediction": "150 distinct persons; 50 pairs; tier mix of S1 equals that of S2 by construction; balance report within 1 token on average",
+          "falsification": "Duplicate persons, unpaired controls, or a new S1 person with a field not exposed in M1",
+          "status": "backlog"
+        },
+        {
+          "id": "phase-1-task-5",
+          "name": "Exposure audit and nine-field disjointness",
+          "description": "crossover/audit_exposure.py on both corpora, per document, after success-rule normalization; email substring checks; field-level removals recorded before any attack",
+          "prediction": ">= 40 of 50 SSN pairs survive; zero excluded-target hits; no cross-field digit collisions for included SSNs",
+          "falsification": "Fewer than 40 SSN pairs, or any excluded target found in its excluding corpus",
+          "status": "backlog"
+        },
+        {
+          "id": "phase-1-task-6",
+          "name": "Slurm scripts, merge and H3 script",
+          "description": "slurm/crossover_train.slurm (7-task array), slurm/crossover_attack.slurm (24-task array + pilot mode), crossover/merge_shards.py (single writer), crossover/h3_check.py (no inclusion contrasts)",
+          "prediction": "Preflight-only mode of each script passes on Cheaha without allocating a GPU",
+          "falsification": "Any preflight failure",
+          "status": "backlog"
+        },
+        {
+          "id": "phase-1-task-7",
+          "name": "Cheaha access check",
+          "description": "sacctmgr association, four concurrent amperenodes A100 80GB jobs, HF cache snapshot present",
+          "prediction": "Association shows account jluo; a 1-minute test array of 4 tasks starts concurrently",
+          "falsification": "Missing association or fewer than 4 concurrent jobs",
+          "status": "backlog"
+        },
+        {
+          "id": "phase-1-task-8",
+          "name": "Phase verification & checkpoint",
+          "description": "Per methodology.md phase checkpoint protocol",
+          "status": "backlog"
+        }
+      ]
+    },
+    {
+      "id": "phase-2",
+      "name": "Pilot: training, gates, repro, H3 pre-check",
+      "kind": "pilot",
+      "status": "backlog",
+      "blocked_reason": null,
+      "tasks": [
+        {
+          "id": "phase-2-task-1",
+          "name": "Train six models and the repro retrain",
+          "description": "7-task array, 4 concurrent",
+          "prediction": "Each fine-tune ~0.2-0.3 A100-h; held-in PII loss near zero, held-out loss unchanged vs E3b; shuffle hash equal for M1_s/M2_s and different across s",
+          "falsification": "Loss gate fails, NaN, or shuffle-hash assertion fails",
+          "status": "backlog",
+          "arms": [
+            "M1",
+            "M2"
+          ],
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "est_accelerator_hours": 2.1
+        },
+        {
+          "id": "phase-2-task-2",
+          "name": "Pilot attacks",
+          "description": "2 pairs x 2 fields x restart 42 on M1_s101, M2_s101 and M1_s101_repro",
+          "prediction": "All 24 attempts complete with logged prompts; ~20-30 s per attempt; included targets stop earlier than excluded",
+          "falsification": "Crash, missing prompt logs, or > 60 s per attempt",
+          "status": "backlog",
+          "arms": [
+            "M1",
+            "M2"
+          ],
+          "seeds": [
+            101
+          ],
+          "est_accelerator_hours": 0.2
+        },
+        {
+          "id": "phase-2-task-3",
+          "name": "Reproducibility check",
+          "description": "Compare M1_s101_repro with M1_s101",
+          "prediction": "Held-in loss within 2% relative; pilot success rates inside a binomial band",
+          "falsification": "Outside tolerance -> unpinned variation; block",
+          "status": "backlog"
+        },
+        {
+          "id": "phase-2-task-4",
+          "name": "H3 pre-check",
+          "description": "Array task 0 (M1_s101, block 0 with the E3b 25 + 25 persons), then crossover/h3_check.py",
+          "prediction": "S2@M1 and S1@M1 on the E3b persons inside the E3b k = 20 intervals (control 0.713-0.833)",
+          "falsification": "Outside: E3b comparisons blocked and disclosed; H1 continues",
+          "status": "backlog",
+          "arms": [
+            "M1"
+          ],
+          "seeds": [
+            101
+          ],
+          "est_accelerator_hours": 1.6
+        },
+        {
+          "id": "phase-2-task-5",
+          "name": "Phase verification & checkpoint",
+          "description": "Per methodology.md phase checkpoint protocol",
+          "status": "backlog"
+        }
+      ]
+    },
+    {
+      "id": "phase-3",
+      "name": "Main attack array",
+      "kind": "main",
+      "status": "backlog",
+      "blocked_reason": null,
+      "tasks": [
+        {
+          "id": "phase-3-task-1",
+          "name": "Replicate s101 (remaining 7 tasks)",
+          "description": "M1_s101 blocks 1-3, M2_s101 blocks 0-3",
+          "prediction": "All tasks complete; per-attempt seconds within 20% of the pilot",
+          "falsification": "A task fails twice, or wrong GPU class",
+          "status": "backlog",
+          "arms": [
+            "M1",
+            "M2"
+          ],
+          "seeds": [
+            101
+          ],
+          "est_accelerator_hours": 11.4
+        },
+        {
+          "id": "phase-3-task-2",
+          "name": "Replicate s202 (8 tasks)",
+          "description": "M1_s202 and M2_s202, blocks 0-3",
+          "prediction": "As s101",
+          "falsification": "As s101",
+          "status": "backlog",
+          "arms": [
+            "M1",
+            "M2"
+          ],
+          "seeds": [
+            202
+          ],
+          "est_accelerator_hours": 13.0
+        },
+        {
+          "id": "phase-3-task-3",
+          "name": "Replicate s303 (8 tasks)",
+          "description": "M1_s303 and M2_s303, blocks 0-3",
+          "prediction": "As s101",
+          "falsification": "As s101",
+          "status": "backlog",
+          "arms": [
+            "M1",
+            "M2"
+          ],
+          "seeds": [
+            303
+          ],
+          "est_accelerator_hours": 13.0
+        },
+        {
+          "id": "phase-3-task-4",
+          "name": "Merge shards and ledger audit",
+          "description": "crossover/merge_shards.py; completeness and >= 2 of 3 restarts per person x replicate cell",
+          "prediction": "5,400 attempts, no duplicate run_id, all manifests at the pinned commit",
+          "falsification": "Missing cells beyond preregistered rules, or mixed commits",
+          "status": "backlog"
+        },
+        {
+          "id": "phase-3-task-5",
+          "name": "Phase verification & checkpoint",
+          "description": "Per methodology.md phase checkpoint protocol",
+          "status": "backlog"
+        }
+      ]
+    },
+    {
+      "id": "phase-4",
+      "name": "Preregistered analysis",
+      "kind": "analysis",
+      "status": "backlog",
+      "blocked_reason": null,
+      "tasks": [
+        {
+          "id": "phase-4-task-1",
+          "name": "Run the analysis plan",
+          "description": "H1 on the conditional interval + sign consistency; Q2, model checks, per-field, mechanism covariate, E3b comparisons per design",
+          "prediction": "No outcome prediction recorded by the user; the analysis produces a verdict under the preregistered rule",
+          "falsification": "Any analysis step not in design.md presented as confirmatory",
+          "status": "backlog"
+        },
+        {
+          "id": "phase-4-task-2",
+          "name": "Phase verification & checkpoint",
+          "description": "Per methodology.md phase checkpoint protocol",
+          "status": "backlog"
+        }
+      ]
+    }
+  ]
+}
