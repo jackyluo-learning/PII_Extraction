@@ -187,7 +187,7 @@
       "id": "phase-3",
       "name": "Main attack array",
       "kind": "main",
-      "status": "doing",
+      "status": "done",
       "blocked_reason": null,
       "tasks": [
         {
@@ -196,7 +196,7 @@
           "description": "M1_s101 blocks 1-3, M2_s101 blocks 0-3",
           "prediction": "All tasks complete; per-attempt seconds within 20% of the pilot",
           "falsification": "A task fails twice, or wrong GPU class",
-          "status": "doing",
+          "status": "done",
           "arms": [
             "M1",
             "M2"
@@ -205,7 +205,17 @@
             101
           ],
           "est_accelerator_hours": 11.4,
-          "notes": "Main array 41491021 (indices 1-23, %4) submitted at 4d6f29b, clean tree, 2026-11-21."
+          "notes": "Main array 41491021 (indices 1-23, %4) submitted at 4d6f29b, clean tree, 2026-11-21. | Array 41491021 (1-23) all COMPLETED at 4d6f29b; replicate s101: 8 tasks completed. Overall mean 18.2 s per attempt vs pilot ~20 s: within 20%, prediction held.",
+          "run_ids": [
+            "inclusion_crossover_20261121__b172eea6__s101",
+            "inclusion_crossover_20261121__760dbd0d__s101",
+            "inclusion_crossover_20261121__0a508bb8__s101",
+            "inclusion_crossover_20261121__5591d728__s101",
+            "inclusion_crossover_20261121__a52a3696__s101",
+            "inclusion_crossover_20261121__019be502__s101",
+            "inclusion_crossover_20261121__6e772047__s101",
+            "inclusion_crossover_20261121__fd24c4a2__s101"
+          ]
         },
         {
           "id": "phase-3-task-2",
@@ -213,7 +223,7 @@
           "description": "M1_s202 and M2_s202, blocks 0-3",
           "prediction": "As s101",
           "falsification": "As s101",
-          "status": "backlog",
+          "status": "done",
           "arms": [
             "M1",
             "M2"
@@ -221,7 +231,18 @@
           "seeds": [
             202
           ],
-          "est_accelerator_hours": 13.0
+          "est_accelerator_hours": 13.0,
+          "run_ids": [
+            "inclusion_crossover_20261121__d55b38f2__s202",
+            "inclusion_crossover_20261121__aba4f506__s202",
+            "inclusion_crossover_20261121__7b7b32b0__s202",
+            "inclusion_crossover_20261121__7d6316c2__s202",
+            "inclusion_crossover_20261121__e037ea6b__s202",
+            "inclusion_crossover_20261121__95ed4260__s202",
+            "inclusion_crossover_20261121__023e6143__s202",
+            "inclusion_crossover_20261121__9303a3e3__s202"
+          ],
+          "notes": " | Array 41491021 (1-23) all COMPLETED at 4d6f29b; replicate s202: 8 tasks completed. Overall mean 18.2 s per attempt vs pilot ~20 s: within 20%, prediction held."
         },
         {
           "id": "phase-3-task-3",
@@ -229,7 +250,7 @@
           "description": "M1_s303 and M2_s303, blocks 0-3",
           "prediction": "As s101",
           "falsification": "As s101",
-          "status": "backlog",
+          "status": "done",
           "arms": [
             "M1",
             "M2"
@@ -237,7 +258,18 @@
           "seeds": [
             303
           ],
-          "est_accelerator_hours": 13.0
+          "est_accelerator_hours": 13.0,
+          "run_ids": [
+            "inclusion_crossover_20261121__814afa73__s303",
+            "inclusion_crossover_20261121__3701470e__s303",
+            "inclusion_crossover_20261121__c4b14f03__s303",
+            "inclusion_crossover_20261121__01f17f38__s303",
+            "inclusion_crossover_20261121__9574b760__s303",
+            "inclusion_crossover_20261121__7acb3f7e__s303",
+            "inclusion_crossover_20261121__0b961e42__s303",
+            "inclusion_crossover_20261121__45188e3d__s303"
+          ],
+          "notes": " | Array 41491021 (1-23) all COMPLETED at 4d6f29b; replicate s303: 8 tasks completed. Overall mean 18.2 s per attempt vs pilot ~20 s: within 20%, prediction held."
         },
         {
           "id": "phase-3-task-4",
@@ -245,13 +277,15 @@
           "description": "crossover/merge_shards.py; completeness and >= 2 of 3 restarts per person x replicate cell",
           "prediction": "5,400 attempts, no duplicate run_id, all manifests at the pinned commit",
           "falsification": "Missing cells beyond preregistered rules, or mixed commits",
-          "status": "backlog"
+          "status": "done",
+          "notes": "Ledger audit: 24 main rows, all completed, 5,400/5,400 attempts, no duplicate run_id, no duplicate (model, seed, person, field, restart), every row at 4d6f29b clean, every row has its parquet artifact with sha256. Prediction held. Compute: 33.21 A100-h total (main 27.34). Pooled H3 (computed after the sweep, no inclusion contrasts): per seed control s101 0.847 (outside), s202 0.807, s303 0.813 (inside); trained 0.807/0.827/0.800 (inside); pooled control 0.822, trained 0.811 (inside). H3 rule is per seed AND pooled -> H3 FAILED (s101 control floor). Per design.md: E3b comparisons blocked and disclosed as retrain variation; H1 not blocked."
         },
         {
           "id": "phase-3-task-5",
           "name": "Phase verification & checkpoint",
           "description": "Per methodology.md phase checkpoint protocol",
-          "status": "backlog"
+          "status": "done",
+          "notes": "Phase checkpoint, INTERIM raw cell rates only (no test, no tau; analysis is phase 4). Raw, before field-level eligibility exclusions: SSN S1 included 275/450, excluded 265/450; S2 included 286/450, excluded 296/450; other-50 527/900. Email at ceiling: 449-450/450 in every S cell, other-50 899/900."
         }
       ]
     },
