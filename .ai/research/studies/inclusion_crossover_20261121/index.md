@@ -5,3 +5,4 @@
 - [Plan](./plan.json)
 - [Results ledger](./results.json)
 - [Metadata](./metadata.json)
+- [Analysis](./analysis.md)

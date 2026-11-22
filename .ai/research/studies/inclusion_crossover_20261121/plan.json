@@ -293,7 +293,7 @@
       "id": "phase-4",
       "name": "Preregistered analysis",
       "kind": "analysis",
-      "status": "backlog",
+      "status": "done",
       "blocked_reason": null,
       "tasks": [
         {
@@ -302,13 +302,15 @@
           "description": "H1 on the conditional interval + sign consistency; Q2, model checks, per-field, mechanism covariate, E3b comparisons per design",
           "prediction": "No outcome prediction recorded by the user; the analysis produces a verdict under the preregistered rule",
           "falsification": "Any analysis step not in design.md presented as confirmatory",
-          "status": "backlog"
+          "status": "done",
+          "notes": " H1 refuted: SSN tau_pair 0.0 pp, conditional 95% CI [-3.2, +3.3] (50 pairs x 3 replicates); replicate taus -0.7/+3.7/-3.0. Q2 delta -4.7 [-13.7, +4.4]. H3 failed (s101 control). Independent statistics-reviewer recomputation agreed on all point estimates. analysis.md written."
         },
         {
           "id": "phase-4-task-2",
           "name": "Phase verification & checkpoint",
           "description": "Per methodology.md phase checkpoint protocol",
-          "status": "backlog"
+          "status": "done",
+          "notes": " Checkpoint: analysis committed; verdict refuted; LAB_NOTEBOOK entry and VALIDITY fold-in are left to review/close-out per methodology."
         }
       ]
     }
