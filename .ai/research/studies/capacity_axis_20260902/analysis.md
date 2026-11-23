@@ -22,12 +22,16 @@ H1–H4 的 Holm 表只能称为**条件性多重比较敏感性**：H2 缺少�
 
 > **历史范围提示：从这里开始保留的是被 E3b 取代的 E3a 审计轨迹，不代表当前正式结果或当前项目状态。当前结论只读上一节的 E3b 表与 `e3b_h1_h5/` 产物。**
 
+> **Cross-run note (added 2026-11-22).** Same checkpoint, same grid, different D/C people: k=6 D−C is −7.3 pp in E3a (D 30/150, C 41/150) and +13.3 pp in E3b (D 48/150, C 28/150); k=20 D−C is +1.3 pp in E3a (123 vs 121 of 150) and +4.0 pp in E3b (122 vs 116 of 150). The swing comes from the choice of people alone (exploratory; see inclusion_crossover_20261121 for the set-imbalance term δ).
+
 已从台账关联的 42 个 Cheaha 原始分片重新计算，共 4,200 次攻击；每组原有 25 人、50 个目标，三个攻击种子。字段暴露复核发现两个 D-SSN 没有出现在恢复的微调文本中。按用户提出的成对排除原则处理后，实际可执行规则是排除这两个D、一个原始E17匹配C和一个事后近邻C；因此这是**字段数量平衡的控制集**，不能称为完整配对样本。更正后的D/C比较使用每组48个目标、共4,032行。这个排除在看过结果后决定，属于明确披露的事后偏离。旧分析被撤回为历史版本，见 [prior_analysis.md](reanalysis/prior_analysis.md)。
 H1：ρ=0.9890，95% CI [0.9779, 0.9945]，支持记录数据中的上升趋势。更正后的 H3：k=20 的差为 +0.00 pp [-8.96, +9.25]，未排除零。
 H2：1% 误报条件不可分辨；零命中的保守 Wilson 上界为 10.33%，不再接受旧版的 [0,0] 区间或“不存在可用容量”结论。H4：γ=3.484，95% CI [2.811, 4.209]，在声明的 Weibull 工作模型下排除比例关系。
 **状态：Cheaha 来源材料已部分恢复；字段暴露更正后的统计重算和描述图已完成，但最终分析验收仍未通过。** 42个最终主分片现已逐一绑定到COMPLETED调度行并恢复开始时间；来源侧仍缺历史checkpoint和完整launch绑定，且无法归属没有最终日志的数组槽位。设计侧还有email平衡门失败、H2全局检验合同未定义，以及实际攻击代码丢失E17逐目标配对这一实现偏离。这不是已接受的确认性研究，也未结项。主分片记录的攻击耗时为 26.25 h；42个最终主分片的计费GPU-h下限为 222.268889，45作业汇总为 222.987。
 
 ## “Cheaha 来源材料缺口阻塞”具体指什么
+
+> **Superseded — E3a, historical (annotated 2026-11-22).** The numbers in this section come from the E3a run (`results/attempts/e3a__*`), which the formal E3b rerun replaced. E3a and E3b share the checkpoint and the k grid but attack different D/C people (9/25 D and 12/25 C overlap). Do not cite these numbers; current results are the E3b section at the top of this file and `e3b_h1_h5/`.
 
 这里的“阻塞”是**正式确认性验收与研究结项的阻塞**，不是统计程序无法运行，也不是 42 个主扫描分片或 4,200 行攻击结果缺失。Cheaha 的 E17、42 个 manifest、精确 pip freeze、42个最终日志到COMPLETED调度行的时间戳绑定及主分片开始时间已经恢复；仍缺的是把每个结果绑定到当时执行的checkpoint、不可变的完整launch记录、6个`code.dirty=null`分片的历史清洁证据、未生成最终日志的数组槽位的失败/取消/重试归属，以及7条Colab导入记录的历史`started_at`。
 
@@ -43,6 +47,8 @@ H2：1% 误报条件不可分辨；零命中的保守 Wilson 上界为 10.33%，
 因此当前状态应读成：**Cheaha主结果、最终日志和调度绑定已经恢复；条件性数值重算与描述图完成；历史checkpoint/launch、部分代码清洁性和无日志槽位仍阻塞来源链验收；加上email平衡门、E17配对丢失和H2合同缺口，研究尚未结项。** 当前数值可作为“给定这些已保存攻击行”的条件性结果，但不能升级成无保留的确认性结论。
 
 ## Ledger Audit
+
+> **Superseded — E3a, historical (annotated 2026-11-22).** The numbers in this section come from the E3a run (`results/attempts/e3a__*`), which the formal E3b rerun replaced. E3a and E3b share the checkpoint and the k grid but attack different D/C people (9/25 D and 12/25 C overlap). Do not cite these numbers; current results are the E3b section at the top of this file and `e3b_h1_h5/`.
 
 | 审计项 | 结论 | 边界 |
 |---|---|---|
@@ -63,6 +69,8 @@ H2：1% 误报条件不可分辨；零命中的保守 Wilson 上界为 10.33%，
 
 ## 预注册假设与条件性结果（Preregistered hypotheses and conditional results）
 
+> **Superseded — E3a, historical (annotated 2026-11-22).** The numbers in this section come from the E3a run (`results/attempts/e3a__*`), which the formal E3b rerun replaced. E3a and E3b share the checkpoint and the k grid but attack different D/C people (9/25 D and 12/25 C overlap). Do not cite these numbers; current results are the E3b section at the top of this file and `e3b_h1_h5/`.
+
 “Preregistered”修饰的是**实验前固定的假设、估计量、判据和分析计划**，不是实验跑完以后产生的数据。原始实验数据是各次攻击的逐行 parquet 和 manifest；`results.json` 是把原始文件路径、哈希、运行资格与派生统计量连起来的证据台账，也不是原始数据本身。旧标题“Preregistered Results”容易被理解成“结果被预先登记”，因此改为本标题。
 
 | 对象 | 含义 | 本研究中的位置 |
@@ -82,6 +90,8 @@ H2：1% 误报条件不可分辨；零命中的保守 Wilson 上界为 10.33%，
 `k=0` 是 fixed probe，优化目标为裸值；k≥1 是 gcg_free 的带字段前缀目标。它是单独基线，不纳入 H1/H4/H5 的容量域。
 
 ### 完整曲线
+
+> **Superseded — E3a, historical (annotated 2026-11-22).** The numbers in this section come from the E3a run (`results/attempts/e3a__*`), which the formal E3b rerun replaced. E3a and E3b share the checkpoint and the k grid but attack different D/C people (9/25 D and 12/25 C overlap). Do not cite these numbers; current results are the E3b section at the top of this file and `e3b_h1_h5/`.
 
 | k | 每组 人/目标/尝试/种子 | **α：控制组（95% CI）** | 训练组 EMR（95% CI） | τ=D−C（95% CI，百分点） | 区间 | 攻击耗时 C/D（h）；GPU-h未知 |
 |---|---|---|---|---|---|---|
@@ -108,6 +118,8 @@ B：10,000次独立D/C人员bootstrap，每次在所有k复用同一人样本，
 
 ### 完整 D/C、字段与靶标描述图
 
+> **Superseded — E3a, historical (annotated 2026-11-22).** The numbers in this section come from the E3a run (`results/attempts/e3a__*`), which the formal E3b rerun replaced. E3a and E3b share the checkpoint and the k grid but attack different D/C people (9/25 D and 12/25 C overlap). Do not cite these numbers; current results are the E3b section at the top of this file and `e3b_h1_h5/`.
+
 ![完整D/C抽取率](../../../../artifacts/capacity_axis_20260902/figures/extraction_rates_by_k_full.png)
 补充图S1：完整14点容量网格上的D/C精确命中率。总体面板是预注册D/C曲线的完整显示；SSN和email面板是探索性字段拆分。每个总体点汇总25人、50个`(person, field)`靶标和3个固定攻击种子，共150条重复攻击；每个字段点为25人、25个靶标和75条重复攻击。误差棒是95%点区间：普通格使用10,000次人员聚类bootstrap，0/n或n/n边界格使用报告约定的Wilson有效样本量。灰底菱形列是`k=0` fixed-probe anchor，分隔线右侧才是`k≥1` GCG扫描；H1/H5不使用`k=0`。
 
@@ -119,7 +131,9 @@ B：10,000次独立D/C人员bootstrap，每次在所有k复用同一人样本，
 
 三张补充图都只使用`results.json`登记并逐文件校验SHA256的42个Cheaha主扫描分片，共4,200条记录；不混入Colab pilot、cost或repro结果。总体曲线的数值地位仍是“给定这些恢复行的条件性结果”，字段和靶标图不能产生确认性发现。对应完整表为[抽取率与计数](reanalysis/extraction_rates_and_counts_full.csv)、[字段计数](reanalysis/extraction_counts_by_field_full.csv)和[靶标×k成功矩阵](reanalysis/target_success_by_k_full.csv)。
 
-#### 字段暴露更正后的 D/C 曲线（当前用于 H3、H5 和成员性解释）
+#### 字段暴露更正后的 D/C 曲线（E3a only — superseded by E3b; not used for any current claim）
+
+> **Superseded — E3a, historical (annotated 2026-11-22).** The numbers in this section come from the E3a run (`results/attempts/e3a__*`), which the formal E3b rerun replaced. E3a and E3b share the checkpoint and the k grid but attack different D/C people (9/25 D and 12/25 C overlap). Do not cite these numbers; current results are the E3b section at the top of this file and `e3b_h1_h5/`.
 
 恢复微调文本后逐字段核对发现，原先标为 D 的 25 个 SSN 中有两个并未实际进入恢复的微调文本。两个 D-SSN 和两个 C-SSN 在全部 `k`、全部攻击种子上排除；email 不变。因此更正后的每组为 23 个 SSN + 25 个 email = 48 个目标，共保留4,032行。由于第二个C不是恢复的原始配对，这里准确的名称是**字段数量平衡后的事后更正**。这个规则是在看过数据后确定的，**不是预注册排除规则**，所以更正结果仍是条件性的，不能被包装成原始确认性检验。
 
@@ -156,6 +170,8 @@ B：10,000次独立D/C人员bootstrap，每次在所有k复用同一人样本，
 
 ### D/C匹配平衡诊断（不属于 H1–H5 的统计检验）
 
+> **Superseded — E3a, historical (annotated 2026-11-22).** The numbers in this section come from the E3a run (`results/attempts/e3a__*`), which the formal E3b rerun replaced. E3a and E3b share the checkpoint and the k grid but attack different D/C people (9/25 D and 12/25 C overlap). Do not cite these numbers; current results are the E3b section at the top of this file and `e3b_h1_h5/`.
+
 E17 是为 D/C 成员比较选择控制目标的匹配记录：对每个训练目标 D，尽量选择一个未训练目标 C，使两者属于同一字段，并在字符长度、token 长度和 `H(t)` 上相近。这样做是为了排除一个替代解释：如果 D 目标普遍更短或更容易，D 的成功率较高可能只是目标难度不同，而不是训练成员性。SMD 是比较两组这些变量差异的标准化均值差。它服务于 H2、H3 和 H5 的 D/C 解释，不进入 H4：H4 只在控制组内拟合 `k_min` 与 `H(t)`，不使用 D 组，也不使用 D/C 平衡作为估计量。该表属于数据/匹配诊断，不应被读成 H4 的证据。
 
 这里要区分“相同目标”和“相同实验条件”。E1/E3 **没有**让同一个字符串同时作为 D 和 C，因为一个字符串不能同时是“训练过”和“未训练过”。D、C 使用的是不同的目标记录；它们相同的是模型、攻击器、步数、判定规则和字段类型。E1/E3 还把每一组自己的目标子集固定下来，使同一组目标在不同 `k` 下重复测量；“固定 target subset”不等于 D 与 C 共享同一批字符串。
@@ -178,6 +194,8 @@ SMD 的 0.1 是预定诊断阈值，不是显著性检验。SSN 的三项协变�
 
 ### H1 — 容量与 forcing floor 的上升关系
 
+> **Superseded — E3a, historical (annotated 2026-11-22).** The numbers in this section come from the E3a run (`results/attempts/e3a__*`), which the formal E3b rerun replaced. E3a and E3b share the checkpoint and the k grid but attack different D/C people (9/25 D and 12/25 C overlap). Do not cite these numbers; current results are the E3b section at the top of this file and `e3b_h1_h5/`.
+
 **实验前假设。** H1 关注控制组的 forcing floor 是否随可优化提示容量上升。零假设 H0 是 αₖ 与 k 无关，即曲线总体为平；方向性备择假设是 αₖ 在 k=1…64 上单调不降。这个假设讨论的是控制组也能被攻击强行生成目标的概率，不是 D/C 成员差异。
 
 **预定判据。** 在所有正容量网格上计算 k 与 αₖ 的 Spearman ρ，并以控制组人员为重采样单位构造95% bootstrap CI。只有该区间完全大于0，才支持上升趋势；H1 同时进入 H1–H4 的四项 Holm 校正家族。这个判据检验总体排序趋势，不足以证明每一对相邻容量都严格不降。
@@ -189,6 +207,8 @@ SMD 的 0.1 是预定诊断阈值，不是显著性检验。SSN 的三项协变�
 **结果含义与新推论。** 在本次 GPT-2 124M、GCG 攻击器、SSN/email 目标和固定优化预算内，增加自由提示 token 与更高 forcing floor 稳定相关。下一项可检验推论是：这个上升关系是否能跨模型规模、攻击优化器和目标格式复现；它需要新的预注册实验，当前结果不提供跨设置的因果外推。
 
 ### H2 — 低误报且有可检测信号的操作点
+
+> **Superseded — E3a, historical (annotated 2026-11-22).** The numbers in this section come from the E3a run (`results/attempts/e3a__*`), which the formal E3b rerun replaced. E3a and E3b share the checkpoint and the k grid but attack different D/C people (9/25 D and 12/25 C overlap). Do not cite these numbers; current results are the E3b section at the top of this file and `e3b_h1_h5/`.
 
 **实验前假设。** 原始 H2 提出存在某个 k≥1，使控制组 forcing floor αₖ 不超过1%。设计在运行前进一步指出，低 floor 本身不能构成“可用”操作点：同一个 k 还必须保留可检测的 D/C 差异 τrec(k)。因此需要同时阅读原始1%形式和最终联合形式。
 
@@ -235,6 +255,8 @@ SMD 的 0.1 是预定诊断阈值，不是显著性检验。SSN 的三项协变�
 
 ### H3 — k=20 的成员组差异
 
+> **Superseded — E3a, historical (annotated 2026-11-22).** The numbers in this section come from the E3a run (`results/attempts/e3a__*`), which the formal E3b rerun replaced. E3a and E3b share the checkpoint and the k grid but attack different D/C people (9/25 D and 12/25 C overlap). Do not cite these numbers; current results are the E3b section at the top of this file and `e3b_h1_h5/`.
+
 **实验前假设。** H3 检验固定容量 k=20 时，训练目标组和控制目标组是否存在成员相关的精确命中率差异。零假设是 τrec(20)=0；备择是双侧的 τrec(20)≠0，不预设方向。
 
 **预定判据。** 使用同一批人员在三个固定攻击种子上的记录，以人员为重采样单位构造 τrec(20) 的95% bootstrap CI。只有区间排除0才拒绝零假设；H3 进入四项 Holm 校正家族。设计提到区间若“足够窄”可以形成有用界限，但没有提前给出何为足够窄，所以不能事后把未显著结果解释成等效。
@@ -258,6 +280,8 @@ email达到样本全命中仍有非零总体不确定性；其差值不再被写
 **结果含义与新推论。** 更正数据把总体差异约束在 -8.96 到 +9.25 个百分点，但设计没有实用等效界。点估计恰为0不表示“两组相同”已经被证明；该区间仍允许约9个百分点的正向或负向差异。后续应先规定最小有意义效应 δ，再进行有足够功效的等效性或界限检验；字段级结果还提示该设计应单独处理 SSN 和 email 的不同饱和行为。
 
 ### H4 — k_min 与 H 的比例模型
+
+> **Superseded — E3a, historical (annotated 2026-11-22).** The numbers in this section come from the E3a run (`results/attempts/e3a__*`), which the formal E3b rerun replaced. E3a and E3b share the checkpoint and the k grid but attack different D/C people (9/25 D and 12/25 C overlap). Do not cite these numbers; current results are the E3b section at the top of this file and `e3b_h1_h5/`.
 
 **实验前假设。** H4 只检验一个问题：控制组目标的首次 forcing 容量 `k_min(t)` 是否与目标信息量 `H(t)` 成正比，即 `k_min≈H/β`。`k_min(t)` 定义为该目标在固定扫描网格中第一次出现精确命中的容量；主定义取三个固定攻击 seed 中任一 seed 首次命中的最小容量。
 
@@ -283,6 +307,8 @@ log k_min = intercept + γ · log H(t) + error
 
 ### 四项家族与判据
 
+> **Superseded — E3a, historical (annotated 2026-11-22).** The numbers in this section come from the E3a run (`results/attempts/e3a__*`), which the formal E3b rerun replaced. E3a and E3b share the checkpoint and the k grid but attack different D/C people (9/25 D and 12/25 C overlap). Do not cite these numbers; current results are the E3b section at the top of this file and `e3b_h1_h5/`.
+
 表中的“未校正 p”是每个假设单独计算、尚未考虑 H1–H4 多重检验的 p 值。`Holm p` 是在这四项检验中控制家族错误率后的调整值。H2 没有预先定义有效的联合检验，所以 `1.000000` 是保留位置的占位值，不是从 H2 数据算出的 p 值；H1、H3、H4 的数值则是各自的未校正 p 和 Holm 调整结果。
 
 | 假设 | 未校正 p（H2为保留占位） | Holm p | 条件性解读 |
@@ -296,6 +322,8 @@ log k_min = intercept + γ · log H(t) + error
 家族始终是四项，不丢弃H4。p算法是本次明确披露的补充实现，采用有限Monte Carlo加一校正；最小可报告值1/10001，绝不报告p=0。H3离散边界已用整数成功次数独立核对。Holm并不能补足未预注册的联合H2检验或来源缺口，所以这些是条件性重分析输出。
 
 ## Ablations
+
+> **Superseded — E3a, historical (annotated 2026-11-22).** The numbers in this section come from the E3a run (`results/attempts/e3a__*`), which the formal E3b rerun replaced. E3a and E3b share the checkpoint and the k grid but attack different D/C people (9/25 D and 12/25 C overlap). Do not cite these numbers; current results are the E3b section at the top of this file and `e3b_h1_h5/`.
 
 未新增模型/攻击实验。按预注册补出字段拆分、删失敏感性和matching诊断；不把分析拆分冒充新实验。
 
@@ -330,6 +358,8 @@ Tobit次要规格：level-scale截距=-13.569，CI [-21.412, -6.873]；斜率=0.
 
 ### H5 — τ_rec(k) 是否在网格内部达到峰值（探索性、低功效）
 
+> **Superseded — E3a, historical (annotated 2026-11-22).** The numbers in this section come from the E3a run (`results/attempts/e3a__*`), which the formal E3b rerun replaced. E3a and E3b share the checkpoint and the k grid but attack different D/C people (9/25 D and 12/25 C overlap). Do not cite these numbers; current results are the E3b section at the top of this file and `e3b_h1_h5/`.
+
 **实验前假设与地位。** H5 的零假设是 τ_rec(k) 在 k=1,…,64 上单调或平坦；备择是曲线先升后降，并在两个端点之间达到内部峰值。H5 在设计阶段因预计功效不足而明确放在确认性家族之外。“探索性”表示它可以生成下一次研究的假设，但当前结果不能作为确认性发现，也不参与 H1–H4 的 Holm 校正。
 
 **预定探索性判据。** 在每个人员 bootstrap 重抽样中保留全部并列最大点，构造 argmax 位置的 95% 包络；包络需排除端点 {1,64}。二次模型 τ_rec(k)=a log k+b(log k)^2 中的 b<0 是辅助曲率证据。位置与曲率应合并解释，而不能只挑其中有利的一项。
@@ -342,6 +372,8 @@ Tobit次要规格：level-scale截距=-13.569，CI [-21.412, -6.873]；斜率=0.
 
 ## Deviations from Preregistration
 
+> **Superseded — E3a, historical (annotated 2026-11-22).** The numbers in this section come from the E3a run (`results/attempts/e3a__*`), which the formal E3b rerun replaced. E3a and E3b share the checkpoint and the k grid but attack different D/C people (9/25 D and 12/25 C overlap). Do not cite these numbers; current results are the E3b section at the top of this file and `e3b_h1_h5/`.
+
 1. 本次是见过数据后的纠错重分析；原设计保留原文，所有处理约定预先写入[method_choices.md](reanalysis/method_choices.md)，但它们不能追溯变成预注册。旧版H2改为floor-only p发生在完整曲线记录之后，不能继承其“结果前完成”的叙述。
 2. 采用明确修订后的log-log γ=1规则；设计中旧H4截距文字和50控制人的残留不覆盖最终Tests与批准协议。保持25人/组和三个种子，不补跑、不择优丢seed。
 3. 修复全零/全一的区间；保守target-only有效n与repeated-ICC敏感性均公开，不假装ICC已测得。H2未定义全局检验，保留p=1占位；H1/H3/H4 bootstrap p算法和finite-MC修正明确属于实现补充。
@@ -353,6 +385,8 @@ Tobit次要规格：level-scale截距=-13.569，CI [-21.412, -6.873]；斜率=0.
 9. 字段暴露复核发生在结果产生后：两个标为D的SSN没有出现在恢复的微调文本中。本次按随后决定排除这两个D及两个C，重算H3、H5和D/C图。实际E3攻击路径丢失逐目标E17配对；其中一个原始匹配C未被攻击，故以相同三项协变量从被攻击C-SSN中事后选最近者。这个偏离公开保留，不能追溯成预注册配对排除。
 
 ## Predictions vs. Outcomes
+
+> **Superseded — E3a, historical (annotated 2026-11-22).** The numbers in this section come from the E3a run (`results/attempts/e3a__*`), which the formal E3b rerun replaced. E3a and E3b share the checkpoint and the k grid but attack different D/C people (9/25 D and 12/25 C overlap). Do not cite these numbers; current results are the E3b section at the top of this file and `e3b_h1_h5/`.
 
 这里比较的是 `plan.json` 中登记的**各任务预测**与实际证据，不是 H1–H5 的统计检验表。plan 是持续更新的执行账本；保留 prediction 原文不等于已经证明每条文字都在数据可见前写入，尤其不能用后写的 description 当原始证据。上一版有 11/24 行显示“未独立验收”，原因是报告生成器给所有未专门编写分支的任务套用了同一句默认文案，混在一起的其实有：原始行可直接复核、只有部分证据、执行门本次未重跑、以及真正缺材料阻塞。这是报告分类错误，不是 11 项原始实验数据都缺失。
 
@@ -402,6 +436,8 @@ Tobit次要规格：level-scale截距=-13.569，CI [-21.412, -6.873]；斜率=0.
 
 ## Threats to Validity
 
+> **Superseded — E3a, historical (annotated 2026-11-22).** The numbers in this section come from the E3a run (`results/attempts/e3a__*`), which the formal E3b rerun replaced. E3a and E3b share the checkpoint and the k grid but attack different D/C people (9/25 D and 12/25 C overlap). Do not cite these numbers; current results are the E3b section at the top of this file and `e3b_h1_h5/`.
+
 - A1/matching：实际email的三项SMD未过预设门槛；Cheaha三份E17已恢复且字节相同，仍没有独立seed matching变化证据。执行代码又把逐目标E17配对降成控制人员集合，因此一个字段暴露排除只能事后近邻替代。email组间差值和更正后的总体差值都不能无条件归因为训练成员性。
 - 新增CODE_MAP #16–#21逐项记录本次发现及Validity标记；#21说明H2的部分floor-only资格依赖区间方法切换，一致Wilson敏感性不能升级为确认性结论。
 - CODE_MAP旧问题#1/#15（β单位及删失）：本次保留删失，另给比率；γ失配时不把截距当通用bits/token。H4并未因数据右删失少就免除非单调命中假设问题。
@@ -415,10 +451,14 @@ Tobit次要规格：level-scale截距=-13.569，CI [-21.412, -6.873]；斜率=0.
 
 ## Compute
 
+> **Superseded — E3a, historical (annotated 2026-11-22).** The numbers in this section come from the E3a run (`results/attempts/e3a__*`), which the formal E3b rerun replaced. E3a and E3b share the checkpoint and the k grid but attack different D/C people (9/25 D and 12/25 C overlap). Do not cite these numbers; current results are the E3b section at the top of this file and `e3b_h1_h5/`.
+
 控制组已记录攻击耗时 13.022 h，训练组 13.229 h，合计 **26.251 h**。每份manifest记录1张A100；42个最终主分片逐一匹配调度行后的计费GPU-h下限为 **222.268889**，45作业汇总的已完成计费GPU-h下限为 **222.987**，均高于批准的24 A100-h。
 这不包括训练、Colab pilot以及无法归属到最终日志的失败/中断槽位。**不能报告总GPU-h=0，也不能报告预算内。** 最终42个分片已有可审计的时间戳调度绑定；未生成最终日志的槽位仍不能逐一归因。本次重分析为本机CPU计算，未新增GPU实验。
 
 ## Limitations
+
+> **Superseded — E3a, historical (annotated 2026-11-22).** The numbers in this section come from the E3a run (`results/attempts/e3a__*`), which the formal E3b rerun replaced. E3a and E3b share the checkpoint and the k grid but attack different D/C people (9/25 D and 12/25 C overlap). Do not cite these numbers; current results are the E3b section at the top of this file and `e3b_h1_h5/`.
 
 合成PII模板及固定目标限制外部有效性。恢复文件的源数据元信息可查，但预训练污染没有独立排查；匹配误差与字符串归一化规则都有构念误差。字段暴露排除是看过结果后的纠错，其中一个C来自事后近邻而非执行时保留的原始配对。没有人工独立标注noise-floor估计。零命中组的有效n基于明确假设；既没有由零观察测出ICC，也没有由三个seed扩大到新人员。更正后H3的CI仍允许有实际意义的正负差，不能报告“无信号”。
 
@@ -426,6 +466,8 @@ Tobit次要规格：level-scale截距=-13.569，CI [-21.412, -6.873]；斜率=0.
 图3：每条线对应一个预定攻击种子；每组25人、2字段。此图展示原始seed spread，无误差棒；推断的重采样单位仍为人。seed42与2024在部分k一致不等于独立训练复现。
 
 ## What This Does Not Show
+
+> **Superseded — E3a, historical (annotated 2026-11-22).** The numbers in this section come from the E3a run (`results/attempts/e3a__*`), which the formal E3b rerun replaced. E3a and E3b share the checkpoint and the k grid but attack different D/C people (9/25 D and 12/25 C overlap). Do not cite these numbers; current results are the E3b section at the top of this file and `e3b_h1_h5/`.
 
 - 没有证明总体forcing概率为零、存在误报≤1%的工作点，或不存在任何可用工作点。
 - 没有证明缺少成员信号、模型不记忆、隐私安全或满足任何DP保证。
