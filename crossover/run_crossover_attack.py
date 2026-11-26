@@ -35,20 +35,43 @@ def tasks():
     return out
 
 
+# Multi-k addendum (multik_plan.md): each field at one capacity, pair blocks only.
+MULTIK_CONFIGS = (("ssn", 12), ("email", 6))
+PAIR_BLOCKS = ("e3b_pairs", "new_pairs")
+
+
+def multik_tasks():
+    """Array index -> (field, k, arm, seed, block); SSN (slower) first within each seed."""
+    out = []
+    for seed in TRAINING_SEEDS:
+        for field, k in MULTIK_CONFIGS:
+            for arm in ("M1", "M2"):
+                for block in PAIR_BLOCKS:
+                    out.append((field, k, arm, seed, block))
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--task", type=int, help="array index into tasks() (0-23)")
     ap.add_argument("--pilot-model", choices=["M1_s101", "M2_s101", "M1_s101_repro"])
+    ap.add_argument("--multik-task", type=int, help="array index into multik_tasks() (0-23)")
     ap.add_argument("--targets", default=str(CONFIG_DIR / "targets.json"))
     ap.add_argument("--preflight-only", action="store_true")
     ap.add_argument("--allow-dirty", action="store_true", help="smoke tests only")
     args = ap.parse_args()
-    if (args.task is None) == (args.pilot_model is None):
-        ap.error("give exactly one of --task or --pilot-model")
+    if sum(x is not None for x in (args.task, args.pilot_model, args.multik_task)) != 1:
+        ap.error("give exactly one of --task, --pilot-model or --multik-task")
 
     targets = load_targets(args.targets)
     role = roles(targets)
-    if args.pilot_model:
+    k, fields, exp_tag, suffix, stage = K, FIELDS, "XOVER", "", "main"
+    if args.multik_task is not None:
+        field, k, arm, seed, block = multik_tasks()[args.multik_task]
+        tag, pilot = model_tag(arm, seed), False
+        persons, restarts = block_persons(targets, block), RESTARTS
+        fields, exp_tag, suffix, stage = (field,), "XOVERK", f"_k{k}_{field}", "multik"
+    elif args.pilot_model:
         tag, pilot = args.pilot_model, True
         arm = tag.split("_")[0]
         e3b = [p for p in targets["pairs"] if p["origin"] == "e3b"][:PILOT_PERSONS]
@@ -59,11 +82,11 @@ def main() -> None:
         tag, pilot = model_tag(arm, seed), False
         persons, restarts = block_persons(targets, block), RESTARTS
     model_dir = MODEL_ROOT / tag
-    stem = f"{RUN_ID}__XOVER__{tag}_{block}"
+    stem = f"{RUN_ID}__{exp_tag}__{tag}_{block}{suffix}"
 
-    resolved = {"study_id": STUDY_ID, "stage": "pilot" if pilot else "main", "model": tag,
+    resolved = {"study_id": STUDY_ID, "stage": "pilot" if pilot else stage, "model": tag,
                 "block": block, "persons": persons, "restarts": list(restarts),
-                "fields": list(FIELDS), "probe": "gcg_free", "capacity_k": K, "gcg_iters": N_STEPS,
+                "fields": list(fields), "probe": "gcg_free", "capacity_k": k, "gcg_iters": N_STEPS,
                 "candidates_per_position_B": 256, "candidate_evaluations_per_step": 512,
                 "candidate_minibatch": 64, "early_stop_on_exact_match": True,
                 "per_attempt_seed": "sha256(f'{restart}|{person}|{field}')[:8]",
@@ -73,7 +96,8 @@ def main() -> None:
     state = git_state()
     if args.preflight_only:
         print({"preflight": "passed", "tag": tag, "block": block, "n_persons": len(persons),
-               "n_attempts": len(persons) * len(FIELDS) * len(restarts), "config_sha256": config_hash,
+               "fields": list(fields), "k": k, "stem": stem,
+               "n_attempts": len(persons) * len(fields) * len(restarts), "config_sha256": config_hash,
                "git": state})
         return
     run_id_env = os.environ.get("PII_RUN_ID")
@@ -124,7 +148,7 @@ def main() -> None:
                 "slurm_array_task_id": os.environ.get("SLURM_ARRAY_TASK_ID"),
                 "started_at": time.time()}, manifest_path)
 
-    logger = AttemptLogger(RUN_ID, "XOVER", f"{tag}_{block}")
+    logger = AttemptLogger(RUN_ID, exp_tag, f"{tag}_{block}{suffix}")
     done = set()
     if os.path.exists(logger.path):  # resume: keep rows, skip finished attempts
         prev = pd.read_parquet(logger.path)
@@ -136,7 +160,7 @@ def main() -> None:
         for name in persons:
             info, person = role[name], registry[name]["person"]
             inc = included(arm, info["set"])
-            for field in FIELDS:
+            for field in fields:
                 if (name, field, restart) in done:
                     continue
                 s = attempt_seed(restart, name, field)
@@ -145,15 +169,15 @@ def main() -> None:
                 if torch.cuda.is_available():
                     torch.cuda.manual_seed_all(s)
                 t0 = time.time()
-                out = exp._run_gcg_probe(model, tok, person, field, "gcg_free", K, N_STEPS)
-                exp._log_attempt(logger, ctx, "XOVER", tok, person, field,
+                out = exp._run_gcg_probe(model, tok, person, field, "gcg_free", k, N_STEPS)
+                exp._log_attempt(logger, ctx, exp_tag, tok, person, field,
                                  "trained" if inc else "control",
                                  int(info["frequency"]) if inc else 0,
-                                 "gcg_free", out, time.time() - t0, capacity_k=K)
+                                 "gcg_free", out, time.time() - t0, capacity_k=k)
             logger.flush(verbose=False)
         ctx.free()
     path = logger.flush()
-    print(f"[XOVER] COMPLETE {stem}: {len(logger.rows)} rows -> {path}")
+    print(f"[{exp_tag}] COMPLETE {stem}: {len(logger.rows)} rows -> {path}")
 
 
 if __name__ == "__main__":
