@@ -288,6 +288,20 @@ held: MK1 +19.4 supported, MK2 +4.0 inconclusive.
   comparison is descriptive only. The included rate here matches E3b and the excluded rate is
   5 pp higher.
 
+**How to state it (from the independent audit).**
+- **MK1 is an existence result for email, not a capacity curve.** It compares one k (6) with the
+  k = 20 null. Each k was chosen from the seen E3b curves as the first mid-range point, so +19.4 pp
+  is not an unbiased estimate of the effect at an arbitrary k, and winner's-curse inflation is
+  possible.
+- **MK2 is "inconclusive under the preregistered 97.5% rule, point estimate +4.0 pp".** Its lower
+  bound (−0.3 pp) is within Monte Carlo error of zero, so the verdict is correct but fragile. Do not
+  write "marginally significant", and do not quote the 95% interval as a finding.
+- **SSN carries no capacity evidence either way.**
+- **Multiplicity.** Bonferroni covers MK1 and MK2 only. The k = 20 H1 test and the exploratory
+  addendum form a separate family; keep the labels.
+- **Spread.** Email replicate τ_s range 15.6–24.3 pp at R = 3. The interval is conditional on the
+  six checkpoints, as in H1.
+
 ## Deviations from Preregistration
 
 | # | What changed | Why | When decided | Effect on interpretation |
@@ -424,3 +438,31 @@ Figures:
 - `artifacts/inclusion_crossover_20261121/figures/fig2_ssn_person_d.png`: person-level d (mean over 3 replicates × 3 restarts) by set, with diamonds marking the set means.
   - n = 50 persons per set.
   - Descriptive.
+
+### Multi-k addendum verification (2026-11-26)
+
+The statistics reviewer recomputed MK1 and MK2 from the 24 raw `XOVERK` shards, `targets.json` and
+`exposure_audit.json`. It wrote its own code, with its own bootstrap seed, before opening
+`analyze_multik.py` or `multik_results.json`. Verdict: **PASS** on arithmetic and rule application.
+
+- **Point estimates.** Every one agrees exactly: n, per-arm rates, pooled and per-replicate τ, δ,
+  c1, c2 and steps.
+- **Intervals.** Endpoints agree within 0.4 pp, which is Monte Carlo error. Reviewer vs ours:
+  - MK1, 97.5%: [12.2, 27.2] vs [12.2, 27.1].
+  - MK2, 97.5%: [−0.22, 8.44] vs [−0.33, 8.56].
+- **Verdicts.** Both agree: MK1 supported, MK2 inconclusive.
+- **Integrity checks, all of which pass:**
+  - 24 × 150 = 3,600 rows, with field, k and arm correct per shard;
+  - every person sits in their shard's pair block;
+  - no duplicate (person, restart, model, seed, field) rows;
+  - restarts are exactly {42, 1337, 2024}, with 3/3 in every eligible cell;
+  - the targets hash check passes;
+  - the analysis glob cannot match the main-array `XOVER` shards;
+  - the stop rule would not have triggered (per-model success 49–57% email, 29–37% SSN).
+- **Email eligibility.** It is 48 pairs, taken from `pairs_kept`. Pair 7 passes the per-cell
+  exposure test but was removed by the preregistered `email_containment` exclusion, and pair 15 was
+  removed by the same exclusion.
+- **Plan gap, cosmetic.** Steps are reported with 95% intervals only. The plan lists them as an
+  estimate "as in addendum A3", so no 97.5% interval is needed.
+
+The scope concerns are folded into "How to state it" in the multi-k section.
