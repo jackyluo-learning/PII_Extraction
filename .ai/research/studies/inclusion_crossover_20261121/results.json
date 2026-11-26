@@ -1300,6 +1300,40 @@
       ],
       "notes": "150/150 attempts; slurm=41491021",
       "started_at": "2026-11-21T23:04:31.120392+00:00"
+    },
+    {
+      "run_id": "inclusion_crossover_20261121__addendum_likelihood",
+      "arm": "addendum:A1_A2_likelihood",
+      "seed": null,
+      "run_status": "completed",
+      "task_id": "addendum",
+      "phase": "analysis",
+      "config_hash": null,
+      "code_commit": "93692ded69a69d139aea02c38d1eaa5a41c042ad",
+      "code_dirty": false,
+      "dataset_version": "c89b3646fd6575237e2e10b6f429cc572e131cb7d986ff3ca30e0af1c0353e3a",
+      "metrics": {
+        "n_rows": 13656,
+        "n_items": 1636,
+        "n_documents": 1436,
+        "spans_not_found": 796
+      },
+      "wall_clock_s": 158,
+      "accelerator_type": "NVIDIA A100 80GB PCIe",
+      "accelerator_count": 1,
+      "accelerator_hours": 0.0439,
+      "est_cost_usd": 0,
+      "tuning_trials": 0,
+      "artifacts": [
+        {
+          "path": "results/addendum/likelihood_scores.parquet",
+          "role": "scores",
+          "bytes": 133564,
+          "sha256": "2768d10582cadd381fdc9b5e7d822adcab3d1815339fee1f23a04564763e556f"
+        }
+      ],
+      "notes": "Exploratory signal addendum (addendum_signal_plan.md); teacher-forced likelihood on all six checkpoints; slurm=41593833. Not a confirmatory run.",
+      "started_at": "2026-11-26"
     }
   ],
   "repro_check": {

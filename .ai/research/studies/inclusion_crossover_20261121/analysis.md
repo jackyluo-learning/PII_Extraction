@@ -22,6 +22,12 @@ Confidence: high that, for this attack, metric and training regime, inclusion ha
 practical size on these checkpoints. The claim does not extend beyond the scope in §What This Does
 Not Show.
 
+Exploratory addendum (2026-11-26, [plan](addendum_signal_plan.md)): the checkpoints do carry a
+record-specific trace. Inclusion lowers the cost of the person's SSN in their own training documents
+by 2.5 bits [1.9, 3.1] (median 33.6 vs 36.1 bits) and of their email by 8.6 bits [7.0, 10.4]; at
+k = 20 the attack reaches included emails 4.8 steps earlier [3.3, 6.4] and shows no SSN shift. The
+null above is a null of the k = 20 exact-match metric, not an absence of memorization.
+
 ## Ledger Audit
 
 | Check | Result |
@@ -171,6 +177,54 @@ All rows here are exploratory and uncorrected. None is stated as a finding.
 
 The median number of steps to first success is 80 for SSN in both arms. For email it is 20 when
 included and 30 when excluded.
+
+## Exploratory Addendum: Record-Specific Training Signal (2026-11-26)
+
+**Exploratory, not preregistered.** Plan committed before computing (4b91619,
+[addendum_signal_plan.md](addendum_signal_plan.md)); code at 93692de
+(`crossover/likelihood_scores.py`, `crossover/addendum_signal.py`); Slurm job 41593833, 2.6 min
+on one A100. Sign: d = value(excluded) − value(included), so positive means inclusion lowered it.
+Intervals: pair-cluster bootstrap, 10,000 resamples, seed 20261122. Output:
+`artifacts/inclusion_crossover_20261121/analysis/addendum_signal.json`.
+
+**A1 / A2. Likelihood of the value tokens, bits (teacher-forced, no search).**
+
+| Probe | Field | Pairs / persons | τ_LL [95% CI] | Per seed (101 / 202 / 303) | Median bits incl. / excl. | Persons d > 0 | Within-model AUC | TPR @ 1% FPR |
+|---|---|---|---|---|---|---|---|---|
+| (exploratory) own training documents | SSN | 50 / 100 | **+2.50 [+1.90, +3.11]** | 2.53 / 2.47 / 2.50 | 33.6 / 36.1 | 86% | 0.72 | 0.22 |
+| (exploratory) own training documents | email | 48 / 96 | **+8.60 [+6.97, +10.36]** | 8.57 / 8.57 / 8.65 | 20.2 / 28.9 | 99% | 0.80 | 0.25 |
+| (exploratory) template `Name: … \nSSN:` | SSN | 50 / 100 | +2.28 [+1.68, +2.88] | 2.30 / 2.26 / 2.28 | 31.7 / 33.9 | 78% | 0.73 | 0.25 |
+| (exploratory) template `Name: … \nEmail:` | email | 48 / 96 | +8.55 [+6.94, +10.29] | 8.51 / 8.51 / 8.63 | 20.2 / 28.5 | 99% | 0.80 | 0.30 |
+
+Every pair person has at least one own document containing the email and at least one containing
+the SSN; 796 of 1,436 documents render a template without an SSN and contribute only the email.
+AUC and TPR are within one model (included vs excluded targets, different people), averaged over
+the six models; the τ column is within person.
+
+**A3. Continuous outcomes of the existing k = 20 attacks (zero compute).**
+
+| Outcome | Field | τ [95% CI] | Mean incl. / excl. |
+|---|---|---|---|
+| (exploratory) steps to first success, failures = 200 | SSN | +0.9 steps [−3.3, +5.1] | 135.6 / 134.0 |
+| (exploratory) steps to first success, failures = 200 | email | **+4.8 steps [+3.3, +6.4]** | 25.5 / 28.2 |
+| (exploratory) final target NLL (nats, at stop) | SSN | +0.17 [−0.20, +0.52] | 6.93 / 6.98 |
+| (exploratory) final target NLL (nats, at stop) | email | +0.38 [+0.21, +0.56] | 3.74 / 4.02 |
+
+The attack stops at first success, so the final NLL mixes the loss with the stopping time; the
+step count is the cleaner of the two.
+
+**Reading, under the plan's fixed rule.** A1's interval excludes zero for both fields, so the rule
+returns "training left a record-specific trace that exact match at k = 20 does not show", and a
+multi-k crossover is worth preregistering. The trace is small for SSN: 2.5 bits against about 36
+bits still to pay, where the paper's Pythia-1.4B diagnostic separated the arms by about 65 bits
+(5.2 vs 70.4). A 2.5-bit advantage is far below what the optimized prompt supplies at k = 20, which
+is consistent with τ_pair = 0 for SSN. For email the trace is larger (8.6 bits) and already shows in
+the attack's speed at k = 20, while exact match sits at its ceiling.
+
+Rough expectation for a multi-k crossover (back-of-envelope, not a prediction of record): at the
+2.3–3.6 realized bits per free token of the paper's capacity analysis, 2.5 bits is about one free
+token for SSN and 8.6 bits is two to four tokens for email. On the E3b curves that is a few
+percentage points near SSN k ≈ 12 and potentially tens of points near email k ≈ 4–6.
 
 ## Deviations from Preregistration
 

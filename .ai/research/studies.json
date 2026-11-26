@@ -229,8 +229,8 @@
       "plan_path": ".ai/research/studies/inclusion_crossover_20261121/plan.json",
       "results_path": ".ai/research/studies/inclusion_crossover_20261121/results.json",
       "compute": {
-        "runs_completed": 34,
-        "accelerator_hours": 33.21,
+        "runs_completed": 35,
+        "accelerator_hours": 33.25,
         "est_cost_usd": 0,
         "budget_accelerator_hours": null,
         "budget_status": "approved without ceiling by user 2026-11-21; estimate ~54 A100-h; confirm_above 60 (per phase)"
