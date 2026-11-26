@@ -28,6 +28,12 @@ by 2.5 bits [1.9, 3.1] (median 33.6 vs 36.1 bits) and of their email by 8.6 bits
 k = 20 the attack reaches included emails 4.8 steps earlier [3.3, 6.4] and shows no SSN shift. The
 null above is a null of the k = 20 exact-match metric, not an absence of memorization.
 
+Preregistered multi-k addendum (2026-11-26, [plan](multik_plan.md)): at lower capacity the same
+crossover detects inclusion. **MK1 (email, k = 6) is supported**: τ_pair = +19.4 pp, 97.5% CI
+[+12.2, +27.1], all three replicates positive. **MK2 (SSN, k = 12) is inconclusive**: +4.0 pp
+[−0.3, +8.6]. Whether an exact-match audit sees inclusion depends on the prompt capacity it is run
+at.
+
 ## Ledger Audit
 
 | Check | Result |
@@ -226,6 +232,62 @@ Rough expectation for a multi-k crossover (back-of-envelope, not a prediction of
 token for SSN and 8.6 bits is two to four tokens for email. On the E3b curves that is a few
 percentage points near SSN k ≈ 12 and potentially tens of points near email k ≈ 4–6.
 
+## Preregistered Addendum: Multi-k Crossover (2026-11-26)
+
+**Preregistered** in [multik_plan.md](multik_plan.md) (cdf2d19) before any attempt at these
+capacities existed. Code at dd859eb (`crossover/run_crossover_attack.py --multik-task`), analysis
+script committed before the run finished (eef98d7, `crossover/analyze_multik.py`). Slurm array
+41593878, 24/24 tasks completed, 3,600/3,600 attempts, 150 per shard, one commit, `dirty: false`.
+Same six checkpoints, pairs, attack, restarts and decision rule as H1; only the capacity changes.
+Intervals: pair-cluster bootstrap, 10,000 resamples, seed 20261126, conditional on the three
+replicates; 97.5% for the tests (Bonferroni over two). Output:
+`artifacts/inclusion_crossover_20261121/analysis/multik_results.json` (sha256 63d989ea09edf430…).
+
+Stop rule: the first SSN k = 12 shards showed 10–36% success per arm, and no configuration was at
+0% or 100% in both arms, so the rule did not trigger. The full email k = 6 grid was read only at
+analysis time.
+
+| Test | Field, k | Pairs / persons | Rate incl. / excl. | **τ_pair** | **97.5% CI** | 95% CI | Per replicate (101 / 202 / 303) | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| MK1 | email, 6 | 48 / 96 | 62.0 / 42.6 | **+19.4** | **[+12.2, +27.1]** | [+13.0, +25.9] | +18.4 / +15.6 / +24.3 | **SUPPORTED** |
+| MK2 | SSN, 12 | 50 / 100 | 34.0 / 30.0 | **+4.0** | **[−0.3, +8.6]** | [+0.2, +8.0] | +2.3 / +5.7 / +4.0 | **INCONCLUSIVE** |
+
+All values in pp. MK1 meets both conditions of the rule: the 97.5% lower bound is above zero and all
+three replicates are positive. MK2's three replicates are positive, but its 97.5% interval includes
+zero, so it is not supported; its upper bound (+8.6) is above +5, so it is not refuted. Its 95%
+interval excludes zero, but the 95% interval is not the preregistered test.
+
+Estimates, not tested:
+
+| Quantity | MK1 (email, k = 6) | MK2 (SSN, k = 12) |
+|---|---|---|
+| δ, set imbalance [95% CI] | +0.2 [−10.3, +11.2] | −2.2 [−10.2, +5.3] |
+| c1, single-model D−C on M1 [95% CI] | +19.7 [+7.9, +31.7] | +1.8 [−6.7, +10.0] |
+| c1 per replicate (101 / 202 / 303) | +14.6 / +16.7 / +27.8 | +1.3 / +5.3 / −1.3 |
+| c2 (M2 side) | +19.2 | +6.2 |
+| Steps to first success, faster when included (failures = 200) [95% CI] | **34.6 [24.2, 45.1]** | 3.0 [−2.0, +8.0] |
+
+Compute: 26.1 A100-h (email k = 6 9.8, SSN k = 12 16.3), against the plan's estimate of about 27.
+
+**Predictions vs. outcomes.** The plan recorded "MK1 τ in the tens of percentage points (likely
+supported); MK2 τ of a few points, with the interval likely including zero (inconclusive)". Both
+held: MK1 +19.4 supported, MK2 +4.0 inconclusive.
+
+**Reading.**
+- On the same six checkpoints, the same records and the same attack, inclusion has no effect on
+  email exact match at k = 20 (ceiling, τ = −0.1) and raises it by 19 pp at k = 6. The prompt
+  capacity decides whether the inclusion effect is visible to exact match. This is the claim
+  multik_plan.md said MK1 would license.
+- For SSN, the direction agrees with the 2.5-bit likelihood trace (+4.0 pp, every replicate
+  positive), but this design cannot separate it from zero. The plan had flagged MK2 as underpowered
+  for an effect of this size.
+- At email k = 6 the single-model c1 (+19.7) sits on τ_pair (δ = +0.2). Here the paper's D−C on
+  one model would have given the right answer, though its 95% interval is about 1.8 times wider than τ_pair's and
+  its replicate range is 13 pp. At SSN k = 20, c1 was −4.7 against τ = 0.0.
+- The E3b single-model email k = 6 contrast was 62.7 vs 37.3 (+25.4). H3 failed, so this
+  comparison is descriptive only. The included rate here matches E3b and the excluded rate is
+  5 pp higher.
+
 ## Deviations from Preregistration
 
 | # | What changed | Why | When decided | Effect on interpretation |
@@ -300,7 +362,11 @@ pairs, with the sign consistent across replicates.
 | Pilot attacks | 3 | 0.14 |
 | Main attacks on M1 models | 12 | 13.52 |
 | Main attacks on M2 models | 12 | 13.83 |
-| **Total** | 34 | **33.21** (protocol estimate about 54; no ceiling set; confirm_above 60) |
+| **Total, main study** | 34 | **33.21** (protocol estimate about 54; no ceiling set; confirm_above 60) |
+| Exploratory likelihood addendum | 1 | 0.04 |
+| Multi-k addendum, email k = 6 (12 shards) | 12 | 9.78 |
+| Multi-k addendum, SSN k = 12 (12 shards) | 12 | 16.30 |
+| **Total, including addenda** | 59 | **59.34** |
 
 Cost is $0 because Cheaha is an institutional allocation. The arms used equal compute by design.
 
@@ -329,7 +395,13 @@ Cost is $0 because Cheaha is an institutional allocation. The arms used equal co
   variance has 2 df.
 - **Not** comparable with the E3b numbers (+4.0, +8.7, +28.7) as replication or failure: H3 failed, so
   any gap is retrain variation.
-- **Not** an email result. Email is at ceiling everywhere.
+- **Not** an email result at k = 20, where email is at ceiling everywhere. The email inclusion effect
+  is the k = 6 multi-k result (MK1).
+- **Not** an SSN inclusion effect at k = 12. MK2 is inconclusive under its preregistered 97.5% rule.
+  Its 95% interval excluding zero is not the test.
+- **Not** a capacity curve. Each field was attacked at one extra capacity, chosen from the E3b
+  curves. MK1 shows that the effect is visible at k = 6 and invisible at k = 20 for email. It does
+  not show where the effect turns on or how it scales.
 
 ## Verification
 

@@ -223,14 +223,14 @@
         "percentage": 100.0
       },
       "created_at": "2026-11-21T10:19:17.039307+00:00",
-      "updated_at": "2026-11-22T23:24:26.072952+00:00",
+      "updated_at": "2026-11-26T18:40:00+00:00",
       "verdict": "refuted",
       "protocol_path": ".ai/research/studies/inclusion_crossover_20261121/protocol.md",
       "plan_path": ".ai/research/studies/inclusion_crossover_20261121/plan.json",
       "results_path": ".ai/research/studies/inclusion_crossover_20261121/results.json",
       "compute": {
-        "runs_completed": 35,
-        "accelerator_hours": 33.25,
+        "runs_completed": 59,
+        "accelerator_hours": 59.34,
         "est_cost_usd": 0,
         "budget_accelerator_hours": null,
         "budget_status": "approved without ceiling by user 2026-11-21; estimate ~54 A100-h; confirm_above 60 (per phase)"
