@@ -39,3 +39,20 @@ def test_tasks_are_seed_major_and_balanced():
     assert len(t) == 24 and t[0] == ("M1", 101, "e3b_pairs")
     assert [s for _, s, _ in t[:8]] == [101] * 8
     assert Counter((a, s) for a, s, _ in t) == {(a, s): 4 for a in ("M1", "M2") for s in (101, 202, 303)}
+
+
+def test_curve_tasks_are_config_major_and_new():
+    from crossover.run_crossover_attack import CURVE_CONFIGS, MULTIK_CONFIGS, curve_tasks
+    t = curve_tasks()
+    assert len(t) == 96 and len(set(t)) == 96
+    # each configuration occupies one contiguous block of 12 tasks, in CURVE_CONFIGS order
+    assert [(f, k) for f, k, *_ in t[::12]] == list(CURVE_CONFIGS)
+    for i, (field, k) in enumerate(CURVE_CONFIGS):
+        block = t[12 * i:12 * i + 12]
+        assert {(f, kk) for f, kk, *_ in block} == {(field, k)}
+        assert {(arm, seed, b) for _, _, arm, seed, b in block} == {
+            (arm, seed, b) for arm in ("M1", "M2") for seed in (101, 202, 303)
+            for b in ("e3b_pairs", "new_pairs")}
+    # no capacity repeats one that already has data (main k=20, multi-k addendum)
+    assert not set(CURVE_CONFIGS) & (set(MULTIK_CONFIGS) | {("ssn", 20), ("email", 20)})
+
