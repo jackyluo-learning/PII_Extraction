@@ -16,7 +16,7 @@ The paper keeps the earlier intervals for the capacities it already reports.
 
 ---
 
-## Email (written 2026-11-30, 02:00 CST)
+## Email (written 2026-11-30, about 01:45 CST)
 
 ### Summary
 
