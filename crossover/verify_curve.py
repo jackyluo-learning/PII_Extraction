@@ -158,7 +158,10 @@ def main():
     t = summarise(np.mean([vs[k] for k in ks], axis=0), a.boot_seed)
     t["verdict"] = verdict(t)
     c = ref[name]
-    diffs = [abs(t["tau_pair"] - c["tau_pair"])] + [abs(x - y) for x, y in zip(t["ci97_5"], c["ci97_5"])]
+    # The analysis script stores a single-capacity test under "tau_pair" and a mean over
+    # capacities under "tau_pair_mean".
+    ref_est = c["tau_pair"] if "tau_pair" in c else c["tau_pair_mean"]
+    diffs = [abs(t["tau_pair"] - ref_est)] + [abs(x - y) for x, y in zip(t["ci97_5"], c["ci97_5"])]
     diffs += [abs(t["per_replicate"][s] - c["per_replicate"][s]) for s in t["per_replicate"]]
     out[name] = t
     out["max_abs_diff"][name] = max(diffs)
