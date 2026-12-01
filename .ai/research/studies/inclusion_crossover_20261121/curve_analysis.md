@@ -211,3 +211,151 @@ about seven hours at four concurrent jobs (launched 2026-11-29 18:35 CST, comple
   the variation a new seed would add.
 - It says nothing about SSNs. CV2 is reported in its own section when its four
   configurations are complete.
+
+---
+
+## SSN (written 2026-12-01, about 04:20 CST)
+
+### Summary
+
+- **CV2 is refuted.** The mean of tau_pair over k = 16, 24 and 32 is **+0.3 pp, 97.5%
+  interval [-2.8, +3.5]**; the upper bound is below +5 pp. Replicate means are +2.7, -0.8
+  and -1.0 pp, so they do not agree in sign.
+- No new capacity shows an effect: -0.7 pp at k = 8, -1.1 at k = 16, +2.0 at k = 24 and
+  0.0 at k = 32, each with a 95% interval that includes zero.
+- Four of the five predictions held. The one that did not: SSN k = 8 was predicted between
+  0 and +4 pp and came out at -0.7 pp.
+- The crossover's own excluded rates give the same comparable interval as the sweep, from
+  12 upward.
+- By the plan, the SSN null extends to five capacities inside the interval; no statement
+  that the SSN trace is too weak to detect needs revising.
+
+### Evidence check
+
+| Check | Result |
+|---|---|
+| Shards per new configuration | 12 of 12 at k = 8, 16, 24, 32 |
+| Attempts per configuration | 1,800 (150 per shard) |
+| Duplicate (model, training seed, person, random start) | 0 |
+| Persons and pairs | the 100 paired persons, 50 pairs, none excluded |
+| Manifests | 48 of 48 pass `verify_curve.py` (code commit, dirty flag, capacity, field, step budget, random starts, targets hash) |
+| Sanity check of the plan (0% or 100% in both arms at k >= 16) | not triggered at k = 16, 24, 32 |
+| Task states on the cluster | 96 of 96 COMPLETED, none failed (sacct, 2026-12-01 04:15 CST) |
+
+No run is excluded. Seeds per arm: three training seeds; intervals are conditional on these
+three replicates.
+
+### The curve
+
+Rates in percent of attempts; effects in percentage points with 95% pair-bootstrap intervals
+(10,000 resamples of the 50 pairs, all replicates kept). "Steps" is how many optimizer steps
+earlier the first success comes when the record was included (failures count as 200).
+
+| k | Source | Incl. | Excl. | tau_pair [95%] | Replicates (101 / 202 / 303) | c1 [95%] | delta [95%] | Steps [95%] |
+|---|---|---|---|---|---|---|---|---|
+| 8 | new | 8.8 | 9.4 | -0.7 [-3.2, +1.8] | -2.7 / +0.3 / +0.3 | -2.7 [-7.3, +2.0] | -2.0 [-5.9, +1.8] | 0.4 [-1.6, 2.6] |
+| 12 | earlier | 34.0 | 30.0 | +4.0 [+0.2, +7.9] | +2.3 / +5.7 / +4.0 | +1.8 [-6.7, +10.0] | -2.2 [-10.1, +5.4] | 3.0 [-2.0, 8.1] |
+| 16 | new, CV2 | 48.1 | 49.2 | -1.1 [-5.2, +3.2] | +2.3 / -1.0 / -4.7 | -3.6 [-13.3, +6.2] | -2.4 [-11.1, +6.0] | 0.0 [-4.9, 5.1] |
+| 20 | earlier | 62.3 | 62.3 | 0.0 [-3.3, +3.4] | -0.7 / +3.7 / -3.0 | -4.7 [-13.6, +4.4] | -4.7 [-13.7, +4.3] | 0.9 [-3.2, 5.1] |
+| 24 | new, CV2 | 69.6 | 67.6 | +2.0 [-2.2, +6.3] | +4.3 / -1.7 / +3.3 | -2.0 [-10.2, +6.2] | -4.0 [-11.9, +3.9] | 2.7 [-2.6, 8.0] |
+| 32 | new, CV2 | 77.4 | 77.4 | 0.0 [-4.2, +4.2] | +1.3 / +0.3 / -1.7 | -4.7 [-12.4, +3.3] | -4.7 [-11.9, +2.4] | 1.0 [-3.8, 5.7] |
+
+The k = 12 row uses bootstrap seed 20261129 here; its tested interval is the 97.5% one of
+the multi-k addendum, [-0.3, +8.6], which this seed also gives.
+
+### CV2 (SSN, mean over k = 16, 24, 32): inclusion raises success - REFUTED
+
+| Quantity | Value |
+|---|---|
+| Mean of tau_pair over k = 16, 24, 32 | +0.3 pp |
+| 97.5% interval | [-2.8, +3.5] |
+| 95% interval | [-2.5, +3.1] |
+| Replicate means (101 / 202 / 303) | +2.7 / -0.8 / -1.0 |
+| Rule | supported iff the 97.5% lower bound > 0 and all three replicates > 0; refuted iff the 97.5% upper bound < +5 pp |
+| Verdict | refuted: upper bound +3.5 pp < +5 pp |
+
+Refuted here means that an average effect of 5 pp or more over these three capacities is
+excluded at the 97.5% level. It does not mean the effect is exactly zero.
+
+### Estimates that were not tested
+
+- **Each new capacity.** Pairs with a positive, negative and zero difference: 18 / 18 / 14
+  at k = 8, 19 / 24 / 7 at k = 16, 24 / 23 / 3 at k = 24 and 22 / 23 / 5 at k = 32. The
+  largest 95% upper bound is +6.3 pp, at k = 24.
+- **Mean over all five interval capacities {12, 16, 20, 24, 32}:** +1.0 pp, 95% interval
+  [-1.0, +3.0]. This includes k = 12 and k = 20, whose results had been seen.
+- **Set imbalance.** delta is negative at every capacity, between -4.7 and -2.0 pp, and no
+  interval excludes zero. The single-model contrast c1 is below tau_pair at every capacity.
+- **Steps.** No capacity shows an earlier first success when the record was included; every
+  interval includes zero.
+
+### Comparable interval from the crossover's own excluded rates (sensitivity)
+
+At a = 10% the excluded rates are 9.4, 30.0, 49.2, 62.3, 67.6 and 77.4% at k = 8, 12, 16,
+20, 24, 32. The first capacity at or above 10% is 12 and none reaches 90%: the interval is
+open above from 12, as fixed from the sweep checkpoint. The rate at k = 8 is 0.6 points
+below the threshold. The tests did not use this.
+
+### Predictions vs outcomes
+
+| Quantity | Predicted | Observed | Held |
+|---|---|---|---|
+| SSN k = 8 tau_pair | 0 to +4 pp | -0.7 pp | no, 0.7 pp below the range |
+| SSN k = 16 tau_pair | within 5 pp of zero | -1.1 pp | yes |
+| SSN k = 24 tau_pair | within 5 pp of zero | +2.0 pp | yes |
+| SSN k = 32 tau_pair | within 5 pp of zero | 0.0 pp | yes |
+| Mean over k = 16, 24, 32 | -2 to +4 pp | +0.3 pp | yes |
+| CV2 | inconclusive or refuted | refuted | yes |
+
+The falsification rule of the plan concerns email only and was not triggered.
+
+### Independent recomputation
+
+`python crossover/verify_curve.py --field ssn` exits with status 0: point estimates agree
+with `curve_results.json` to 2e-16, the intervals and the verdict agree, and the evidence
+check finds no problem in any of the four configurations.
+
+### Deviations from the plan
+
+- None in the analysis: estimand, pairs, bootstrap, seed, intervals and the decision rule
+  are those of the plan, run by the script committed before the results.
+- Environment: the email section was computed in a virtual environment (numpy 2.5.5, pandas
+  3.1.1, pyarrow 26.0.1) that a temporary-file cleaner removed on 2026-12-01. The SSN section
+  was computed with the system Python 3.9.6 (numpy 1.23.5, pandas 2.3.3, pyarrow 21.0.0).
+  That run reproduces every number of the email section in the stored results file with no
+  difference at 1e-12, intervals included, so the change of environment does not move the
+  results.
+- The run finished at 04:07 CST on 2026-12-01, less than two hours before the submission
+  deadline, after the queue held the array for about seven hours on 2026-11-30.
+
+### What the SSN result changes (plan section "What changes with the result")
+
+CV2 refuted: the SSN null extends to five capacities inside the interval. The statements
+that the SSN trace is too weak to detect stand. A version of the paper that reports six
+capacities per field was built on a copy of the draft and waits for the author's approval;
+without it, the submitted paper is the one that reports the email curve only.
+
+### Threats to validity
+
+- Three training seeds; the interval is conditional on them and does not cover the
+  variation a new seed would add.
+- Fifty pairs. The test excludes an average effect of 5 pp, not a smaller one; at single
+  capacities effects up to about 6 pp are not excluded.
+- At k = 12 the 95% interval lies just above zero while the tested 97.5% interval does not.
+  This was known before the curve and is unchanged.
+- One probe configuration: 200 steps, three random starts, greedy decoding.
+
+### Compute
+
+SSN curve: 7,200 attempts, 66.4 A100-hours of task time with model loading (16.5, 16.1, 15.9
+and 17.8 hours at k = 8, 16, 24, 32), against 67 planned. Wall time 26.8 hours (first task
+started 2026-11-30 01:21 CST, last ended 2026-12-01 04:07 CST).
+
+### What this does not show
+
+- It does not show that the models hold no information about the SSNs they were trained on;
+  the likelihood comparison finds a 2.5-bit trace.
+- It does not exclude an effect at capacities above 32, with a larger step budget, or on
+  other models.
+- It does not test k = 8, 12 or 20 again; the mean test covers k = 16, 24 and 32 only.
+- It does not make any single-capacity estimate a finding; none was tested.

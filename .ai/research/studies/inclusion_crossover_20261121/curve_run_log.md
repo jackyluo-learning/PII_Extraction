@@ -56,3 +56,5 @@ Checks made on existing data only:
 Usage: `python -m crossover.analyze_curve --status-only` lists which configurations are
 complete without computing an outcome; without the flag it writes
 `artifacts/inclusion_crossover_20261121/analysis/curve_results.json`.
+
+- 2026-12-01 04:07 CST: array 41612106 complete, 96 of 96 tasks COMPLETED. The SSN shards and manifests were copied to results/ by the polling loop at 04:10 CST. The loop's analysis step failed because its virtual environment had been removed by a temporary-file cleaner; the analysis was run by hand with the system Python (see curve_analysis.md, SSN, Deviations).
