@@ -376,4 +376,12 @@ analysis rule.
 - **Not testable locally:** the CUDA path, the six checkpoints, generation of the fresh persons
   (Faker is not installed), the M2 corpus scan. These are the cluster steps of the harness phase
   and the known-answer job.
+- **Second round and the commit on the cluster (2026-12-03).** The pilot asked for a second round
+  at SSN k = 12 and email k = 12. Its task table (`configs/tasks_round2.json`, six tasks of 20
+  attempts on the reserve fresh persons) and a job script for task tables
+  (`slurm/copyban_table.slurm`) were added after the pilot. The cluster checkout therefore moves
+  from `1c1587d` to a later commit. Between the two, no file that a run imports changes: the
+  differences are the new table and script, the ledger and plan, and `copyban/merge_shards.py`,
+  which is a local ledger tool. The inputs manifest is unchanged, so every task's config hash is
+  unchanged (checked on main task 0).
 
