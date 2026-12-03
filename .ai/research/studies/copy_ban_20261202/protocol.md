@@ -203,8 +203,8 @@ sbatch --account=jluo slurm/copyban_prepare.slurm
 # 3. Local: lists, donors and pilot map for the fresh persons; inputs manifest; commit = <PIN>; bundle
 /usr/bin/python3 -m copyban.build_inputs --stage pilot
 
-# 4. Known-answer job (about 2 A100-hours)
-sbatch --account=jluo slurm/copyban_known.slurm  # python -m copyban.run_copyban --known-answer
+# 4. Known-answer job (about 2 A100-hours; one task per checkpoint)
+sbatch --account=jluo --array=0-5%4 slurm/copyban_known.slurm   # python -m copyban.run_copyban --known-task I
 
 # 5. First pilot slice and its repeat (about 3 A100-hours)
 sbatch --account=jluo --array=0,2 slurm/copyban_pilot.slurm
@@ -336,3 +336,44 @@ state and fresh persons by 2026-12-07; known-answer job, first slice and pilot p
 - A two-character email rule; an equal-size random-token ban; a check of success at step 0.
 - Any change to the crossover ledgers or shards.
 - Related-work text before the readings listed in the design are done.
+
+## 12. Harness notes (2026-12-02, local work before any GPU run)
+
+Execution details settled while the code was written. None changes a hypothesis, a metric or an
+analysis rule.
+
+- **The ban is a subclass.** `copyban/banned_gcg.py` defines `BannedGCG(InstrumentedGCG)`.
+  `experiments.py` and `gcg_attack.py` are not edited, so the open probe's code is byte-identical
+  to the one that produced the stored attempts. Section 2.4 named the class in `experiments.py`;
+  the subclass is the safer form of the same change.
+- **Ban lists are not shipped.** The runner rebuilds each list from the tokenizer file in the
+  checkpoint directory and compares its size and hash with `configs/ban_list_hashes.json`. The copy
+  under `artifacts/copy_ban_20261202/inputs/ban_lists.json` is for inspection only. The one input
+  with raw values that a run needs is `pilot_persons.json`, which is created on the cluster.
+- **Known-answer expectations are hashes.** `configs/tasks_known.json` holds, for each of the 160
+  sampled attempts, the stored outcome, step counts, likelihood and the hashes of the prompt ids and
+  of the generation; 40 of them also run through the old path. The job is one task per checkpoint
+  (`--known-task 0..5`) and does not need the stored shards on the cluster.
+- **Checkpoint fingerprints** are frozen in `configs/checkpoint_fingerprints.json` from the local
+  crossover manifests; every manifest of a checkpoint carries the same one. The cluster check and
+  the runner compare against them.
+- **Residual-echo columns** are written per attempt by the runner, for the own key and, where a
+  donor exists, the donor's key.
+- **Decode length.** Section 2.2 and the design say "greedy 48 tokens". The code path, unchanged
+  from the crossover runs, decodes the target's length plus 20 new tokens (at most 33 in the stored
+  data). The wording was copied from the crossover protocol; the behaviour is the stored one.
+- **Local gates, all passing** (`/usr/bin/python3 -m copyban.selfcheck`):
+  the two list builders agree on all 256 lists (100 study persons and 28 included pilot persons,
+  two fields); the donor map has zero shared pieces and its optimal cost is confirmed by a second
+  solver; on a small CPU model an empty list reproduces the open probe step by step and no banned
+  token is drawn, offered or accepted; the audit self-test passes; the analysis reproduces the
+  stored crossover estimates at all 12 capacities to 1e-12, and on two random starts of the open
+  probe standing in for own and yoked it returns "refuted" for H1 in both fields; the frozen inputs
+  match a rebuild.
+- **Local smoke run** on a stand-in GPT-2 124M on CPU (two persons, two steps): own and yoked
+  tasks complete, resume skips finished attempts, refusals fire, and the old path equals the new
+  path with an empty list on 6 of 6 attempts.
+- **Not testable locally:** the CUDA path, the six checkpoints, generation of the fresh persons
+  (Faker is not installed), the M2 corpus scan. These are the cluster steps of the harness phase
+  and the known-answer job.
+

@@ -1008,7 +1008,17 @@ statistics and methodology reviewers then re-read the changed decision rules and
 | Data | CONCERNS | Pilot/main boundary relabelled with the four things that cross it; the included pilot persons' longer email keys stated, with a sensitivity table; the population of each quoted ratio stated; scope of the within-person statement; the donor map persisted without keys | The email ban is partial by construction; contamination posture unknown; the Faker version of the registry is not recorded |
 
 ## Deviations
-None. No attempt under any ban exists.
+No deviation from a rule. No attempt under any ban exists.
+
+- **2026-12-02, harness phase, before any run: two corrections of descriptive statements.**
+  (a) This design says the decision rule reads a "48-token greedy output". The code path,
+  unchanged from the crossover runs, decodes the target's length plus 20 new tokens (at most 33
+  tokens in the stored data); the wording was copied from the crossover protocol. The behaviour
+  is the stored one. (b) The donor-to-own size ratio quoted for SSN, 0.71 to 1.48, described one
+  of several assignments with the same optimal cost. The frozen map, built with integer costs and
+  the stated tie-break, gives 0.75 to 1.30 on the whole list and 0.69 to 1.40 on the
+  target-specific part, with zero shared pieces; the email figures are as quoted (0.32 to 5.0,
+  88.5% between 0.8 and 1.25).
 
 For the record, these changes were made while the design was being written on 2026-12-02, all
 before any run: the donor rule changed from a cyclic shift to the assignment that minimizes shared

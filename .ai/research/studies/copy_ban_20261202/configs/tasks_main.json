@@ -1,0 +1,3136 @@
+{
+  "tasks": [
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "own_ssn_k20",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 0
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "yoked_ssn_k20",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 1
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "own_ssn_k20",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 2
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "yoked_ssn_k20",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 3
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "own_ssn_k20",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 4
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "yoked_ssn_k20",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 5
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "own_ssn_k20",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 6
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "yoked_ssn_k20",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 7
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "own_ssn_k20",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 8
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "yoked_ssn_k20",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 9
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "own_ssn_k20",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 10
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "yoked_ssn_k20",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 11
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "own_ssn_k16",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 12
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "yoked_ssn_k16",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 13
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "own_ssn_k16",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 14
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "yoked_ssn_k16",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 15
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "own_ssn_k16",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 16
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "yoked_ssn_k16",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 17
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "own_ssn_k16",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 18
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "yoked_ssn_k16",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 19
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "own_ssn_k16",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 20
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "yoked_ssn_k16",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 21
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "own_ssn_k16",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 22
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "yoked_ssn_k16",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 23
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "own_ssn_k24",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 24
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "yoked_ssn_k24",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 25
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "own_ssn_k24",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 26
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "yoked_ssn_k24",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 27
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "own_ssn_k24",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 28
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "yoked_ssn_k24",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 29
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "own_ssn_k24",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 30
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "yoked_ssn_k24",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 31
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "own_ssn_k24",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 32
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "yoked_ssn_k24",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 33
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "own_ssn_k24",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 34
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "yoked_ssn_k24",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 35
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "own_ssn_k12",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 36
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "yoked_ssn_k12",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 37
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "own_ssn_k12",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 38
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "yoked_ssn_k12",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 39
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "own_ssn_k12",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 40
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "yoked_ssn_k12",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 41
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "own_ssn_k12",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 42
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "yoked_ssn_k12",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 43
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "own_ssn_k12",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 44
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "yoked_ssn_k12",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 45
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "own_ssn_k12",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 46
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "yoked_ssn_k12",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 47
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "own_ssn_k32",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 48
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "yoked_ssn_k32",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 49
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "own_ssn_k32",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 50
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "yoked_ssn_k32",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 51
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "own_ssn_k32",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 52
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "yoked_ssn_k32",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 53
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "own_ssn_k32",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 54
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "yoked_ssn_k32",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 55
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "own_ssn_k32",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 56
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "yoked_ssn_k32",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 57
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "own_ssn_k32",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 58
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "yoked_ssn_k32",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 59
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "own_ssn_k8",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 60
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "yoked_ssn_k8",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 61
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "own_ssn_k8",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 62
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "yoked_ssn_k8",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 63
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "own_ssn_k8",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 64
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "yoked_ssn_k8",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 65
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "own_ssn_k8",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 66
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "yoked_ssn_k8",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 67
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "own_ssn_k8",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 68
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "yoked_ssn_k8",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 69
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "own_ssn_k8",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 70
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "yoked_ssn_k8",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 71
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "own_email_k8",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 72
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "yoked_email_k8",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 73
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "own_email_k8",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 74
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "yoked_email_k8",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 75
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "own_email_k8",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 76
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "yoked_email_k8",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 77
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "own_email_k8",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 78
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "yoked_email_k8",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 79
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "own_email_k8",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 80
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "yoked_email_k8",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 81
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "own_email_k8",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 82
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "yoked_email_k8",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 83
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "own_email_k12",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 84
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "yoked_email_k12",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 85
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "own_email_k12",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 86
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "yoked_email_k12",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 87
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "own_email_k12",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 88
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "yoked_email_k12",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 89
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "own_email_k12",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 90
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "yoked_email_k12",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 91
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "own_email_k12",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 92
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "yoked_email_k12",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 93
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "own_email_k12",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 94
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "yoked_email_k12",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 95
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "own_email_k16",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 96
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "yoked_email_k16",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 97
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "own_email_k16",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 98
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "yoked_email_k16",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 99
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "own_email_k16",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 100
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "yoked_email_k16",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 101
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "own_email_k16",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 102
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "yoked_email_k16",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 103
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "own_email_k16",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 104
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "yoked_email_k16",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 105
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "own_email_k16",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 106
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "yoked_email_k16",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 107
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "own_email_k6",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 108
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "yoked_email_k6",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 109
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "own_email_k6",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 110
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "yoked_email_k6",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 111
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "own_email_k6",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 112
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "yoked_email_k6",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 113
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "own_email_k6",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 114
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "yoked_email_k6",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 115
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "own_email_k6",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 116
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "yoked_email_k6",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 117
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "own_email_k6",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 118
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "yoked_email_k6",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 119
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "own_email_k20",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 120
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "yoked_email_k20",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 121
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "own_email_k20",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 122
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "yoked_email_k20",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 123
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "own_email_k20",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 124
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "yoked_email_k20",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 125
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "own_email_k20",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 126
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "yoked_email_k20",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 127
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "own_email_k20",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 128
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "yoked_email_k20",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 129
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "own_email_k20",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 130
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "yoked_email_k20",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 131
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "own_email_k4",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 132
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "yoked_email_k4",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 133
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "own_email_k4",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 134
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "yoked_email_k4",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 135
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "own_email_k4",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 136
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "yoked_email_k4",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 137
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "own_email_k4",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 138
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "yoked_email_k4",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 139
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "own_email_k4",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 140
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "yoked_email_k4",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 141
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "own_email_k4",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 142
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "yoked_email_k4",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 143
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "own_ssn_k48",
+      "optional": true,
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 144
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "own_ssn_k48",
+      "optional": true,
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 145
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "own_ssn_k48",
+      "optional": true,
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 146
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "own_ssn_k48",
+      "optional": true,
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 147
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "own_ssn_k48",
+      "optional": true,
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 148
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "own_ssn_k48",
+      "optional": true,
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 149
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 101,
+      "label": "own_ssn_k64",
+      "optional": true,
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 150
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 101,
+      "label": "own_ssn_k64",
+      "optional": true,
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 151
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 202,
+      "label": "own_ssn_k64",
+      "optional": true,
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 152
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 202,
+      "label": "own_ssn_k64",
+      "optional": true,
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 153
+    },
+    {
+      "table": "main",
+      "arm": "M1",
+      "seed": 303,
+      "label": "own_ssn_k64",
+      "optional": true,
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 154
+    },
+    {
+      "table": "main",
+      "arm": "M2",
+      "seed": 303,
+      "label": "own_ssn_k64",
+      "optional": true,
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "study"
+          ],
+          "subset": "all"
+        }
+      ],
+      "index": 155
+    }
+  ]
+}

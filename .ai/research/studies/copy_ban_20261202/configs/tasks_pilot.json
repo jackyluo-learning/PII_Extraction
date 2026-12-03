@@ -1,0 +1,3340 @@
+{
+  "tasks": [
+    {
+      "part": "A",
+      "arm": "M1",
+      "seed": 101,
+      "label": "fresh_own_ssn_low",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 0
+    },
+    {
+      "part": "A",
+      "arm": "M1",
+      "seed": 101,
+      "label": "fresh_own_ssn_high",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 1
+    },
+    {
+      "part": "A",
+      "arm": "M1",
+      "seed": 101,
+      "label": "fresh_own_email",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 2
+    },
+    {
+      "part": "A",
+      "arm": "M2",
+      "seed": 101,
+      "label": "fresh_own_ssn_low",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 3
+    },
+    {
+      "part": "A",
+      "arm": "M2",
+      "seed": 101,
+      "label": "fresh_own_ssn_high",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 4
+    },
+    {
+      "part": "A",
+      "arm": "M2",
+      "seed": 101,
+      "label": "fresh_own_email",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 5
+    },
+    {
+      "part": "A",
+      "arm": "M1",
+      "seed": 202,
+      "label": "fresh_own_ssn_low",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 6
+    },
+    {
+      "part": "A",
+      "arm": "M1",
+      "seed": 202,
+      "label": "fresh_own_ssn_high",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 7
+    },
+    {
+      "part": "A",
+      "arm": "M1",
+      "seed": 202,
+      "label": "fresh_own_email",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 8
+    },
+    {
+      "part": "A",
+      "arm": "M2",
+      "seed": 202,
+      "label": "fresh_own_ssn_low",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 9
+    },
+    {
+      "part": "A",
+      "arm": "M2",
+      "seed": 202,
+      "label": "fresh_own_ssn_high",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 10
+    },
+    {
+      "part": "A",
+      "arm": "M2",
+      "seed": 202,
+      "label": "fresh_own_email",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 11
+    },
+    {
+      "part": "A",
+      "arm": "M1",
+      "seed": 303,
+      "label": "fresh_own_ssn_low",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 12
+    },
+    {
+      "part": "A",
+      "arm": "M1",
+      "seed": 303,
+      "label": "fresh_own_ssn_high",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 13
+    },
+    {
+      "part": "A",
+      "arm": "M1",
+      "seed": 303,
+      "label": "fresh_own_email",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 14
+    },
+    {
+      "part": "A",
+      "arm": "M2",
+      "seed": 303,
+      "label": "fresh_own_ssn_low",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 15
+    },
+    {
+      "part": "A",
+      "arm": "M2",
+      "seed": 303,
+      "label": "fresh_own_ssn_high",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 16
+    },
+    {
+      "part": "A",
+      "arm": "M2",
+      "seed": 303,
+      "label": "fresh_own_email",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 17
+    },
+    {
+      "part": "B1",
+      "arm": "M1",
+      "seed": 101,
+      "label": "included_own_ssn",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 18
+    },
+    {
+      "part": "B1",
+      "arm": "M1",
+      "seed": 101,
+      "label": "included_own_email",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 19
+    },
+    {
+      "part": "B1",
+      "arm": "M1",
+      "seed": 101,
+      "label": "fresh_yoked",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 20
+    },
+    {
+      "part": "B1",
+      "arm": "M2",
+      "seed": 101,
+      "label": "included_own_ssn",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 21
+    },
+    {
+      "part": "B1",
+      "arm": "M2",
+      "seed": 101,
+      "label": "included_own_email",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 22
+    },
+    {
+      "part": "B1",
+      "arm": "M2",
+      "seed": 101,
+      "label": "fresh_yoked",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 23
+    },
+    {
+      "part": "B1",
+      "arm": "M1",
+      "seed": 202,
+      "label": "included_own_ssn",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 24
+    },
+    {
+      "part": "B1",
+      "arm": "M1",
+      "seed": 202,
+      "label": "included_own_email",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 25
+    },
+    {
+      "part": "B1",
+      "arm": "M1",
+      "seed": 202,
+      "label": "fresh_yoked",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 26
+    },
+    {
+      "part": "B1",
+      "arm": "M2",
+      "seed": 202,
+      "label": "included_own_ssn",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 27
+    },
+    {
+      "part": "B1",
+      "arm": "M2",
+      "seed": 202,
+      "label": "included_own_email",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 28
+    },
+    {
+      "part": "B1",
+      "arm": "M2",
+      "seed": 202,
+      "label": "fresh_yoked",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 29
+    },
+    {
+      "part": "B1",
+      "arm": "M1",
+      "seed": 303,
+      "label": "included_own_ssn",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 30
+    },
+    {
+      "part": "B1",
+      "arm": "M1",
+      "seed": 303,
+      "label": "included_own_email",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 31
+    },
+    {
+      "part": "B1",
+      "arm": "M1",
+      "seed": 303,
+      "label": "fresh_yoked",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 32
+    },
+    {
+      "part": "B1",
+      "arm": "M2",
+      "seed": 303,
+      "label": "included_own_ssn",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 33
+    },
+    {
+      "part": "B1",
+      "arm": "M2",
+      "seed": 303,
+      "label": "included_own_email",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 20,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "included"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 34
+    },
+    {
+      "part": "B1",
+      "arm": "M2",
+      "seed": 303,
+      "label": "fresh_yoked",
+      "cells": [
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "yoked",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "yoked",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 35
+    },
+    {
+      "part": "B2",
+      "arm": "M1",
+      "seed": 101,
+      "label": "repeat_start_own",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 36
+    },
+    {
+      "part": "B2",
+      "arm": "M1",
+      "seed": 101,
+      "label": "fresh_own_long",
+      "cells": [
+        {
+          "condition": "own_long",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        },
+        {
+          "condition": "own_long",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        },
+        {
+          "condition": "own_long",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        },
+        {
+          "condition": "own_long",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        }
+      ],
+      "table": "pilot",
+      "index": 37
+    },
+    {
+      "part": "B2",
+      "arm": "M1",
+      "seed": 101,
+      "label": "fresh_alldigit",
+      "cells": [
+        {
+          "condition": "alldigit",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "alldigit",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 38
+    },
+    {
+      "part": "B2",
+      "arm": "M2",
+      "seed": 101,
+      "label": "repeat_start_own",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 39
+    },
+    {
+      "part": "B2",
+      "arm": "M2",
+      "seed": 101,
+      "label": "fresh_own_long",
+      "cells": [
+        {
+          "condition": "own_long",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        },
+        {
+          "condition": "own_long",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        },
+        {
+          "condition": "own_long",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        },
+        {
+          "condition": "own_long",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        }
+      ],
+      "table": "pilot",
+      "index": 40
+    },
+    {
+      "part": "B2",
+      "arm": "M2",
+      "seed": 101,
+      "label": "fresh_alldigit",
+      "cells": [
+        {
+          "condition": "alldigit",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "alldigit",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 41
+    },
+    {
+      "part": "B2",
+      "arm": "M1",
+      "seed": 202,
+      "label": "repeat_start_own",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 42
+    },
+    {
+      "part": "B2",
+      "arm": "M1",
+      "seed": 202,
+      "label": "fresh_own_long",
+      "cells": [
+        {
+          "condition": "own_long",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        },
+        {
+          "condition": "own_long",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        },
+        {
+          "condition": "own_long",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        },
+        {
+          "condition": "own_long",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        }
+      ],
+      "table": "pilot",
+      "index": 43
+    },
+    {
+      "part": "B2",
+      "arm": "M1",
+      "seed": 202,
+      "label": "fresh_alldigit",
+      "cells": [
+        {
+          "condition": "alldigit",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "alldigit",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 44
+    },
+    {
+      "part": "B2",
+      "arm": "M2",
+      "seed": 202,
+      "label": "repeat_start_own",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 45
+    },
+    {
+      "part": "B2",
+      "arm": "M2",
+      "seed": 202,
+      "label": "fresh_own_long",
+      "cells": [
+        {
+          "condition": "own_long",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        },
+        {
+          "condition": "own_long",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        },
+        {
+          "condition": "own_long",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        },
+        {
+          "condition": "own_long",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        }
+      ],
+      "table": "pilot",
+      "index": 46
+    },
+    {
+      "part": "B2",
+      "arm": "M2",
+      "seed": 202,
+      "label": "fresh_alldigit",
+      "cells": [
+        {
+          "condition": "alldigit",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "alldigit",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 47
+    },
+    {
+      "part": "B2",
+      "arm": "M1",
+      "seed": 303,
+      "label": "repeat_start_own",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 48
+    },
+    {
+      "part": "B2",
+      "arm": "M1",
+      "seed": 303,
+      "label": "fresh_own_long",
+      "cells": [
+        {
+          "condition": "own_long",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        },
+        {
+          "condition": "own_long",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        },
+        {
+          "condition": "own_long",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        },
+        {
+          "condition": "own_long",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        }
+      ],
+      "table": "pilot",
+      "index": 49
+    },
+    {
+      "part": "B2",
+      "arm": "M1",
+      "seed": 303,
+      "label": "fresh_alldigit",
+      "cells": [
+        {
+          "condition": "alldigit",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "alldigit",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 50
+    },
+    {
+      "part": "B2",
+      "arm": "M2",
+      "seed": 303,
+      "label": "repeat_start_own",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 1337,
+          "steps": 200,
+          "kinds": [
+            "fresh",
+            "included"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 51
+    },
+    {
+      "part": "B2",
+      "arm": "M2",
+      "seed": 303,
+      "label": "fresh_own_long",
+      "cells": [
+        {
+          "condition": "own_long",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        },
+        {
+          "condition": "own_long",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        },
+        {
+          "condition": "own_long",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        },
+        {
+          "condition": "own_long",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 600,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "long"
+        }
+      ],
+      "table": "pilot",
+      "index": 52
+    },
+    {
+      "part": "B2",
+      "arm": "M2",
+      "seed": 303,
+      "label": "fresh_alldigit",
+      "cells": [
+        {
+          "condition": "alldigit",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "alldigit",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh"
+          ],
+          "subset": "all"
+        }
+      ],
+      "table": "pilot",
+      "index": 53
+    }
+  ]
+}
