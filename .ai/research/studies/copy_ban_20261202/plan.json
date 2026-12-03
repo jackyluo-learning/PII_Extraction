@@ -11,7 +11,7 @@
       "id": "phase-1",
       "name": "Harness: ban code, frozen inputs, gates",
       "kind": "harness",
-      "status": "blocked",
+      "status": "doing",
       "blocked_reason": null,
       "tasks": [
         {
@@ -90,8 +90,9 @@
           "description": "copyban.cluster_check at the shipped commit: six checkpoints with matching fingerprints and training manifests, registry and targets hashes, environment freeze hash, reference-model cache, clean tree",
           "prediction": "All six checkpoints exist with the fingerprints of the crossover manifests and the freeze hash is b7516b82...",
           "falsification": "A checkpoint is missing or differs (the study stops; a retrain is not equivalent), or the freeze hash differs (owner decides)",
-          "status": "blocked",
-          "blocked_reason": "Owner must run the cluster-state check on the Cheaha login node after the code is shipped by git bundle: .venv/bin/python -m copyban.cluster_check"
+          "status": "done",
+          "commit_sha": "038132d",
+          "notes": "Prediction held: 34 of 34 checks pass at the shipped commit 038132d on Cheaha login006, checkout /data/user/jluo/PII_Extraction_xover (fast-forwarded from 4e853b5 by git bundle; clean tree). All six checkpoints have the fingerprints of the crossover manifests; tokenizers match; training manifests present; registry, targets and all frozen inputs match; pip-freeze hash b7516b82b8f38c90 (torch 2.6.0+cu124); reference model in the offline cache; corpora M1 and M2 match; Faker 40.38.0 installed. First attempt at 11d5a9b crashed on its last line (faker.__version__ does not exist in that Faker); fixed in 038132d and re-run unmodified. XOVER_RECOVERED_DATA=/data/user/jluo/PII_Extraction_e3b_fast/data (identity by hash). No job was submitted."
         },
         {
           "id": "phase-1-task-9",
@@ -99,7 +100,8 @@
           "description": "copyban.gen_fresh_persons --seed 20261202 --n 180 --keep 60 (CPU job): format gate and absence gate over M1 and M2; back locally: lists, donors and pilot map; inputs manifest; commit <PIN>; bundle; preflight hashes compared on the cluster",
           "prediction": "At least 60 of 180 generated persons pass; SSN and email shapes match the registry's; no value occurs in either corpus; preflight hashes equal on both sides",
           "falsification": "The format gate fails (another Faker version), fewer than 60 pass, or a preflight hash differs",
-          "status": "backlog"
+          "status": "blocked",
+          "blocked_reason": "Needs the owner's go-ahead to submit the CPU job that generates the fresh pilot persons: sbatch --account=jluo slurm/copyban_prepare.slurm"
         },
         {
           "id": "phase-1-task-10",
