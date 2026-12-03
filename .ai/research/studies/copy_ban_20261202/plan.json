@@ -208,7 +208,8 @@
             "copy_ban_20261202__1e4951e5__s303",
             "copy_ban_20261202__40b5ca6f__s303",
             "copy_ban_20261202__8b03077c__s303"
-          ]
+          ],
+          "commit_sha": "e025a01"
         },
         {
           "id": "phase-2-task-4",
@@ -247,7 +248,8 @@
             "copy_ban_20261202__f6f28ea7__s303",
             "copy_ban_20261202__8fb320bd__s303",
             "copy_ban_20261202__381b59ad__s303"
-          ]
+          ],
+          "commit_sha": "e025a01"
         },
         {
           "id": "phase-2-task-5",
@@ -255,7 +257,8 @@
           "description": "copyban.pilot_table: qualifying capacities per field, second round where a rate is within 5 pp of a line, SSN 48/64 decision, list-size comparison and sensitivity table, hash; budget from measured seconds; the pilot's yoked rows shown to the owner",
           "prediction": "The table is written before any main attempt exists; the re-multiplied main array stays within 200 A100-hours",
           "falsification": "A main shard exists before the table's hash is recorded, or the re-multiplied cost exceeds 200 A100-hours (the cut order is put to the owner)",
-          "status": "backlog"
+          "status": "blocked",
+          "blocked_reason": "Second round at SSN k = 12 and email k = 12 (6 small tasks, about 1 A100-hour) needs the owner's go-ahead; then the H2 capacity table can be frozen and the main-array budget put to the owner"
         },
         {
           "id": "phase-2-task-6",
