@@ -187,7 +187,8 @@
             303
           ],
           "est_accelerator_hours": 21.0,
-          "status": "backlog"
+          "status": "doing",
+          "notes": "Owner's approval in chat on 2026-12-02 for pilot parts A and B1 together (about 36 A100-hours), given after the first slice. The owner was told that in the first slice email succeeds on 19, 19 and 20 of 20 fresh persons at k = 12, 16, 20 under the own ban, against the assistant's expectation, and chose to run A and B1 as designed."
         },
         {
           "id": "phase-2-task-4",
@@ -205,7 +206,8 @@
             303
           ],
           "est_accelerator_hours": 22.0,
-          "status": "backlog"
+          "status": "doing",
+          "notes": "Owner's approval in chat on 2026-12-02 for pilot parts A and B1 together (about 36 A100-hours), given after the first slice. The owner was told that in the first slice email succeeds on 19, 19 and 20 of 20 fresh persons at k = 12, 16, 20 under the own ban, against the assistant's expectation, and chose to run A and B1 as designed."
         },
         {
           "id": "phase-2-task-5",
