@@ -263,7 +263,7 @@
           "id": "phase-3",
           "name": "Main array, stage 1 and stage 2",
           "kind": "main",
-          "status": "backlog",
+          "status": "doing",
           "tasks": 8
         },
         {
@@ -280,7 +280,7 @@
         "percentage": 61.5
       },
       "created_at": "2026-12-02T19:40:15+00:00",
-      "updated_at": "2026-12-03T18:53:51+00:00",
+      "updated_at": "2026-12-03T18:57:01+00:00",
       "verdict": "pending",
       "protocol_path": ".ai/research/studies/copy_ban_20261202/protocol.md",
       "plan_path": ".ai/research/studies/copy_ban_20261202/plan.json",
