@@ -138,7 +138,16 @@
             303
           ],
           "est_accelerator_hours": 2.0,
-          "status": "backlog"
+          "status": "done",
+          "run_ids": [
+            "copy_ban_20261202__0569f7ea__s101",
+            "copy_ban_20261202__1d1cc4e9__s202",
+            "copy_ban_20261202__fa92ab51__s303",
+            "copy_ban_20261202__fea8c5be__s101",
+            "copy_ban_20261202__09aec7c2__s202",
+            "copy_ban_20261202__3fb99c3a__s303"
+          ],
+          "notes": "Prediction held: 200 of 200 attempts identical to the stored open-probe attempts in prompt ids, outcome, steps run, forward passes, steps to first success, likelihood and generation: 160 through the new path with an empty ban list and 40 through the old path, on all six checkpoints and all twelve cells (Slurm array 41657382, six tasks COMPLETED, A100 80GB PCIe, pinned commit 1c1587d, clean tree). Verdict 'identical' in every task report; zero banned-token hits; 23.5 s per attempt on average; 1.31 A100-hours. The environment still reproduces the crossover's attempts bit for bit, and the new code path with an empty list equals the old one, so the open probe at random start 42 can serve as the open condition."
         },
         {
           "id": "phase-2-task-2",
