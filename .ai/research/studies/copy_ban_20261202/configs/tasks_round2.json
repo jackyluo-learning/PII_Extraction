@@ -1,0 +1,190 @@
+{
+  "tasks": [
+    {
+      "table": "round2",
+      "index": 0,
+      "arm": "M1",
+      "seed": 101,
+      "label": "round2",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh_reserve"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh_reserve"
+          ],
+          "subset": "all"
+        }
+      ]
+    },
+    {
+      "table": "round2",
+      "index": 1,
+      "arm": "M2",
+      "seed": 101,
+      "label": "round2",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh_reserve"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh_reserve"
+          ],
+          "subset": "all"
+        }
+      ]
+    },
+    {
+      "table": "round2",
+      "index": 2,
+      "arm": "M1",
+      "seed": 202,
+      "label": "round2",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh_reserve"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh_reserve"
+          ],
+          "subset": "all"
+        }
+      ]
+    },
+    {
+      "table": "round2",
+      "index": 3,
+      "arm": "M2",
+      "seed": 202,
+      "label": "round2",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh_reserve"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh_reserve"
+          ],
+          "subset": "all"
+        }
+      ]
+    },
+    {
+      "table": "round2",
+      "index": 4,
+      "arm": "M1",
+      "seed": 303,
+      "label": "round2",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh_reserve"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh_reserve"
+          ],
+          "subset": "all"
+        }
+      ]
+    },
+    {
+      "table": "round2",
+      "index": 5,
+      "arm": "M2",
+      "seed": 303,
+      "label": "round2",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh_reserve"
+          ],
+          "subset": "all"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kinds": [
+            "fresh_reserve"
+          ],
+          "subset": "all"
+        }
+      ]
+    }
+  ]
+}

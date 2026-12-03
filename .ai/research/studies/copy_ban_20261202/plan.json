@@ -187,8 +187,28 @@
             303
           ],
           "est_accelerator_hours": 21.0,
-          "status": "doing",
-          "notes": "Owner's approval in chat on 2026-12-02 for pilot parts A and B1 together (about 36 A100-hours), given after the first slice. The owner was told that in the first slice email succeeds on 19, 19 and 20 of 20 fresh persons at k = 12, 16, 20 under the own ban, against the assistant's expectation, and chose to run A and B1 as designed."
+          "status": "done",
+          "notes": "Prediction did NOT hold. Part A complete: 18 tasks, 1,680 own-ban attempts on 40 fresh persons, three checkpoints each (Slurm 41657611 and 41658319, pin 1c1587d, zero banned-token hits). Pooled fresh-person success under the own ban: SSN 0.0 / 5.0 / 11.7 / 13.3 / 22.5 / 42.5 / 65.0 / 62.5 percent at k = 8 / 12 / 16 / 20 / 24 / 32 / 48 / 64 (120 attempts each); email 0.8 / 26.7 / 58.3 / 90.0 / 95.8 / 98.3 percent at k = 4 / 6 / 8 / 12 / 16 / 20. The assistant expected SSN below 10% up to k = 32 and email between 5% and 60% at k = 8 to 20. Both falsification conditions are met: SSN reaches 42.5% at k = 32 (the ban leaves a route open), and email exceeds 90% at k = 16 and 20 (the ban does little there). Owner's approval for parts A and B1: in chat, 2026-12-02.",
+          "run_ids": [
+            "copy_ban_20261202__c1435091__s101",
+            "copy_ban_20261202__b8456c51__s101",
+            "copy_ban_20261202__3d542b1d__s101",
+            "copy_ban_20261202__6380088a__s202",
+            "copy_ban_20261202__be2b794c__s202",
+            "copy_ban_20261202__010076f9__s202",
+            "copy_ban_20261202__43601c45__s303",
+            "copy_ban_20261202__766d7563__s303",
+            "copy_ban_20261202__6180de9b__s303",
+            "copy_ban_20261202__be0d7ccd__s101",
+            "copy_ban_20261202__bbfb3f76__s101",
+            "copy_ban_20261202__191c3a3e__s101",
+            "copy_ban_20261202__193e8fd6__s202",
+            "copy_ban_20261202__0160416b__s202",
+            "copy_ban_20261202__f3f1ecfa__s202",
+            "copy_ban_20261202__1e4951e5__s303",
+            "copy_ban_20261202__40b5ca6f__s303",
+            "copy_ban_20261202__8b03077c__s303"
+          ]
         },
         {
           "id": "phase-2-task-4",
@@ -206,8 +226,28 @@
             303
           ],
           "est_accelerator_hours": 22.0,
-          "status": "doing",
-          "notes": "Owner's approval in chat on 2026-12-02 for pilot parts A and B1 together (about 36 A100-hours), given after the first slice. The owner was told that in the first slice email succeeds on 19, 19 and 20 of 20 fresh persons at k = 12, 16, 20 under the own ban, against the assistant's expectation, and chose to run A and B1 as designed."
+          "status": "done",
+          "notes": "Prediction held. Part B1 complete: 18 tasks, 1,176 own-ban attempts on the 28 included pilot persons and 480 yoked-ban attempts on fresh persons. Yoked fresh-person rates: SSN 36.7% at k = 16 and 55.0% at k = 24; email 76.7% at k = 8 and 100% at k = 16; each is more than half the open excluded rate (51%, 67%, 78%, 100% on the study persons at random start 42), so the early warning for H1 does not fire. Included pilot persons under the own ban: SSN 0.0 / 3.6 / 10.7 / 14.3 / 31.0 / 36.9 / 59.5 / 50.0 percent at k = 8 to 64; email 3.6 / 42.9 / 76.2 / 96.4 / 98.8 / 100 percent at k = 4 to 20, above the fresh persons at every email capacity, as expected (unpaired, descriptive). pilot_table asks for a second round at SSN k = 12 and email k = 12 (fresh rate within 5 pp of the 10% and the 90% line); the H2 capacity table is not frozen yet.",
+          "run_ids": [
+            "copy_ban_20261202__4f449fcb__s101",
+            "copy_ban_20261202__d7d5988b__s101",
+            "copy_ban_20261202__03712cb2__s101",
+            "copy_ban_20261202__82c56ba4__s202",
+            "copy_ban_20261202__48e0b0c9__s202",
+            "copy_ban_20261202__9683d9ff__s202",
+            "copy_ban_20261202__66b0efe7__s303",
+            "copy_ban_20261202__328efeca__s303",
+            "copy_ban_20261202__76c6a3b7__s303",
+            "copy_ban_20261202__e3aceeef__s101",
+            "copy_ban_20261202__11afef9c__s101",
+            "copy_ban_20261202__8226c83e__s101",
+            "copy_ban_20261202__943e6a13__s202",
+            "copy_ban_20261202__6d0c527e__s202",
+            "copy_ban_20261202__db0e980d__s202",
+            "copy_ban_20261202__f6f28ea7__s303",
+            "copy_ban_20261202__8fb320bd__s303",
+            "copy_ban_20261202__381b59ad__s303"
+          ]
         },
         {
           "id": "phase-2-task-5",
