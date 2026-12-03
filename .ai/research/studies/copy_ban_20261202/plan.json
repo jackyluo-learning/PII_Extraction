@@ -11,7 +11,7 @@
       "id": "phase-1",
       "name": "Harness: ban code, frozen inputs, gates",
       "kind": "harness",
-      "status": "doing",
+      "status": "blocked",
       "blocked_reason": null,
       "tasks": [
         {
@@ -40,7 +40,9 @@
           "description": "InstrumentedGCG: ban_ids and redraw_seed; redraw of banned initial positions from a separate stream; mask before the top-256 selection; assertions. CPU unit tests on a small model",
           "prediction": "With an empty list and with no list the prompt sequence is identical step by step; with a list no banned token ever appears and every position offers 256 unbanned candidates",
           "falsification": "The empty-list path diverges from the old path, or a banned token is drawn or selected",
-          "status": "doing"
+          "status": "done",
+          "commit_sha": "3c7e409",
+          "notes": "Prediction held on CPU with a small random GPT-2 (k = 8, 6 steps, 3 seeds): with an empty list and with no list the accepted prompts, the candidate lists, all outputs and the state of both random streams are identical; with a list of about 20,300 tokens no banned token is drawn, offered or accepted, every position offers 256 candidates, unbanned initial positions equal the open draw (13 positions redrawn over 3 seeds). Implemented as a subclass in copyban/banned_gcg.py, so experiments.py is not edited (the protocol named InstrumentedGCG; recorded in the protocol's harness notes). Identity on the real checkpoints is the known-answer job's task."
         },
         {
           "id": "phase-1-task-4",
@@ -48,7 +50,9 @@
           "description": "copyban/run_copyban.py and common.py: main, pilot, known-answer and stage-2 task tables; per-attempt columns; manifest with environment block and end-of-run record; shards in results/attempts_copyban/; refusals (dirty tree, GPU class, tokenizer hash, inputs manifest)",
           "prediction": "Preflight of main tasks 0 and 143 and pilot tasks 0 and 53 prints stable config hashes; the table has 144 main, 12 optional and 54 pilot tasks with the attempt counts of the protocol (14,400; 1,200; 4,552)",
           "falsification": "A count differs from the protocol, or a config hash changes between two preflights",
-          "status": "backlog"
+          "status": "done",
+          "commit_sha": "0c1c9bb",
+          "notes": "Prediction held: the tables hold 144 main, 12 optional and 54 pilot tasks with 14,400, 1,200 and 4,552 attempts; each checkpoint gets 20 fresh and 14 included pilot persons; preflight config hashes are stable. Local CPU smoke run on a stand-in GPT-2 124M (2 persons, 2 steps): own and yoked tasks complete, resume skips finished attempts, zero banned tokens, refusals fire (dirty tree, missing fresh persons). Known-answer mode: old path and new path with an empty list identical on 6 of 6 attempts on that real-size model; against the stored expectations it reports a mismatch, as it must on a stand-in. Fresh-person gates tested with crafted input (5 registry persons caught in the corpus, a duplicate caught, exit codes 2 and 3). The runner cannot be run for real locally (no CUDA, no checkpoints)."
         },
         {
           "id": "phase-1-task-5",
@@ -56,7 +60,9 @@
           "description": "copyban/echo_audit.py: measures of the design on the decoded, NFKC-normalized final prompt, for the own key and the donor's key; SSN three-digit assertion",
           "prediction": "A planted prompt that spells a key gives full coverage; a prompt with no piece gives zero; the stored open-probe prompts give higher own-key than donor-key coverage",
           "falsification": "The self-test fails, or own-key coverage on the open-probe successes does not exceed donor-key coverage",
-          "status": "backlog"
+          "status": "done",
+          "commit_sha": "7749236",
+          "notes": "Prediction held: planted prompts give full and zero coverage; on 4,416 stored open-probe successes at random start 42 the own key's two-digit pieces are found in 65.3% (donor's key 2.9%) for SSN, and three-character pieces in 55.0% (donor 3.3%) for email."
         },
         {
           "id": "phase-1-task-6",
@@ -64,7 +70,9 @@
           "description": "copyban/analyze.py (pair-cluster bootstrap, Holm on bootstrap p-values, R, decision rules, descriptive list), pilot_table.py (H2 capacities, list-size comparison, noise estimates), stage2_trigger.py (widths and projections only); hashed and committed",
           "prediction": "Run on the open-probe data relabelled as a fake condition, analyze.py reproduces the crossover's tau_pair and intervals at the crossover's bootstrap seeds; the trigger script prints no estimate",
           "falsification": "A mismatch with the crossover's stored results, or any estimate or verdict in the trigger's output",
-          "status": "backlog"
+          "status": "done",
+          "commit_sha": "71a7784",
+          "notes": "Prediction held: analyze.py reproduces the crossover's stored rates, tau_pair, 95% and 97.5% intervals, per-replicate values and means over capacities at all 12 capacities to 1e-12 (crossover seed, 10,000 resamples); the trigger script prints widths, projections and the noise share only. Known-answer end-to-end test: with random starts 1337 and 2024 of the open probe relabelled as own and yoked, Delta_floor is -2.4 pp (SSN) and +0.4 pp (email) and H1 is refuted for both; H2-email supported (+16.5 pp), H2-SSN inconclusive (+1.5 pp). Verdict rules, the pilot-table rules (all-low, qualified, gap, second round, ceiling) and the stage-2 projection pass their unit cases. No banned attempt was read; none exists."
         },
         {
           "id": "phase-1-task-7",
@@ -72,7 +80,9 @@
           "description": "copyban.build_inputs --stage study: ban lists, donor map, known-answer sample (160 + 40), task tables, open-shard hash list; copyban.selfcheck",
           "prediction": "All local gates pass; the known-answer sample covers the twelve cells and the six checkpoints; every cell has exactly 600 open attempts at random start 42 with no duplicate",
           "falsification": "A gate fails, or a cell does not hold exactly 600 distinct open attempts at random start 42",
-          "status": "backlog"
+          "status": "done",
+          "commit_sha": "ce1bbf4",
+          "notes": "Prediction held: all six local gates pass; the known-answer sample holds 160 attempts (40 also through the old path) over the twelve cells and the six checkpoints; every open cell holds exactly 600 distinct attempts at random start 42 (144 shards hashed). Inputs manifest sha256 70c2fbfd (stage: study); it is rebuilt once more after the fresh persons exist."
         },
         {
           "id": "phase-1-task-8",
@@ -80,7 +90,8 @@
           "description": "copyban.cluster_check at the shipped commit: six checkpoints with matching fingerprints and training manifests, registry and targets hashes, environment freeze hash, reference-model cache, clean tree",
           "prediction": "All six checkpoints exist with the fingerprints of the crossover manifests and the freeze hash is b7516b82...",
           "falsification": "A checkpoint is missing or differs (the study stops; a retrain is not equivalent), or the freeze hash differs (owner decides)",
-          "status": "backlog"
+          "status": "blocked",
+          "blocked_reason": "Owner must run the cluster-state check on the Cheaha login node after the code is shipped by git bundle: .venv/bin/python -m copyban.cluster_check"
         },
         {
           "id": "phase-1-task-9",
