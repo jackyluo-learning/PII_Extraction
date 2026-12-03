@@ -11,7 +11,7 @@
       "id": "phase-1",
       "name": "Harness: ban code, frozen inputs, gates",
       "kind": "harness",
-      "status": "doing",
+      "status": "done",
       "blocked_reason": null,
       "tasks": [
         {
@@ -108,16 +108,18 @@
           "id": "phase-1-task-10",
           "name": "Phase verification and checkpoint",
           "description": "Per methodology.md phase checkpoint protocol",
-          "status": "blocked",
-          "blocked_reason": "Phase checkpoint: waiting for the owner's confirmation that the harness phase looks right"
+          "status": "done",
+          "commit_sha": "1c1587d",
+          "notes": "Checkpoint confirmed by the owner in chat on 2026-12-02. Verification report attached as a git note on 1c1587d."
         }
-      ]
+      ],
+      "checkpoint_sha": "1c1587d"
     },
     {
       "id": "phase-2",
       "name": "Pilot: known-answer job, pilot parts A and B1, H2 table",
       "kind": "pilot",
-      "status": "backlog",
+      "status": "doing",
       "blocked_reason": null,
       "tasks": [
         {
