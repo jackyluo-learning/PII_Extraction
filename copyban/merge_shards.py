@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import glob
+import hashlib
 import json
 from pathlib import Path
 
@@ -56,8 +57,15 @@ def main() -> None:
         report.append({"stem": stem, "rows": len(d), "expected": expected, "status": m.get("run_status")})
         if stem in known or args.no_ledger or m.get("run_status") in (None, "running"):
             continue
+        seed = m["resolved_config"]["model"].split("_s")[1]
+        hash8, repeat_note = m["config_sha256"][:8], ""
+        if stem.endswith("_repeat"):
+            # A reproducibility repeat has the config of the run it repeats. It gets a row of
+            # its own (its compute is real) under a derived id; config_hash stays the true one.
+            hash8 = hashlib.sha256((m["config_sha256"] + "|repeat").encode()).hexdigest()[:8]
+            repeat_note = f"; repeat_of={STUDY_ID}__{m['config_sha256'][:8]}__s{seed}"
         ledger["runs"].append({
-            "run_id": f"{STUDY_ID}__{m['config_sha256'][:8]}__s{m['resolved_config']['model'].split('_s')[1]}",
+            "run_id": f"{STUDY_ID}__{hash8}__s{seed}",
             "arm": m["resolved_config"]["label"], "seed": int(m["resolved_config"]["model"].split("_s")[1]),
             "run_status": "completed" if m["run_status"] == "completed" else "failed",
             "phase": PHASE.get(exp_tag, "main"), "config_hash": m["config_sha256"],
@@ -72,7 +80,7 @@ def main() -> None:
                            "sha256": sha256_file(f)},
                           {"path": str(mpath.relative_to(REPO)), "role": "manifest", "bytes": mpath.stat().st_size,
                            "sha256": sha256_file(mpath)}],
-            "notes": f"stem={stem}; model={m['resolved_config']['model']}; slurm={m.get('slurm_job_id')}",
+            "notes": f"stem={stem}; model={m['resolved_config']['model']}; slurm={m.get('slurm_job_id')}{repeat_note}",
             "started_at": iso(m["started_at"]), "finished_at": iso(m["finished_at"]) if m.get("finished_at") else None})
     if frames:
         allk = pd.concat(frames, ignore_index=True)

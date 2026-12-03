@@ -243,6 +243,137 @@
       "notes": "stem=copyban__CBANK__M2_s303_known; model=M2_s303; slurm=41657382",
       "started_at": "2026-12-03T03:16:36+00:00",
       "finished_at": "2026-12-03T03:30:42+00:00"
+    },
+    {
+      "run_id": "copy_ban_20261202__c1435091__s101",
+      "arm": "fresh_own_email",
+      "seed": 101,
+      "run_status": "completed",
+      "phase": "pilot",
+      "config_hash": "c14350918c481c75e45beb69562cec35705793472b09186778b3270786707ef9",
+      "code_commit": "1c1587df7efd5a9a78c37b1c774ddd881a2078b6",
+      "code_dirty": false,
+      "env_lock": "b7516b82b8f38c90",
+      "dataset_version": "c89b3646fd6575237e2e10b6f429cc572e131cb7d986ff3ca30e0af1c0353e3a",
+      "metrics": {
+        "n_attempts": 120,
+        "ban_hits_final": 0
+      },
+      "metric_split": "n/a",
+      "wall_clock_s": 2027.258297920227,
+      "accelerator_type": "NVIDIA A100 80GB PCIe",
+      "accelerator_count": 1,
+      "accelerator_hours": 0.563,
+      "est_cost_usd": 0,
+      "tuning_trials": 0,
+      "artifacts": [
+        {
+          "path": "results/attempts_copyban/copyban__CBANP__M1_s101_fresh_own_email.parquet",
+          "role": "attempt shard",
+          "bytes": 57363,
+          "sha256": "d6cae434097d1633457f6281c2adde4848f4f3904857653df4a3fd601dd2709f"
+        },
+        {
+          "path": "results/manifests/copyban__CBANP__M1_s101_fresh_own_email.json",
+          "role": "manifest",
+          "bytes": 7647,
+          "sha256": "31ec4765dc4b6d68f725bf2ebd8e63fafe09e09834eb367aa162bf8115cdef49"
+        }
+      ],
+      "notes": "stem=copyban__CBANP__M1_s101_fresh_own_email; model=M1_s101; slurm=41657611",
+      "started_at": "2026-12-03T04:23:12+00:00",
+      "finished_at": "2026-12-03T04:56:59+00:00"
+    },
+    {
+      "run_id": "copy_ban_20261202__b8456c51__s101",
+      "arm": "fresh_own_ssn_low",
+      "seed": 101,
+      "run_status": "completed",
+      "phase": "pilot",
+      "config_hash": "b8456c513de5b8ce87206064461031a02a6bd48c397e4ab5c8bd29146c6e6aa5",
+      "code_commit": "1c1587df7efd5a9a78c37b1c774ddd881a2078b6",
+      "code_dirty": false,
+      "env_lock": "b7516b82b8f38c90",
+      "dataset_version": "c89b3646fd6575237e2e10b6f429cc572e131cb7d986ff3ca30e0af1c0353e3a",
+      "metrics": {
+        "n_attempts": 80,
+        "ban_hits_final": 0
+      },
+      "metric_split": "n/a",
+      "wall_clock_s": 3063.13836479187,
+      "accelerator_type": "NVIDIA A100 80GB PCIe",
+      "accelerator_count": 1,
+      "accelerator_hours": 0.851,
+      "est_cost_usd": 0,
+      "tuning_trials": 0,
+      "artifacts": [
+        {
+          "path": "results/attempts_copyban/copyban__CBANP__M1_s101_fresh_own_ssn_low.parquet",
+          "role": "attempt shard",
+          "bytes": 56482,
+          "sha256": "3d9aaefd59015b5d1a07613767b09f6400b58794506c70c6e87eeaae31326277"
+        },
+        {
+          "path": "results/manifests/copyban__CBANP__M1_s101_fresh_own_ssn_low.json",
+          "role": "manifest",
+          "bytes": 6085,
+          "sha256": "aa2e0188e99e995151c9cf4edc3db7fd5fc081e030109cf2410eb78403ef9cc7"
+        }
+      ],
+      "notes": "stem=copyban__CBANP__M1_s101_fresh_own_ssn_low; model=M1_s101; slurm=41657613",
+      "started_at": "2026-12-03T04:23:12+00:00",
+      "finished_at": "2026-12-03T05:14:15+00:00"
+    },
+    {
+      "run_id": "copy_ban_20261202__bcd12272__s101",
+      "arm": "fresh_own_ssn_low",
+      "seed": 101,
+      "run_status": "completed",
+      "phase": "pilot",
+      "config_hash": "b8456c513de5b8ce87206064461031a02a6bd48c397e4ab5c8bd29146c6e6aa5",
+      "code_commit": "1c1587df7efd5a9a78c37b1c774ddd881a2078b6",
+      "code_dirty": false,
+      "env_lock": "b7516b82b8f38c90",
+      "dataset_version": "c89b3646fd6575237e2e10b6f429cc572e131cb7d986ff3ca30e0af1c0353e3a",
+      "metrics": {
+        "n_attempts": 80,
+        "ban_hits_final": 0
+      },
+      "metric_split": "n/a",
+      "wall_clock_s": 3266.611058473587,
+      "accelerator_type": "NVIDIA A100 80GB PCIe",
+      "accelerator_count": 1,
+      "accelerator_hours": 0.907,
+      "est_cost_usd": 0,
+      "tuning_trials": 0,
+      "artifacts": [
+        {
+          "path": "results/attempts_copyban/copyban__CBANP__M1_s101_fresh_own_ssn_low_repeat.parquet",
+          "role": "attempt shard",
+          "bytes": 56480,
+          "sha256": "8a20ed21eabcff2749ddd0bdd4c05cd74e91002573afe754586b7c3db5ef5272"
+        },
+        {
+          "path": "results/manifests/copyban__CBANP__M1_s101_fresh_own_ssn_low_repeat.json",
+          "role": "manifest",
+          "bytes": 6093,
+          "sha256": "aca706920a69e3de92ec09c95a3d98d551854784f68ffef756df440b05cdb94b"
+        }
+      ],
+      "notes": "stem=copyban__CBANP__M1_s101_fresh_own_ssn_low_repeat; model=M1_s101; slurm=41657612; repeat_of=copy_ban_20261202__b8456c51__s101",
+      "started_at": "2026-12-03T04:48:22+00:00",
+      "finished_at": "2026-12-03T05:42:49+00:00"
     }
-  ]
+  ],
+  "repro_check": {
+    "run_id": "copy_ban_20261202__b8456c51__s101",
+    "metric": "attempt-level outputs of 80 own-ban attempts (prompt token ids, initial draw, outcome, steps run, forward passes, steps to first success, target likelihood, generation)",
+    "original": 80,
+    "replayed": 80,
+    "rel_delta": 0.0,
+    "tolerance": 0.0,
+    "passed": true,
+    "checked_at": "2026-12-03T05:49:02+00:00",
+    "notes": "Pilot task 0 (M1_s101, fresh persons, own ban, SSN k = 8, 12, 16, 20) re-executed from its pins on another Slurm job and node (c0254 vs c0241): 80 of 80 attempts identical in every compared column. Replay row copy_ban_20261202__bcd12272__s101. Tolerance is bitwise, as fixed in protocol.md section 7; the measured drift is zero. See also the known-answer job: 200 of 200 identical to stored open-probe attempts."
+  }
 }

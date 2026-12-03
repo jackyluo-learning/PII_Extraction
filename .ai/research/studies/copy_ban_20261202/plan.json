@@ -165,7 +165,12 @@
           "est_accelerator_hours": 3.1,
           "status": "done",
           "notes": "Prediction held. Enforcement: 280 final prompts checked against independently rebuilt own lists, none holds a banned token; no three-digit piece of an SSN key in any prompt; the redraw was exercised (4 SSN and 16 email attempts had banned positions in the open draw). Reproducibility: pilot task 0 repeated on another job and node, 80 of 80 attempts identical in prompt ids, initial draw, outcome, steps, forward passes, likelihood and generation; drift zero, tolerance bitwise. Seconds per attempt that ran all 200 steps: SSN 33.5 / 37.7 / 41.5 / 45.7 at k = 8 / 12 / 16 / 20 (planned 34 to 46); email 28.9 / 30.9 / 33.7 / 37.9 / 41.9 at k = 4 / 6 / 8 / 12 / 16 (planned 30 to 51). 2.32 A100-hours for the three tasks. Pilot rates seen in this slice (one checkpoint, 20 fresh persons, not the pilot table): SSN own ban 0, 1, 3, 2 of 20 at k = 8, 12, 16, 20; email own ban 0, 8, 10, 19, 19, 20 of 20 at k = 4, 6, 8, 12, 16, 20. The email rate at k = 12 to 20 points against the assistant's expectation for part A (email between 5% and 60%).",
-          "commit_sha": "74fb891"
+          "commit_sha": "74fb891",
+          "run_ids": [
+            "copy_ban_20261202__c1435091__s101",
+            "copy_ban_20261202__b8456c51__s101",
+            "copy_ban_20261202__bcd12272__s101"
+          ]
         },
         {
           "id": "phase-2-task-3",
