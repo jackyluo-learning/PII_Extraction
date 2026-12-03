@@ -19,7 +19,6 @@
         "n_attempts": 33,
         "ban_hits_final": 0
       },
-      "metric_split": "n/a",
       "wall_clock_s": 745.3540782928467,
       "accelerator_type": "NVIDIA A100 80GB PCIe",
       "accelerator_count": 1,
@@ -59,7 +58,6 @@
         "n_attempts": 38,
         "ban_hits_final": 0
       },
-      "metric_split": "n/a",
       "wall_clock_s": 744.1385791301727,
       "accelerator_type": "NVIDIA A100 80GB PCIe",
       "accelerator_count": 1,
@@ -99,7 +97,6 @@
         "n_attempts": 30,
         "ban_hits_final": 0
       },
-      "metric_split": "n/a",
       "wall_clock_s": 744.0928900241852,
       "accelerator_type": "NVIDIA A100 80GB PCIe",
       "accelerator_count": 1,
@@ -139,7 +136,6 @@
         "n_attempts": 37,
         "ban_hits_final": 0
       },
-      "metric_split": "n/a",
       "wall_clock_s": 916.3202428817749,
       "accelerator_type": "NVIDIA A100 80GB PCIe",
       "accelerator_count": 1,
@@ -179,7 +175,6 @@
         "n_attempts": 32,
         "ban_hits_final": 0
       },
-      "metric_split": "n/a",
       "wall_clock_s": 709.8454899787903,
       "accelerator_type": "NVIDIA A100 80GB PCIe",
       "accelerator_count": 1,
@@ -219,7 +214,6 @@
         "n_attempts": 30,
         "ban_hits_final": 0
       },
-      "metric_split": "n/a",
       "wall_clock_s": 845.4115324020386,
       "accelerator_type": "NVIDIA A100 80GB PCIe",
       "accelerator_count": 1,
@@ -259,7 +253,6 @@
         "n_attempts": 120,
         "ban_hits_final": 0
       },
-      "metric_split": "n/a",
       "wall_clock_s": 2027.258297920227,
       "accelerator_type": "NVIDIA A100 80GB PCIe",
       "accelerator_count": 1,
@@ -299,7 +292,6 @@
         "n_attempts": 80,
         "ban_hits_final": 0
       },
-      "metric_split": "n/a",
       "wall_clock_s": 3063.13836479187,
       "accelerator_type": "NVIDIA A100 80GB PCIe",
       "accelerator_count": 1,
@@ -339,7 +331,6 @@
         "n_attempts": 80,
         "ban_hits_final": 0
       },
-      "metric_split": "n/a",
       "wall_clock_s": 3266.611058473587,
       "accelerator_type": "NVIDIA A100 80GB PCIe",
       "accelerator_count": 1,

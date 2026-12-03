@@ -72,7 +72,7 @@ def main() -> None:
             "code_commit": m["code"]["commit"], "code_dirty": bool(m["code"]["dirty"]),
             "env_lock": (m.get("env") or {}).get("pip_freeze_sha256_16"),
             "dataset_version": m["resolved_config"]["targets_payload_sha256"],
-            "metrics": {"n_attempts": len(d), "ban_hits_final": hits}, "metric_split": "n/a",
+            "metrics": {"n_attempts": len(d), "ban_hits_final": hits},
             "wall_clock_s": m.get("wall_clock_s"), "accelerator_type": (m.get("accelerator") or {}).get("name"),
             "accelerator_count": 1, "accelerator_hours": round((m.get("wall_clock_s") or 0) / 3600, 3),
             "est_cost_usd": 0, "tuning_trials": 0,
