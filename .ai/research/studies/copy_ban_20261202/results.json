@@ -1,0 +1,7 @@
+{
+  "$schema": "research-results-v1",
+  "study_id": "copy_ban_20261202",
+  "headline_metric": "delta_floor (own minus yoked excluded-record success, pp, per field) and tau_bar_own (paired effect of training under the own ban, pp, per field)",
+  "determinism_level": "bitwise",
+  "runs": []
+}

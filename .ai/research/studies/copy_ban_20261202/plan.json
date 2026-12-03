@@ -1,0 +1,339 @@
+{
+  "$schema": "research-plan-v1",
+  "study_id": "copy_ban_20261202",
+  "compute_budget": {
+    "accelerator_hours": 252.0,
+    "est_cost_usd": 0.0,
+    "approved_at": "2026-12-03T01:41:20+00:00"
+  },
+  "phases": [
+    {
+      "id": "phase-1",
+      "name": "Harness: ban code, frozen inputs, gates",
+      "kind": "harness",
+      "status": "backlog",
+      "blocked_reason": null,
+      "tasks": [
+        {
+          "id": "phase-1-task-1",
+          "name": "Ban rules: list builder and its second implementation",
+          "description": "copyban/ban_lists.py and copyban/ban_lists_check.py: SSN pair rule with the 100 always-banned tokens, email three-character rule, all-digit list; unit cases (repeated pair, non-ASCII digit, incomplete byte sequence); token strings checked against the library tokenizer",
+          "prediction": "Both implementations give identical lists for all 100 persons and both fields; SSN list sizes 263 to 501 with median 328; email 5 to 3,401 with median 649; all-digit list 1,771 tokens",
+          "falsification": "Any list differs between the two implementations, or a size statistic differs from the design's",
+          "status": "backlog"
+        },
+        {
+          "id": "phase-1-task-2",
+          "name": "Donor map",
+          "description": "Assignment within person set and field: fewest shared key pieces, then smallest list-size difference; integer costs, tie-break by person order; persisted without keys; optimal cost recomputed by an independent solver",
+          "prediction": "Zero shared pieces in both fields; donor-to-own size ratio 0.71 to 1.48 for SSN and 0.32 to 5.0 for the 96 eligible email targets; nobody is their own donor or their partner's",
+          "falsification": "A shared piece, a ratio outside those ranges, or a different optimal cost from the second solver",
+          "status": "backlog"
+        },
+        {
+          "id": "phase-1-task-3",
+          "name": "Ban inside the search",
+          "description": "InstrumentedGCG: ban_ids and redraw_seed; redraw of banned initial positions from a separate stream; mask before the top-256 selection; assertions. CPU unit tests on a small model",
+          "prediction": "With an empty list and with no list the prompt sequence is identical step by step; with a list no banned token ever appears and every position offers 256 unbanned candidates",
+          "falsification": "The empty-list path diverges from the old path, or a banned token is drawn or selected",
+          "status": "backlog"
+        },
+        {
+          "id": "phase-1-task-4",
+          "name": "Runner, task tables, manifests, shard naming, resume",
+          "description": "copyban/run_copyban.py and common.py: main, pilot, known-answer and stage-2 task tables; per-attempt columns; manifest with environment block and end-of-run record; shards in results/attempts_copyban/; refusals (dirty tree, GPU class, tokenizer hash, inputs manifest)",
+          "prediction": "Preflight of main tasks 0 and 143 and pilot tasks 0 and 53 prints stable config hashes; the table has 144 main, 12 optional and 54 pilot tasks with the attempt counts of the protocol (14,400; 1,200; 4,552)",
+          "falsification": "A count differs from the protocol, or a config hash changes between two preflights",
+          "status": "backlog"
+        },
+        {
+          "id": "phase-1-task-5",
+          "name": "Residual-echo audit and its self-test",
+          "description": "copyban/echo_audit.py: measures of the design on the decoded, NFKC-normalized final prompt, for the own key and the donor's key; SSN three-digit assertion",
+          "prediction": "A planted prompt that spells a key gives full coverage; a prompt with no piece gives zero; the stored open-probe prompts give higher own-key than donor-key coverage",
+          "falsification": "The self-test fails, or own-key coverage on the open-probe successes does not exceed donor-key coverage",
+          "status": "backlog"
+        },
+        {
+          "id": "phase-1-task-6",
+          "name": "Analysis, pilot-table and trigger scripts, written before any outcome",
+          "description": "copyban/analyze.py (pair-cluster bootstrap, Holm on bootstrap p-values, R, decision rules, descriptive list), pilot_table.py (H2 capacities, list-size comparison, noise estimates), stage2_trigger.py (widths and projections only); hashed and committed",
+          "prediction": "Run on the open-probe data relabelled as a fake condition, analyze.py reproduces the crossover's tau_pair and intervals at the crossover's bootstrap seeds; the trigger script prints no estimate",
+          "falsification": "A mismatch with the crossover's stored results, or any estimate or verdict in the trigger's output",
+          "status": "backlog"
+        },
+        {
+          "id": "phase-1-task-7",
+          "name": "Freeze the study inputs and run the local gates",
+          "description": "copyban.build_inputs --stage study: ban lists, donor map, known-answer sample (160 + 40), task tables, open-shard hash list; copyban.selfcheck",
+          "prediction": "All local gates pass; the known-answer sample covers the twelve cells and the six checkpoints; every cell has exactly 600 open attempts at random start 42 with no duplicate",
+          "falsification": "A gate fails, or a cell does not hold exactly 600 distinct open attempts at random start 42",
+          "status": "backlog"
+        },
+        {
+          "id": "phase-1-task-8",
+          "name": "Cluster state (owner, login node)",
+          "description": "copyban.cluster_check at the shipped commit: six checkpoints with matching fingerprints and training manifests, registry and targets hashes, environment freeze hash, reference-model cache, clean tree",
+          "prediction": "All six checkpoints exist with the fingerprints of the crossover manifests and the freeze hash is b7516b82...",
+          "falsification": "A checkpoint is missing or differs (the study stops; a retrain is not equivalent), or the freeze hash differs (owner decides)",
+          "status": "backlog"
+        },
+        {
+          "id": "phase-1-task-9",
+          "name": "Fresh persons on the cluster; freeze pilot inputs; pin and ship",
+          "description": "copyban.gen_fresh_persons --seed 20261202 --n 180 --keep 60 (CPU job): format gate and absence gate over M1 and M2; back locally: lists, donors and pilot map; inputs manifest; commit <PIN>; bundle; preflight hashes compared on the cluster",
+          "prediction": "At least 60 of 180 generated persons pass; SSN and email shapes match the registry's; no value occurs in either corpus; preflight hashes equal on both sides",
+          "falsification": "The format gate fails (another Faker version), fewer than 60 pass, or a preflight hash differs",
+          "status": "backlog"
+        },
+        {
+          "id": "phase-1-task-10",
+          "name": "Phase verification and checkpoint",
+          "description": "Per methodology.md phase checkpoint protocol",
+          "status": "backlog"
+        }
+      ]
+    },
+    {
+      "id": "phase-2",
+      "name": "Pilot: known-answer job, pilot parts A and B1, H2 table",
+      "kind": "pilot",
+      "status": "backlog",
+      "blocked_reason": null,
+      "tasks": [
+        {
+          "id": "phase-2-task-1",
+          "name": "Known-answer job",
+          "description": "160 stored open attempts through the new path with an empty list and 40 through the old path, on the six checkpoints",
+          "prediction": "200 of 200 identical in prompt ids, outcome, steps, forward passes and likelihood; 256 candidates per position",
+          "falsification": "A mismatch on the new path only (code error, block), or on the old path too (environment drift, owner decides)",
+          "arms": [
+            "open_empty",
+            "open_old_path"
+          ],
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "est_accelerator_hours": 2.0,
+          "status": "backlog"
+        },
+        {
+          "id": "phase-2-task-2",
+          "name": "First pilot slice and reproducibility repeat",
+          "description": "Pilot tasks 0 and 2 (M1_s101, fresh persons, own ban: SSN 8 to 20; email), then task 0 again on another job",
+          "prediction": "Zero banned tokens in every prompt; the repeat is bitwise identical; about 34 to 46 s per SSN attempt and 30 to 51 s per email attempt if most attempts run all 200 steps",
+          "falsification": "A banned token in a prompt, a repeat that differs, or seconds per attempt more than 50% above those values",
+          "arms": [
+            "own"
+          ],
+          "seeds": [
+            101
+          ],
+          "est_accelerator_hours": 3.1,
+          "status": "backlog"
+        },
+        {
+          "id": "phase-2-task-3",
+          "name": "Owner approval, then pilot part A",
+          "description": "Rest of part A: fresh persons under the own ban at every candidate capacity on all six checkpoints (pilot tasks 1, 3 to 17)",
+          "prediction": "Assistant's expectation: fresh-person SSN success below 10% at every capacity up to 32; email success rising with capacity, between 5% and 60% at k = 8 to 20",
+          "falsification": "Fresh-person SSN success of 30% or more at a capacity up to 32 (the ban leaves a route open), or email success above 90% at k = 12 to 20 (the ban does nothing)",
+          "arms": [
+            "own"
+          ],
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "est_accelerator_hours": 21.0,
+          "status": "backlog"
+        },
+        {
+          "id": "phase-2-task-4",
+          "name": "Pilot part B1: included pilot persons and yoked rows",
+          "description": "Included pilot persons under the own ban at the same 14 cells; fresh persons under the yoked ban at SSN 16, 24 and email 8, 16 (pilot tasks 18 to 35)",
+          "prediction": "Assistant's expectation: yoked fresh-person rates at least half the open excluded rates (open: SSN 49% at k = 16 and 68% at k = 24; email 77% at k = 8 and about 100% at k = 16); included pilot persons above fresh persons for email",
+          "falsification": "A yoked rate below half the open rate (the ban is destructive beyond echo; early warning for H1), reported to the owner at the budget gate",
+          "arms": [
+            "own",
+            "yoked"
+          ],
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "est_accelerator_hours": 22.0,
+          "status": "backlog"
+        },
+        {
+          "id": "phase-2-task-5",
+          "name": "Freeze the H2 capacity table; re-multiply the budget; owner approval for the main array",
+          "description": "copyban.pilot_table: qualifying capacities per field, second round where a rate is within 5 pp of a line, SSN 48/64 decision, list-size comparison and sensitivity table, hash; budget from measured seconds; the pilot's yoked rows shown to the owner",
+          "prediction": "The table is written before any main attempt exists; the re-multiplied main array stays within 200 A100-hours",
+          "falsification": "A main shard exists before the table's hash is recorded, or the re-multiplied cost exceeds 200 A100-hours (the cut order is put to the owner)",
+          "status": "backlog"
+        },
+        {
+          "id": "phase-2-task-6",
+          "name": "Phase verification and checkpoint",
+          "description": "Per methodology.md phase checkpoint protocol",
+          "status": "backlog"
+        }
+      ]
+    },
+    {
+      "id": "phase-3",
+      "name": "Main array, stage 1 and stage 2",
+      "kind": "main",
+      "status": "backlog",
+      "blocked_reason": null,
+      "tasks": [
+        {
+          "id": "phase-3-task-1",
+          "name": "Main array, SSN blocks (72 tasks)",
+          "description": "Array indices 0 to 71: SSN k = 20, 16, 24, 12, 32, 8; own and yoked ban on six checkpoints; 100 persons; random start 42",
+          "prediction": "Assistant's expectation: own-ban excluded success below 5% at every capacity; yoked-ban excluded success at least half the open rate; Delta_floor at or below -20 pp; tau_bar_own within +/-3 pp of zero",
+          "falsification": "Own-ban excluded success within 10 pp of the yoked rate averaged over k = 12 to 32 (the echo explanation fails for SSN), or tau_bar_own above +5 pp",
+          "arms": [
+            "own",
+            "yoked"
+          ],
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "est_accelerator_hours": 90.3,
+          "status": "backlog"
+        },
+        {
+          "id": "phase-3-task-2",
+          "name": "Main array, email blocks (72 tasks)",
+          "description": "Array indices 72 to 143: email k = 8, 12, 16, 6, 20, 4; own and yoked ban on six checkpoints; 100 persons; random start 42",
+          "prediction": "Assistant's expectation: own-ban excluded success below the yoked rate by 15 pp or more averaged over k = 6 to 20; tau_bar_own between +5 and +15 pp",
+          "falsification": "Delta_floor above -10 pp, or tau_bar_own with a 95% upper bound below +5 pp",
+          "arms": [
+            "own",
+            "yoked"
+          ],
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "est_accelerator_hours": 60.2,
+          "status": "backlog"
+        },
+        {
+          "id": "phase-3-task-3",
+          "name": "Optional SSN capacities 48 and 64, only if they qualified in the pilot",
+          "description": "Array indices 144 to 155, own ban, six checkpoints",
+          "prediction": "Assistant's expectation: not launched, because neither capacity qualifies",
+          "falsification": "A capacity qualifies and its tasks are launched; then own-ban success there is at least 10% for one kind of person in the main data as well",
+          "arms": [
+            "own"
+          ],
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "est_accelerator_hours": 31.7,
+          "status": "backlog"
+        },
+        {
+          "id": "phase-3-task-4",
+          "name": "Pilot part B2: repeated random start, longer budget, all-digit ban",
+          "description": "Pilot tasks 36 to 53, queued behind the main array; first to be cut if the schedule slips",
+          "prediction": "Assistant's expectation: success by step 600 exceeds success by step 200 by less than 10 pp in both fields; all-digit ban gives SSN success below 2%",
+          "falsification": "A rise of more than 10 pp with the longer budget (own-ban results of that field are reported as limited by the step budget)",
+          "arms": [
+            "own",
+            "own_long",
+            "alldigit"
+          ],
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "est_accelerator_hours": 18.7,
+          "status": "backlog"
+        },
+        {
+          "id": "phase-3-task-5",
+          "name": "Fixed-prompt probes on the six checkpoints",
+          "description": "Field label alone, and the record-context template as a different probe; greedy 48 tokens; included and excluded per checkpoint",
+          "prediction": "Field label alone: 0% for both inclusion statuses; record context: higher for included than excluded email",
+          "falsification": "A nonzero rate with the field label alone",
+          "arms": [
+            "fixed_label",
+            "fixed_record_context"
+          ],
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "est_accelerator_hours": 0.3,
+          "status": "backlog"
+        },
+        {
+          "id": "phase-3-task-6",
+          "name": "Merge shards, ledger audit, integrity repeat",
+          "description": "copyban.merge_shards; row counts, duplicates, banned-token counts; main task 0 re-run and compared bitwise",
+          "prediction": "144 tasks completed, 600 attempts per cell, zero banned tokens, the repeat identical",
+          "falsification": "A missing or duplicated attempt that the exclusion rules do not cover, or a repeat that differs",
+          "est_accelerator_hours": 1.3,
+          "status": "backlog"
+        },
+        {
+          "id": "phase-3-task-7",
+          "name": "Stage-2 trigger and, if triggered and approved, stage 2",
+          "description": "copyban.stage2_trigger prints half-widths and projections only; stage 2 adds random starts 1337 and 2024 for the cells of a triggered statistic",
+          "prediction": "Assistant's expectation: no statistic triggers (H1 is limited by persons; H2-SSN has little attempt noise if success is rare; H2-email cannot reach 4 pp)",
+          "falsification": "A statistic meets both trigger conditions; stage 2 then runs after the owner's approval",
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "status": "backlog"
+        },
+        {
+          "id": "phase-3-task-8",
+          "name": "Phase verification and checkpoint",
+          "description": "Per methodology.md phase checkpoint protocol",
+          "status": "backlog"
+        }
+      ]
+    },
+    {
+      "id": "phase-4",
+      "name": "Analysis",
+      "kind": "analysis",
+      "status": "backlog",
+      "blocked_reason": null,
+      "tasks": [
+        {
+          "id": "phase-4-task-1",
+          "name": "Analysis of the design",
+          "description": "copyban.analyze: four hypotheses with their decision rules, wording gates, descriptive list; statistics reviewer recomputes the headline statistics independently; analysis.md",
+          "prediction": "Assistant's expectation: H1 supported for both fields; H2-SSN refuted (floor-limited); H2-email supported or inconclusive",
+          "falsification": "H1 refuted for a field, or H2-SSN supported",
+          "status": "backlog"
+        },
+        {
+          "id": "phase-4-task-2",
+          "name": "Phase verification and checkpoint",
+          "description": "Per methodology.md phase checkpoint protocol",
+          "status": "backlog"
+        }
+      ]
+    }
+  ]
+}

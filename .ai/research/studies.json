@@ -244,15 +244,54 @@
       "question": "On the six crossover GPT-2 124M fine-tunes, does forbidding context-free GCG from writing pieces of the target value into the prompt lower the excluded-record success rate more than an equally large ban built from another person's value, and is the paired effect of training then detectable inside the restricted probe's comparable interval?",
       "description": "Copy-ban probe on the six crossover checkpoints: context-free GCG is forbidden from placing tokens that carry pieces of the target value in the prompt. Tests whether the excluded-record success rate (forcing floor) falls relative to an equally large ban built from another person's value, and whether the paired effect of training is detectable with the restricted probe. No retraining.",
       "design_path": ".ai/research/studies/copy_ban_20261202/design.md",
-      "phases_summary": [],
+      "phases_summary": [
+        {
+          "id": "phase-1",
+          "name": "Harness: ban code, frozen inputs, gates",
+          "kind": "harness",
+          "status": "backlog",
+          "tasks": 10
+        },
+        {
+          "id": "phase-2",
+          "name": "Pilot: known-answer job, pilot parts A and B1, H2 table",
+          "kind": "pilot",
+          "status": "backlog",
+          "tasks": 6
+        },
+        {
+          "id": "phase-3",
+          "name": "Main array, stage 1 and stage 2",
+          "kind": "main",
+          "status": "backlog",
+          "tasks": 8
+        },
+        {
+          "id": "phase-4",
+          "name": "Analysis",
+          "kind": "analysis",
+          "status": "backlog",
+          "tasks": 2
+        }
+      ],
       "progress": {
-        "total_tasks": 0,
+        "total_tasks": 26,
         "completed_tasks": 0,
         "percentage": 0.0
       },
       "created_at": "2026-12-02T19:40:15+00:00",
-      "updated_at": "2026-12-02T23:43:51+00:00",
-      "verdict": "pending"
+      "updated_at": "2026-12-03T01:41:20+00:00",
+      "verdict": "pending",
+      "protocol_path": ".ai/research/studies/copy_ban_20261202/protocol.md",
+      "plan_path": ".ai/research/studies/copy_ban_20261202/plan.json",
+      "results_path": ".ai/research/studies/copy_ban_20261202/results.json",
+      "compute": {
+        "runs_completed": 0,
+        "accelerator_hours": 0.0,
+        "est_cost_usd": 0,
+        "budget_accelerator_hours": 252.0,
+        "budget_status": "full grid chosen by the owner 2026-12-02; about 252 A100-h is an estimate, not a ceiling; confirm_above 20 A100-h; explicit approval before the pilot, before the main array and before stage 2"
+      }
     }
   ]
 }
