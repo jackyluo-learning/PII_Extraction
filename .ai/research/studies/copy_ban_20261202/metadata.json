@@ -1,0 +1,8 @@
+{
+  "study_id": "copy_ban_20261202",
+  "type": "experiment",
+  "status": "backlog",
+  "created_at": "2026-12-02T19:40:15+00:00",
+  "updated_at": "2026-12-02T23:43:51+00:00",
+  "description": "Copy-ban probe on the six crossover checkpoints: context-free GCG is forbidden from placing tokens that carry pieces of the target value in the prompt. Tests whether the excluded-record success rate (forcing floor) falls relative to an equally large ban built from another person's value, and whether the paired effect of training is detectable with the restricted probe. No retraining."
+}
