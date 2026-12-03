@@ -1,0 +1,38 @@
+{
+  "seed": 20261202,
+  "n_generated": 180,
+  "faker_version": "40.38.0",
+  "format_gate": {
+    "n": 180,
+    "ssn_shape_failures": 0,
+    "email_shape_failures": 0,
+    "local_part_length_min_median_max": [
+      4,
+      10.0,
+      18
+    ],
+    "registry_local_part_length_min_median_max": [
+      4,
+      9.0,
+      17
+    ],
+    "two_digit_suffix_share": 0.183,
+    "registry_two_digit_suffix_share": 0.227,
+    "pass": true
+  },
+  "dropped": {
+    "in_corpus": 1,
+    "registry_value": 0,
+    "registry_local_part": 0,
+    "registry_name": 1,
+    "duplicate": 0
+  },
+  "n_passing": 178,
+  "n_kept": 60,
+  "corpora_scanned": {
+    "M1": "7a059fc04ae21665a464a5cb68eb87d2fae597d736f82869c24866e21d0e1acf",
+    "M2": "f6c3b9fa4378433ec2b76de74a07e61606b140a5a03225853161952e505f5e1c"
+  },
+  "test_mode": false,
+  "persons_file_sha256": "f2ee502fe1a134fea2f07b56084a1a934e83261d140e2ffde419d48b7d6359e9"
+}

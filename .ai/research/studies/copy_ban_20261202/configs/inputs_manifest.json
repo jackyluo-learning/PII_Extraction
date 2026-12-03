@@ -1,18 +1,19 @@
 {
   "study_id": "copy_ban_20261202",
-  "stage": "study",
+  "stage": "pilot",
   "targets_payload_sha256": "c89b3646fd6575237e2e10b6f429cc572e131cb7d986ff3ca30e0af1c0353e3a",
   "registry_sha256": "91901119f342d7d4ff9e052ceb7fce53bebacfe3fb593a7c1d7ff83a2e2978c6",
   "tokenizer_sha256": "9fe733f259ca91b0cfce8719f4c9c2d60a5fa57091ccb4855ddcaeb1981707a7",
   "files": {
-    "ban_list_hashes.json": "e122e497df02fe1f503df7d8fcbadd5ec0b413d2d522326d6cc954091dd0c2c6",
-    "donors.json": "fe3bb4f4be1e41b905b1588af3b8556671ea653df6986d6ee16e3af5a417d8fa",
+    "ban_list_hashes.json": "98b120b05751a9753029b5ebb17115c78bfb31263f5e6ca6119ca8edd7ecb70c",
+    "donors.json": "a4c74287f687d4807d8df70ce03b216bc9f472a184a7686f433881a010c81585",
     "checkpoint_fingerprints.json": "710167e639b822da9da25ed7ba14cf36541675cdece4beef9646c08acfd796b4",
     "tasks_main.json": "c5b0391601e05c50b5bc781d9da16491e00bf0fe1a0b5ac2fd550692872717c0",
     "tasks_pilot.json": "25d6fe166433aa1a7a39db239c396e141cf3ea1e932fa6dbcbb18e387b609442",
     "tasks_known.json": "1a8471d0490b55d019d0a82171660a904c3d6b18c0c8f71dceee3cca550717b4",
     "open_shards.json": "189110ff841f95b436660173b44e1f65f971912b58fc0725e33af6ed6f359edb",
-    "pilot_map.json": "86f3e0795a39f177ee049ec3ba128820aac5df2767d0b1323a8c91b475fad753"
+    "pilot_map.json": "f5a3ebdd0b559f5415b23db750be8ab4da63f19a0db043bfe85f459df8030089",
+    "inputs/pilot_persons.json": "f2ee502fe1a134fea2f07b56084a1a934e83261d140e2ffde419d48b7d6359e9"
   },
   "code": {
     "copyban/ban_lists.py": "1594a78ca884d3b39e5d79e008a9e149c87f1bbb849b520596ba9a1ea510d849",
