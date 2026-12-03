@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any, Dict
 
 from copyban.common import (CHECKPOINTS, CONFIG_DIR, MANIFEST_DIR, MODEL_ROOT, REPO, XOVER_AUDIT, XOVER_TARGETS,
-                            git_state, load_json, load_targets, model_tag, sha256_file, write_json)
+                            faker_version, git_state, load_json, load_targets, model_tag, sha256_file, write_json)
 from crossover.common import EXPECTED_REGISTRY_SHA256, RECOVERED_CORPUS, RECOVERED_REGISTRY
 
 EXPECTED_FREEZE_PREFIX = "b7516b82"
@@ -70,11 +70,8 @@ def main() -> None:
     for arm, path in (("M1", Path(RECOVERED_CORPUS)), ("M2", m2)):
         ok = path.exists() and sha256_file(path) == corpora[f"{arm}_sha256"]
         record(f"corpus_{arm}", ok, str(path))
-    try:
-        import faker
-        record("faker_installed", True, faker.__version__)
-    except ImportError:
-        record("faker_installed", False, "Faker is needed for the fresh pilot persons")
+    version = faker_version()
+    record("faker_installed", version is not None, version or "Faker is needed for the fresh pilot persons")
     report["verdict"] = "pass" if not report["failures"] else "fail"
     write_json(report, MANIFEST_DIR / "copyban__cluster_check.json")
     print(json.dumps({"verdict": report["verdict"], "failures": report["failures"]}, indent=1))

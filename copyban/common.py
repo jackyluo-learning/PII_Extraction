@@ -117,6 +117,16 @@ GCG_SETTINGS = {"probe": "gcg_free", "candidates_per_position_B": 256,
                 "decision_rule": "field-normalized substring exact_match"}
 
 
+def faker_version():
+    """Installed Faker version, from the package metadata (recent releases have no
+    `faker.__version__`); None if Faker is not installed."""
+    try:
+        from importlib.metadata import version
+        return version("Faker")
+    except Exception:  # noqa: BLE001 - absent or unreadable metadata both mean "unknown"
+        return None
+
+
 def list_sha256(ids) -> str:
     """Hash of a ban list: canonical JSON of its sorted token ids."""
     return canonical_sha256(sorted(int(i) for i in ids))

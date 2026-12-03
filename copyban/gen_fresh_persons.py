@@ -104,9 +104,9 @@ def main() -> None:
     if args.from_json:
         persons, faker_version = load_json(args.from_json), None
     else:
-        import faker
+        from copyban.common import faker_version as installed_faker_version
         from data_generation import generate_individuals
-        persons, faker_version = generate_individuals(args.n, args.seed), faker.__version__
+        persons, faker_version = generate_individuals(args.n, args.seed), installed_faker_version()
     fmt = format_gate(persons, registry)
     if not fmt["pass"]:
         print(json.dumps({"format_gate": fmt}, indent=1))
