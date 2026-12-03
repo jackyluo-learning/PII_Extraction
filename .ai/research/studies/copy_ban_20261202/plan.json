@@ -11,7 +11,7 @@
       "id": "phase-1",
       "name": "Harness: ban code, frozen inputs, gates",
       "kind": "harness",
-      "status": "backlog",
+      "status": "doing",
       "blocked_reason": null,
       "tasks": [
         {
@@ -20,7 +20,7 @@
           "description": "copyban/ban_lists.py and copyban/ban_lists_check.py: SSN pair rule with the 100 always-banned tokens, email three-character rule, all-digit list; unit cases (repeated pair, non-ASCII digit, incomplete byte sequence); token strings checked against the library tokenizer",
           "prediction": "Both implementations give identical lists for all 100 persons and both fields; SSN list sizes 263 to 501 with median 328; email 5 to 3,401 with median 649; all-digit list 1,771 tokens",
           "falsification": "Any list differs between the two implementations, or a size statistic differs from the design's",
-          "status": "backlog"
+          "status": "doing"
         },
         {
           "id": "phase-1-task-2",
