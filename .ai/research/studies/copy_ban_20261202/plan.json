@@ -30,7 +30,9 @@
           "description": "Assignment within person set and field: fewest shared key pieces, then smallest list-size difference; integer costs, tie-break by person order; persisted without keys; optimal cost recomputed by an independent solver",
           "prediction": "Zero shared pieces in both fields; donor-to-own size ratio 0.71 to 1.48 for SSN and 0.32 to 5.0 for the 96 eligible email targets; nobody is their own donor or their partner's",
           "falsification": "A shared piece, a ratio outside those ranges, or a different optimal cost from the second solver",
-          "status": "doing"
+          "status": "done",
+          "commit_sha": "1e2c2d9",
+          "notes": "Zero shared pieces held; email ratio 0.32 to 5.0 held (88.5% within 0.8 to 1.25, 96 targets). SSN ratio did NOT match the planning range 0.71 to 1.48: the frozen rule gives 0.69 to 1.40 on the target-specific part (0.75 to 1.30 on the whole list, 97% within 0.8 to 1.25). Cause: several assignments share the optimal cost and the deterministic tie-break selects a different optimum from the planning run; the optimal cost itself is confirmed by the second solver. The design's quoted SSN range describes the planning run and is corrected in its Deviations."
         },
         {
           "id": "phase-1-task-3",
@@ -38,7 +40,7 @@
           "description": "InstrumentedGCG: ban_ids and redraw_seed; redraw of banned initial positions from a separate stream; mask before the top-256 selection; assertions. CPU unit tests on a small model",
           "prediction": "With an empty list and with no list the prompt sequence is identical step by step; with a list no banned token ever appears and every position offers 256 unbanned candidates",
           "falsification": "The empty-list path diverges from the old path, or a banned token is drawn or selected",
-          "status": "backlog"
+          "status": "doing"
         },
         {
           "id": "phase-1-task-4",

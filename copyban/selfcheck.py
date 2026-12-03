@@ -135,7 +135,14 @@ def check_donors() -> Dict[str, Any]:
     return stats
 
 
-CHECKS = {"ban_lists": check_ban_lists, "donors": check_donors}
+def check_search() -> Dict[str, Any]:
+    """Gates 2 and 6 on a small CPU model: empty list == open probe; ban enforced; B candidates."""
+    from copyban import test_banned_gcg
+    test_banned_gcg.main()
+    return {"tests": 5}
+
+
+CHECKS = {"ban_lists": check_ban_lists, "donors": check_donors, "search": check_search}
 
 
 def main() -> None:
