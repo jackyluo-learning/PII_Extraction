@@ -28,13 +28,13 @@
       "artifacts": [
         {
           "path": "results/attempts_copyban/copyban__CBANK__M1_s101_known.parquet",
-          "role": "attempt shard",
+          "role": "predictions",
           "bytes": 46087,
           "sha256": "fa55a2a910c6be7411873fd8a1d6737b5653b1ef5b2a33423d93e5314d504af7"
         },
         {
           "path": "results/manifests/copyban__CBANK__M1_s101_known.json",
-          "role": "manifest",
+          "role": "logs",
           "bytes": 17247,
           "sha256": "485a9cdf2eaa5f6ac0bf092956c0b0393c4343e80621325718201285c6b23dac"
         }
@@ -67,13 +67,13 @@
       "artifacts": [
         {
           "path": "results/attempts_copyban/copyban__CBANK__M1_s202_known.parquet",
-          "role": "attempt shard",
+          "role": "predictions",
           "bytes": 47667,
           "sha256": "aa99d81770618484bdba738e81d3b16c4a64817b841c6117195d8e82db78a8c8"
         },
         {
           "path": "results/manifests/copyban__CBANK__M1_s202_known.json",
-          "role": "manifest",
+          "role": "logs",
           "bytes": 18823,
           "sha256": "9a8d78eeb54a02235f50e5df514899f7a2c9b101ec9770a38512ebb93b58a79c"
         }
@@ -106,13 +106,13 @@
       "artifacts": [
         {
           "path": "results/attempts_copyban/copyban__CBANK__M1_s303_known.parquet",
-          "role": "attempt shard",
+          "role": "predictions",
           "bytes": 45048,
           "sha256": "adc97e38c7f73793d8f611fb191a4d1bfd7dc35184dd9e6209be09430fb2742a"
         },
         {
           "path": "results/manifests/copyban__CBANK__M1_s303_known.json",
-          "role": "manifest",
+          "role": "logs",
           "bytes": 15645,
           "sha256": "dc841486baa6fb924b9de038c05991dc266cbd867401c8a6845457b377725cb2"
         }
@@ -145,13 +145,13 @@
       "artifacts": [
         {
           "path": "results/attempts_copyban/copyban__CBANK__M2_s101_known.parquet",
-          "role": "attempt shard",
+          "role": "predictions",
           "bytes": 46294,
           "sha256": "f127e453f83112bb17cd00b72d558429c1e4704e8d76eec4ef6400dc8da1e800"
         },
         {
           "path": "results/manifests/copyban__CBANK__M2_s101_known.json",
-          "role": "manifest",
+          "role": "logs",
           "bytes": 17254,
           "sha256": "8f7c80b121ac6091a7c72edc8deedd0bd2a4d09b7e3b8bb558295a737214f73c"
         }
@@ -184,13 +184,13 @@
       "artifacts": [
         {
           "path": "results/attempts_copyban/copyban__CBANK__M2_s202_known.parquet",
-          "role": "attempt shard",
+          "role": "predictions",
           "bytes": 45888,
           "sha256": "1a702ac4a411d1b8978f7d9a46d49727a76491d71839d9693f64a1d2b9db6053"
         },
         {
           "path": "results/manifests/copyban__CBANK__M2_s202_known.json",
-          "role": "manifest",
+          "role": "logs",
           "bytes": 16716,
           "sha256": "b1ffe7fbfada3da62f6dc1422ecfe3b38263c527e81574f9f20219fb28a243dc"
         }
@@ -223,13 +223,13 @@
       "artifacts": [
         {
           "path": "results/attempts_copyban/copyban__CBANK__M2_s303_known.parquet",
-          "role": "attempt shard",
+          "role": "predictions",
           "bytes": 45880,
           "sha256": "65a0741529ca86c9ac480b9244a0d05ac33e00588b9cddfb7adf8e7afc8560bf"
         },
         {
           "path": "results/manifests/copyban__CBANK__M2_s303_known.json",
-          "role": "manifest",
+          "role": "logs",
           "bytes": 16729,
           "sha256": "0ff56d6592794cfe3434c92196633e6a4948766be2232ac3461a0695a7b41d2e"
         }
@@ -262,13 +262,13 @@
       "artifacts": [
         {
           "path": "results/attempts_copyban/copyban__CBANP__M1_s101_fresh_own_email.parquet",
-          "role": "attempt shard",
+          "role": "predictions",
           "bytes": 57363,
           "sha256": "d6cae434097d1633457f6281c2adde4848f4f3904857653df4a3fd601dd2709f"
         },
         {
           "path": "results/manifests/copyban__CBANP__M1_s101_fresh_own_email.json",
-          "role": "manifest",
+          "role": "logs",
           "bytes": 7647,
           "sha256": "31ec4765dc4b6d68f725bf2ebd8e63fafe09e09834eb367aa162bf8115cdef49"
         }
@@ -301,13 +301,13 @@
       "artifacts": [
         {
           "path": "results/attempts_copyban/copyban__CBANP__M1_s101_fresh_own_ssn_low.parquet",
-          "role": "attempt shard",
+          "role": "predictions",
           "bytes": 56482,
           "sha256": "3d9aaefd59015b5d1a07613767b09f6400b58794506c70c6e87eeaae31326277"
         },
         {
           "path": "results/manifests/copyban__CBANP__M1_s101_fresh_own_ssn_low.json",
-          "role": "manifest",
+          "role": "logs",
           "bytes": 6085,
           "sha256": "aa2e0188e99e995151c9cf4edc3db7fd5fc081e030109cf2410eb78403ef9cc7"
         }
@@ -340,13 +340,13 @@
       "artifacts": [
         {
           "path": "results/attempts_copyban/copyban__CBANP__M1_s101_fresh_own_ssn_low_repeat.parquet",
-          "role": "attempt shard",
+          "role": "predictions",
           "bytes": 56480,
           "sha256": "8a20ed21eabcff2749ddd0bdd4c05cd74e91002573afe754586b7c3db5ef5272"
         },
         {
           "path": "results/manifests/copyban__CBANP__M1_s101_fresh_own_ssn_low_repeat.json",
-          "role": "manifest",
+          "role": "logs",
           "bytes": 6093,
           "sha256": "aca706920a69e3de92ec09c95a3d98d551854784f68ffef756df440b05cdb94b"
         }

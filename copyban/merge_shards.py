@@ -76,9 +76,9 @@ def main() -> None:
             "wall_clock_s": m.get("wall_clock_s"), "accelerator_type": (m.get("accelerator") or {}).get("name"),
             "accelerator_count": 1, "accelerator_hours": round((m.get("wall_clock_s") or 0) / 3600, 3),
             "est_cost_usd": 0, "tuning_trials": 0,
-            "artifacts": [{"path": str(Path(f).relative_to(REPO)), "role": "attempt shard", "bytes": Path(f).stat().st_size,
+            "artifacts": [{"path": str(Path(f).relative_to(REPO)), "role": "predictions", "bytes": Path(f).stat().st_size,
                            "sha256": sha256_file(f)},
-                          {"path": str(mpath.relative_to(REPO)), "role": "manifest", "bytes": mpath.stat().st_size,
+                          {"path": str(mpath.relative_to(REPO)), "role": "logs", "bytes": mpath.stat().st_size,
                            "sha256": sha256_file(mpath)}],
             "notes": f"stem={stem}; model={m['resolved_config']['model']}; slurm={m.get('slurm_job_id')}{repeat_note}",
             "started_at": iso(m["started_at"]), "finished_at": iso(m["finished_at"]) if m.get("finished_at") else None})
