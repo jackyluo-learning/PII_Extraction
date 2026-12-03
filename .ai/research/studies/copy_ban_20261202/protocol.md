@@ -385,3 +385,19 @@ analysis rule.
   which is a local ledger tool. The inputs manifest is unchanged, so every task's config hash is
   unchanged (checked on main task 0).
 
+- **Main array and the commit on the cluster (2026-12-03).** The owner approved the main array,
+  SSN and email parts together. The cluster checkout moved from `4dfc650` to `062663f`, which adds
+  only the frozen H2 capacity table, the ledger and the plan, so that every main manifest names a
+  commit that contains the table. Submitted as three arrays that run one after the other, four
+  tasks at a time: indices 0-71 (SSN), then 144-155 (SSN k = 48 and 64, 6 h limit), then 72-143
+  (email). The repeat of main task 0 and pilot part B2 (pilot tasks 36-53) are queued behind them
+  with the owner's word. The checkout stays at `062663f` until every queued task has ended.
+- **Fixed-prompt probes (written 2026-12-03, after the main array was submitted).**
+  `copyban/fixed_prompts.py` and `slurm/copyban_fixed.slurm`: one task per checkpoint, 100 study
+  persons, two fields, two prompts (the field label alone; `Name: <name>`, new line, the field
+  label, through the existing `experiments._run_fixed_probe`). Decoding and decision as in the
+  note on decode length above. Rows go to shards tagged `CFIX`, which the main analysis does not
+  read. The module imports the runner's input check and changes no file that a main task
+  imports. CPU test: `/usr/bin/python3 -m copyban.test_fixed_prompts` (the new function equals the
+  existing probe on the record-context prompt). It ships to the cluster only after the queued
+  tasks have ended.

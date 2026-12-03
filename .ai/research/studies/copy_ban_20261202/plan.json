@@ -360,7 +360,8 @@
             303
           ],
           "est_accelerator_hours": 18.7,
-          "status": "backlog"
+          "status": "doing",
+          "notes": "Owner's word (2026-12-03, in chat): queue pilot part B2 and the repeat behind the main array. Slurm array 41662089, pilot tasks 36-53, four at a time, starts after the repeat job 41662088 ends. Preflight config hashes of pilot tasks 36, 37, 38 and 53 equal on the cluster (062663f) and locally. Re-estimated from the pilot's measured seconds: about 14.5 A100-hours."
         },
         {
           "id": "phase-3-task-5",
@@ -378,7 +379,8 @@
             303
           ],
           "est_accelerator_hours": 0.3,
-          "status": "backlog"
+          "status": "backlog",
+          "notes": "2026-12-03: not queued yet. The code did not exist when the main array was submitted; it is now written and tested on CPU (copyban/fixed_prompts.py, copyban/test_fixed_prompts.py, slurm/copyban_fixed.slurm; preflight passes locally with 400 rows per checkpoint). It ships to the cluster only after every queued task has ended, so that the checkout stays at 062663f for the main array. The owner agreed in chat (2026-12-03) to run it after the main array. Decoding is the target's length plus 20 new tokens, as in the crossover runs, not 48 tokens."
         },
         {
           "id": "phase-3-task-6",
@@ -387,7 +389,8 @@
           "prediction": "144 tasks completed, 600 attempts per cell, zero banned tokens, the repeat identical",
           "falsification": "A missing or duplicated attempt that the exclusion rules do not cover, or a repeat that differs",
           "est_accelerator_hours": 1.3,
-          "status": "backlog"
+          "status": "doing",
+          "notes": "Owner's word (2026-12-03, in chat): queue pilot part B2 and the repeat behind the main array. Integrity repeat of main task 0 queued as Slurm job 41662088 (COPYBAN_REPEAT=1, writes the '_repeat' shard), starts after the email array 41661971 ends; its preflight config hash equals that of main task 0. The merge and the audit follow when every queued task has ended."
         },
         {
           "id": "phase-3-task-7",
