@@ -258,7 +258,16 @@
           "prediction": "The table is written before any main attempt exists; the re-multiplied main array stays within 200 A100-hours",
           "falsification": "A main shard exists before the table's hash is recorded, or the re-multiplied cost exceeds 200 A100-hours (the cut order is put to the owner)",
           "status": "blocked",
-          "blocked_reason": "Second round at SSN k = 12 and email k = 12 (6 small tasks, about 1 A100-hour) needs the owner's go-ahead; then the H2 capacity table can be frozen and the main-array budget put to the owner"
+          "blocked_reason": "H2 capacity table frozen and budget re-multiplied; waiting for the owner's second approval (main array)",
+          "run_ids": [
+            "copy_ban_20261202__8203f036__s101",
+            "copy_ban_20261202__c188ad3f__s202",
+            "copy_ban_20261202__76d004c2__s303",
+            "copy_ban_20261202__4c584dc0__s101",
+            "copy_ban_20261202__f881a4f1__s202",
+            "copy_ban_20261202__a11ddfee__s303"
+          ],
+          "notes": "Second round done (Slurm 41660355, six tasks at 4dfc650, 120 attempts, 0.88 A100-hours, zero banned-token hits): SSN k = 12, 0 of 60; email k = 12, 49 of 60. Pooled fresh-person rates: SSN k = 12, 6 of 180 = 3.3%; email k = 12, 157 of 180 = 87.2%. H2 capacity table frozen in configs/h2_capacities.json (payload sha256 3933409a...), before any main attempt exists: SSN 16, 20, 24, 32, 48, 64 (48 and 64 enter the main grid); email 6, 8, 12. Sensitivity with pilot persons whose lists lie inside the study's interquartile range: SSN 20 to 64, email 6 and 8. Budget re-multiplied from the pilot's measured seconds (A100-hours): {\"own_ssn_base\": 43.1, \"own_ssn_48_64\": 25.3, \"yoked_ssn\": 37.2, \"own_email\": 16.8, \"yoked_email\": 15.1, \"ssn_part\": 109.8, \"email_part\": 35.5, \"main_total\": 145.3, \"main_with_margin\": 174.4}. The main array stays under 200 A100-hours. Waiting for the owner's second approval."
         },
         {
           "id": "phase-2-task-6",

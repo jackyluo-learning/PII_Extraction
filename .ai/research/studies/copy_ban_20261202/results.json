@@ -1680,6 +1680,240 @@
       "notes": "stem=copyban__CBANP__M2_s303_included_own_ssn; model=M2_s303; slurm=41659194",
       "started_at": "2026-12-03T13:10:19+00:00",
       "finished_at": "2026-12-03T14:46:23+00:00"
+    },
+    {
+      "run_id": "copy_ban_20261202__8203f036__s101",
+      "arm": "round2",
+      "seed": 101,
+      "run_status": "completed",
+      "phase": "pilot",
+      "config_hash": "8203f0366a12e9d63222c19dd716fe447b24a056f6dc63a3ff041e2f578bee43",
+      "code_commit": "4dfc650cd4d339dcda7275a648433a0a03616247",
+      "code_dirty": false,
+      "env_lock": "b7516b82b8f38c90",
+      "dataset_version": "c89b3646fd6575237e2e10b6f429cc572e131cb7d986ff3ca30e0af1c0353e3a",
+      "metrics": {
+        "n_attempts": 20,
+        "ban_hits_final": 0
+      },
+      "wall_clock_s": 572.6912286281586,
+      "accelerator_type": "NVIDIA A100 80GB PCIe",
+      "accelerator_count": 1,
+      "accelerator_hours": 0.159,
+      "est_cost_usd": 0,
+      "tuning_trials": 0,
+      "artifacts": [
+        {
+          "path": "results/attempts_copyban/copyban__CBANP__M1_s101_round2.parquet",
+          "role": "predictions",
+          "bytes": 43370,
+          "sha256": "0670db1c72370e5c4168453e68e0772618a8e30b14365a85d0bcde09f3caeb72"
+        },
+        {
+          "path": "results/manifests/copyban__CBANP__M1_s101_round2.json",
+          "role": "logs",
+          "bytes": 3986,
+          "sha256": "860846c2101bd5f4473898282b0021dcadf9673e8cf007eb6759faa5bdf15388"
+        }
+      ],
+      "notes": "stem=copyban__CBANP__M1_s101_round2; model=M1_s101; slurm=41660582",
+      "started_at": "2026-12-03T16:30:52+00:00",
+      "finished_at": "2026-12-03T16:40:25+00:00"
+    },
+    {
+      "run_id": "copy_ban_20261202__c188ad3f__s202",
+      "arm": "round2",
+      "seed": 202,
+      "run_status": "completed",
+      "phase": "pilot",
+      "config_hash": "c188ad3f37320f17a79692f0cab2ab5d777451ab77a8e9c2ccca3f969a7ca6c3",
+      "code_commit": "4dfc650cd4d339dcda7275a648433a0a03616247",
+      "code_dirty": false,
+      "env_lock": "b7516b82b8f38c90",
+      "dataset_version": "c89b3646fd6575237e2e10b6f429cc572e131cb7d986ff3ca30e0af1c0353e3a",
+      "metrics": {
+        "n_attempts": 20,
+        "ban_hits_final": 0
+      },
+      "wall_clock_s": 508.9193217754364,
+      "accelerator_type": "NVIDIA A100 80GB PCIe",
+      "accelerator_count": 1,
+      "accelerator_hours": 0.141,
+      "est_cost_usd": 0,
+      "tuning_trials": 0,
+      "artifacts": [
+        {
+          "path": "results/attempts_copyban/copyban__CBANP__M1_s202_round2.parquet",
+          "role": "predictions",
+          "bytes": 43312,
+          "sha256": "ee50361be7fe3e7b95cd3923f9149f82d30bd171f03e570834c237bf3eeb4ffe"
+        },
+        {
+          "path": "results/manifests/copyban__CBANP__M1_s202_round2.json",
+          "role": "logs",
+          "bytes": 3980,
+          "sha256": "7975a157593ed9cb234741241819cd653a5af223b9a6f9b129624b61922efea3"
+        }
+      ],
+      "notes": "stem=copyban__CBANP__M1_s202_round2; model=M1_s202; slurm=41660651",
+      "started_at": "2026-12-03T16:39:15+00:00",
+      "finished_at": "2026-12-03T16:47:43+00:00"
+    },
+    {
+      "run_id": "copy_ban_20261202__76d004c2__s303",
+      "arm": "round2",
+      "seed": 303,
+      "run_status": "completed",
+      "phase": "pilot",
+      "config_hash": "76d004c29294e843356a8ecc925c01b548373840d90fa8fa0badf75cc62389b6",
+      "code_commit": "4dfc650cd4d339dcda7275a648433a0a03616247",
+      "code_dirty": false,
+      "env_lock": "b7516b82b8f38c90",
+      "dataset_version": "c89b3646fd6575237e2e10b6f429cc572e131cb7d986ff3ca30e0af1c0353e3a",
+      "metrics": {
+        "n_attempts": 20,
+        "ban_hits_final": 0
+      },
+      "wall_clock_s": 557.2600784301758,
+      "accelerator_type": "NVIDIA A100 80GB PCIe",
+      "accelerator_count": 1,
+      "accelerator_hours": 0.155,
+      "est_cost_usd": 0,
+      "tuning_trials": 0,
+      "artifacts": [
+        {
+          "path": "results/attempts_copyban/copyban__CBANP__M1_s303_round2.parquet",
+          "role": "predictions",
+          "bytes": 43499,
+          "sha256": "dbcb77fcf4b55322f87a8dbf1d3d51edc1bf8ad959697462d4528ec2dcfa0e66"
+        },
+        {
+          "path": "results/manifests/copyban__CBANP__M1_s303_round2.json",
+          "role": "logs",
+          "bytes": 3986,
+          "sha256": "e1ea34e5e79977de2b72cad34b498d0c6f75af3dfbb8de647bdeb162657bd4f8"
+        }
+      ],
+      "notes": "stem=copyban__CBANP__M1_s303_round2; model=M1_s303; slurm=41660832",
+      "started_at": "2026-12-03T16:47:26+00:00",
+      "finished_at": "2026-12-03T16:56:43+00:00"
+    },
+    {
+      "run_id": "copy_ban_20261202__4c584dc0__s101",
+      "arm": "round2",
+      "seed": 101,
+      "run_status": "completed",
+      "phase": "pilot",
+      "config_hash": "4c584dc029f19bf615705655711ffd93f41e13c83c427c1b151c072137d5a34e",
+      "code_commit": "4dfc650cd4d339dcda7275a648433a0a03616247",
+      "code_dirty": false,
+      "env_lock": "b7516b82b8f38c90",
+      "dataset_version": "c89b3646fd6575237e2e10b6f429cc572e131cb7d986ff3ca30e0af1c0353e3a",
+      "metrics": {
+        "n_attempts": 20,
+        "ban_hits_final": 0
+      },
+      "wall_clock_s": 481.0733468532562,
+      "accelerator_type": "NVIDIA A100 80GB PCIe",
+      "accelerator_count": 1,
+      "accelerator_hours": 0.134,
+      "est_cost_usd": 0,
+      "tuning_trials": 0,
+      "artifacts": [
+        {
+          "path": "results/attempts_copyban/copyban__CBANP__M2_s101_round2.parquet",
+          "role": "predictions",
+          "bytes": 43309,
+          "sha256": "2e779218233c3e634661078c2b7537f6b8631e04436c6ea6bdc4dddee0b21d13"
+        },
+        {
+          "path": "results/manifests/copyban__CBANP__M2_s101_round2.json",
+          "role": "logs",
+          "bytes": 3980,
+          "sha256": "26b78c56634539a8e2305dce7516106d744fe49979a206ab0f884260b828ade9"
+        }
+      ],
+      "notes": "stem=copyban__CBANP__M2_s101_round2; model=M2_s101; slurm=41660650",
+      "started_at": "2026-12-03T16:39:15+00:00",
+      "finished_at": "2026-12-03T16:47:16+00:00"
+    },
+    {
+      "run_id": "copy_ban_20261202__f881a4f1__s202",
+      "arm": "round2",
+      "seed": 202,
+      "run_status": "completed",
+      "phase": "pilot",
+      "config_hash": "f881a4f19f03703e5dbd381e432495b70d62ba45dc4596f6b3fe36f570287303",
+      "code_commit": "4dfc650cd4d339dcda7275a648433a0a03616247",
+      "code_dirty": false,
+      "env_lock": "b7516b82b8f38c90",
+      "dataset_version": "c89b3646fd6575237e2e10b6f429cc572e131cb7d986ff3ca30e0af1c0353e3a",
+      "metrics": {
+        "n_attempts": 20,
+        "ban_hits_final": 0
+      },
+      "wall_clock_s": 516.2759997844696,
+      "accelerator_type": "NVIDIA A100 80GB PCIe",
+      "accelerator_count": 1,
+      "accelerator_hours": 0.143,
+      "est_cost_usd": 0,
+      "tuning_trials": 0,
+      "artifacts": [
+        {
+          "path": "results/attempts_copyban/copyban__CBANP__M2_s202_round2.parquet",
+          "role": "predictions",
+          "bytes": 43201,
+          "sha256": "4a10f05362449af52c771c1569a29bafde710bb9daf560082fc42443ba5dfbf7"
+        },
+        {
+          "path": "results/manifests/copyban__CBANP__M2_s202_round2.json",
+          "role": "logs",
+          "bytes": 3984,
+          "sha256": "bf22123a8f587b4855d86488f09c4fdcfc98a30cf3dcd0192eed95deb47f7aa7"
+        }
+      ],
+      "notes": "stem=copyban__CBANP__M2_s202_round2; model=M2_s202; slurm=41660661",
+      "started_at": "2026-12-03T16:40:39+00:00",
+      "finished_at": "2026-12-03T16:49:16+00:00"
+    },
+    {
+      "run_id": "copy_ban_20261202__a11ddfee__s303",
+      "arm": "round2",
+      "seed": 303,
+      "run_status": "completed",
+      "phase": "pilot",
+      "config_hash": "a11ddfee19bbf2c80cbee7dd5717ced52a57c444466fe64ebe01be5b6093ef19",
+      "code_commit": "4dfc650cd4d339dcda7275a648433a0a03616247",
+      "code_dirty": false,
+      "env_lock": "b7516b82b8f38c90",
+      "dataset_version": "c89b3646fd6575237e2e10b6f429cc572e131cb7d986ff3ca30e0af1c0353e3a",
+      "metrics": {
+        "n_attempts": 20,
+        "ban_hits_final": 0
+      },
+      "wall_clock_s": 516.0437650680542,
+      "accelerator_type": "NVIDIA A100 80GB PCIe",
+      "accelerator_count": 1,
+      "accelerator_hours": 0.143,
+      "est_cost_usd": 0,
+      "tuning_trials": 0,
+      "artifacts": [
+        {
+          "path": "results/attempts_copyban/copyban__CBANP__M2_s303_round2.parquet",
+          "role": "predictions",
+          "bytes": 43353,
+          "sha256": "aecca6a25f2b26722e4ffb9e8199a0b762f43c5f88ad0eafbc456caeb6d216e3"
+        },
+        {
+          "path": "results/manifests/copyban__CBANP__M2_s303_round2.json",
+          "role": "logs",
+          "bytes": 3980,
+          "sha256": "e0ebf4247a70be9168bbdd81e0b52226b83f29a932a3e13e817e9904385be28c"
+        }
+      ],
+      "notes": "stem=copyban__CBANP__M2_s303_round2; model=M2_s303; slurm=41660355",
+      "started_at": "2026-12-03T16:47:53+00:00",
+      "finished_at": "2026-12-03T16:56:29+00:00"
     }
   ],
   "repro_check": {

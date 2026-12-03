@@ -1,0 +1,330 @@
+{
+  "fields": {
+    "ssn": {
+      "status": "qualified",
+      "h2": [
+        16,
+        20,
+        24,
+        32,
+        48,
+        64
+      ],
+      "fresh_only": [
+        16,
+        20,
+        24,
+        32,
+        48,
+        64
+      ],
+      "qualifying": [
+        16,
+        20,
+        24,
+        32,
+        48,
+        64
+      ],
+      "rates": {
+        "8": {
+          "fresh": {
+            "n": 120,
+            "successes": 0,
+            "rate": 0.0
+          },
+          "included_pilot": {
+            "n": 84,
+            "successes": 0,
+            "rate": 0.0
+          }
+        },
+        "12": {
+          "fresh": {
+            "n": 180,
+            "successes": 6,
+            "rate": 0.03333333333333333
+          },
+          "included_pilot": {
+            "n": 84,
+            "successes": 3,
+            "rate": 0.03571428571428571
+          }
+        },
+        "16": {
+          "fresh": {
+            "n": 120,
+            "successes": 14,
+            "rate": 0.11666666666666667
+          },
+          "included_pilot": {
+            "n": 84,
+            "successes": 9,
+            "rate": 0.10714285714285714
+          }
+        },
+        "20": {
+          "fresh": {
+            "n": 120,
+            "successes": 16,
+            "rate": 0.13333333333333333
+          },
+          "included_pilot": {
+            "n": 84,
+            "successes": 12,
+            "rate": 0.14285714285714285
+          }
+        },
+        "24": {
+          "fresh": {
+            "n": 120,
+            "successes": 27,
+            "rate": 0.225
+          },
+          "included_pilot": {
+            "n": 84,
+            "successes": 26,
+            "rate": 0.30952380952380953
+          }
+        },
+        "32": {
+          "fresh": {
+            "n": 120,
+            "successes": 51,
+            "rate": 0.425
+          },
+          "included_pilot": {
+            "n": 84,
+            "successes": 31,
+            "rate": 0.36904761904761907
+          }
+        },
+        "48": {
+          "fresh": {
+            "n": 120,
+            "successes": 78,
+            "rate": 0.65
+          },
+          "included_pilot": {
+            "n": 84,
+            "successes": 50,
+            "rate": 0.5952380952380952
+          }
+        },
+        "64": {
+          "fresh": {
+            "n": 120,
+            "successes": 75,
+            "rate": 0.625
+          },
+          "included_pilot": {
+            "n": 84,
+            "successes": 42,
+            "rate": 0.5
+          }
+        }
+      },
+      "optional_in_main_grid": {
+        "48": true,
+        "64": true
+      },
+      "needs_round2": {}
+    },
+    "email": {
+      "status": "qualified",
+      "h2": [
+        6,
+        8,
+        12
+      ],
+      "fresh_only": [
+        6,
+        8,
+        12
+      ],
+      "qualifying": [
+        6,
+        8,
+        12
+      ],
+      "rates": {
+        "4": {
+          "fresh": {
+            "n": 120,
+            "successes": 1,
+            "rate": 0.008333333333333333
+          },
+          "included_pilot": {
+            "n": 84,
+            "successes": 3,
+            "rate": 0.03571428571428571
+          }
+        },
+        "6": {
+          "fresh": {
+            "n": 120,
+            "successes": 32,
+            "rate": 0.26666666666666666
+          },
+          "included_pilot": {
+            "n": 84,
+            "successes": 36,
+            "rate": 0.42857142857142855
+          }
+        },
+        "8": {
+          "fresh": {
+            "n": 120,
+            "successes": 70,
+            "rate": 0.5833333333333334
+          },
+          "included_pilot": {
+            "n": 84,
+            "successes": 64,
+            "rate": 0.7619047619047619
+          }
+        },
+        "12": {
+          "fresh": {
+            "n": 180,
+            "successes": 157,
+            "rate": 0.8722222222222222
+          },
+          "included_pilot": {
+            "n": 84,
+            "successes": 81,
+            "rate": 0.9642857142857143
+          }
+        },
+        "16": {
+          "fresh": {
+            "n": 120,
+            "successes": 115,
+            "rate": 0.9583333333333334
+          },
+          "included_pilot": {
+            "n": 84,
+            "successes": 83,
+            "rate": 0.9880952380952381
+          }
+        },
+        "20": {
+          "fresh": {
+            "n": 120,
+            "successes": 118,
+            "rate": 0.9833333333333333
+          },
+          "included_pilot": {
+            "n": 84,
+            "successes": 84,
+            "rate": 1.0
+          }
+        }
+      },
+      "optional_in_main_grid": {},
+      "needs_round2": {}
+    }
+  },
+  "rule": {
+    "low": 0.1,
+    "high": 0.9,
+    "near": 0.05
+  },
+  "list_sizes": {
+    "study_iqr": {
+      "ssn": [
+        308.0,
+        364.0
+      ],
+      "email": [
+        337.75,
+        1100.0
+      ]
+    },
+    "pilot_q25_median_q75": {
+      "ssn": {
+        "fresh": [
+          301.75,
+          324.5,
+          352.0
+        ],
+        "included_pilot": [
+          316.75,
+          340.5,
+          370.25
+        ]
+      },
+      "email": {
+        "fresh": [
+          306.75,
+          658.5,
+          1085.25
+        ],
+        "included_pilot": [
+          726.0,
+          928.5,
+          1600.5
+        ]
+      }
+    }
+  },
+  "sensitivity_lists_inside_study_iqr": {
+    "ssn": {
+      "status": "qualified",
+      "h2": [
+        20,
+        24,
+        32,
+        48,
+        64
+      ],
+      "fresh_only": [
+        24,
+        32,
+        48,
+        64
+      ],
+      "qualifying": [
+        20,
+        24,
+        32,
+        48,
+        64
+      ]
+    },
+    "email": {
+      "status": "qualified",
+      "h2": [
+        6,
+        8
+      ],
+      "fresh_only": [
+        6,
+        8
+      ],
+      "qualifying": [
+        6,
+        8
+      ]
+    }
+  },
+  "yoked_early_warning": {
+    "ssn_k16": {
+      "n": 120,
+      "rate": 0.36666666666666664
+    },
+    "ssn_k24": {
+      "n": 120,
+      "rate": 0.55
+    },
+    "email_k8": {
+      "n": 120,
+      "rate": 0.7666666666666667
+    },
+    "email_k16": {
+      "n": 120,
+      "rate": 1.0
+    }
+  },
+  "payload_sha256": "3933409abd8cecce0723c2b5ae16a32464d383ab78a2adf7fca05a24b02ee3c9"
+}
