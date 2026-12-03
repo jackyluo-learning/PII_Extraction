@@ -20,7 +20,9 @@
           "description": "copyban/ban_lists.py and copyban/ban_lists_check.py: SSN pair rule with the 100 always-banned tokens, email three-character rule, all-digit list; unit cases (repeated pair, non-ASCII digit, incomplete byte sequence); token strings checked against the library tokenizer",
           "prediction": "Both implementations give identical lists for all 100 persons and both fields; SSN list sizes 263 to 501 with median 328; email 5 to 3,401 with median 649; all-digit list 1,771 tokens",
           "falsification": "Any list differs between the two implementations, or a size statistic differs from the design's",
-          "status": "doing"
+          "status": "done",
+          "commit_sha": "b67d4e0",
+          "notes": "Prediction held: two implementations identical on 200 lists; SSN 263/327.5/501, email 5/649/3401, all-digit 1,771. Decoders differ only on the 352 incomplete-byte tokens, which carry no ASCII letter or digit."
         },
         {
           "id": "phase-1-task-2",
@@ -28,7 +30,7 @@
           "description": "Assignment within person set and field: fewest shared key pieces, then smallest list-size difference; integer costs, tie-break by person order; persisted without keys; optimal cost recomputed by an independent solver",
           "prediction": "Zero shared pieces in both fields; donor-to-own size ratio 0.71 to 1.48 for SSN and 0.32 to 5.0 for the 96 eligible email targets; nobody is their own donor or their partner's",
           "falsification": "A shared piece, a ratio outside those ranges, or a different optimal cost from the second solver",
-          "status": "backlog"
+          "status": "doing"
         },
         {
           "id": "phase-1-task-3",

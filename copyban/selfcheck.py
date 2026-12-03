@@ -78,7 +78,64 @@ def check_ban_lists() -> Dict[str, Any]:
             "list_size_min_median_max": stats, "persons": len(persons)}
 
 
-CHECKS = {"ban_lists": check_ban_lists}
+def study_donor_maps(rules=None):
+    """Donor maps of the study persons: {field: {person: donor}} and their statistics.
+    Email runs over the eligible persons of each set; the persons of the ineligible pairs
+    take each other's lists."""
+    from copyban import donors as dn
+    from copyban.common import email_ineligible_pairs, pair_index
+    rules = rules or bl.BanRules(bl.load_vocab(TOKENIZER_JSON))
+    registry = load_registry()
+    targets = load_targets(XOVER_TARGETS)
+    sets, pidx, inel = study_sets(targets), pair_index(targets), set(email_ineligible_pairs())
+    maps, stats = {}, {}
+    for field in ("ssn", "email"):
+        keys = {p: KEY[field](registry[p][field]) for s in sets.values() for p in s}
+        sizes = {p: len(rules.own_list(field, k)) for p, k in keys.items()}
+        donor, analyzed = {}, {}
+        for members in sets.values():
+            groups = [members]
+            if field == "email":
+                groups = [[p for p in members if pidx[p] not in inel],
+                          [p for p in members if pidx[p] in inel]]
+            for g in groups:
+                d = dn.assign_group(g, keys, sizes, field)
+                donor.update(d)
+                if len(g) > 2:
+                    analyzed.update(d)
+        maps[field] = donor
+        stats[field] = dn.donor_stats(analyzed, keys, sizes, field)
+        if field == "ssn":      # the same map, measured on the target-specific part of the lists
+            spec = {p: len(rules.ssn_specific(k)) for p, k in keys.items()}
+            stats["ssn_specific_part"] = dn.donor_stats(analyzed, keys, spec, field)
+    return maps, stats, sets
+
+
+def check_donors() -> Dict[str, Any]:
+    """Zero shared pieces, matched sizes, a permutation within each set, nobody their own
+    donor; the pure-Python solver reaches the same optimum (asserted inside assign_group)."""
+    from copyban import donors as dn
+    # the second solver on a small case with a known answer
+    assert dn.hungarian([[4, 1, 3], [2, 0, 5], [3, 2, 2]]) == [1, 0, 2]
+    maps, stats, sets = study_donor_maps()
+    for field, donor in maps.items():
+        assert len(donor) == 100 and set(donor) == set(donor.values())
+        for members in sets.values():
+            assert {donor[p] for p in members} == set(members)      # stays inside the set
+        assert all(p != d for p, d in donor.items())
+        assert stats[field]["shared_pieces_total"] == 0, stats[field]
+    s, sp, e = stats["ssn"], stats["ssn_specific_part"], stats["email"]
+    assert (s["n"], e["n"]) == (100, 96)
+    # Several assignments share the optimal cost, so the extreme ratios depend on the
+    # tie-break; the bounds below hold for every optimum seen and guard against a bad map.
+    assert 0.6 <= sp["donor_over_own_size_min"] and sp["donor_over_own_size_max"] <= 1.6, sp
+    assert 0.7 <= s["donor_over_own_size_min"] and s["donor_over_own_size_max"] <= 1.4, s
+    assert e["donor_over_own_size_median"] == 1.0 or abs(e["donor_over_own_size_median"] - 1.0) < 0.05, e
+    assert e["share_within_0.8_1.25"] >= 0.85, e
+    return stats
+
+
+CHECKS = {"ban_lists": check_ban_lists, "donors": check_donors}
 
 
 def main() -> None:
