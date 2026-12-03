@@ -30,7 +30,9 @@ from crossover.common import RECOVERED_REGISTRY
 
 CODE_FILES = ("copyban/ban_lists.py", "copyban/ban_lists_check.py", "copyban/donors.py",
               "copyban/banned_gcg.py", "copyban/common.py", "copyban/echo_audit.py",
-              "copyban/run_copyban.py", "copyban/build_inputs.py")
+              "copyban/run_copyban.py", "copyban/build_inputs.py", "copyban/gen_fresh_persons.py",
+              "copyban/cluster_check.py", "copyban/analyze.py", "copyban/pilot_table.py",
+              "copyban/stage2_trigger.py", "copyban/merge_shards.py")
 KNOWN_PER_CELL_PER_CHECKPOINT = 2      # one success and one failure where the cell has both
 KNOWN_EXTRA_K20_PER_FIELD = 8
 KNOWN_OLD_PER_CELL = 3

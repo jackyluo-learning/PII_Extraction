@@ -165,8 +165,46 @@ def check_audit() -> Dict[str, Any]:
     return report
 
 
+def check_analysis() -> Dict[str, Any]:
+    """The analysis reproduces the stored crossover estimates, and the verdict, pilot-table
+    and trigger rules give the known answers on relabelled open data and synthetic data."""
+    from copyban import analyze, test_analysis
+    report = analyze.self_test()
+    test_analysis.main()
+    return report
+
+
+def check_inputs() -> Dict[str, Any]:
+    """The frozen inputs are present, match the inputs manifest, and agree with a rebuild."""
+    from copyban.common import CONFIG_DIR, list_sha256, load_json, main_tasks, pilot_tasks
+    manifest = load_json(CONFIG_DIR / "inputs_manifest.json")
+    for rel, sha in manifest["files"].items():
+        if not rel.startswith("inputs/"):
+            assert sha256_file(CONFIG_DIR / rel) == sha, f"{rel} changed after the freeze"
+    frozen = load_json(CONFIG_DIR / "ban_list_hashes.json")
+    rules = bl.BanRules(bl.load_vocab(TOKENIZER_JSON))
+    registry = load_registry()
+    n = 0
+    for field, entries in frozen["lists"]["study"].items():
+        for name, want in entries.items():
+            ids = rules.own_list(field, KEY[field](registry[name][field]))
+            assert (len(ids), list_sha256(ids)) == (want["size"], want["sha256"])
+            n += 1
+    assert load_json(CONFIG_DIR / "tasks_main.json")["tasks"] == main_tasks()
+    assert load_json(CONFIG_DIR / "tasks_pilot.json")["tasks"] == pilot_tasks()
+    known = load_json(CONFIG_DIR / "tasks_known.json")["tasks"]
+    new = sum(len(t["attempts"]) for t in known)
+    old = sum(a["old_path"] for t in known for a in t["attempts"])
+    cells = {(a["field"], a["k"]) for t in known for a in t["attempts"]}
+    assert (new, old, len(cells), len(known)) == (160, 40, 12, 6), (new, old, len(cells), len(known))
+    maps, _stats, _sets = study_donor_maps(rules)
+    assert load_json(CONFIG_DIR / "donors.json")["study"] == maps
+    assert len(load_json(CONFIG_DIR / "checkpoint_fingerprints.json")) == 6
+    return {"lists_checked": n, "known_answer": [new, old], "stage": manifest["stage"]}
+
+
 CHECKS = {"ban_lists": check_ban_lists, "donors": check_donors, "search": check_search,
-          "audit": check_audit}
+          "audit": check_audit, "analysis": check_analysis, "inputs": check_inputs}
 
 
 def main() -> None:

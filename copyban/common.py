@@ -209,6 +209,8 @@ def kind_persons(kind: str, subset: str, arm: str, seed: int, pools: Mapping[str
     here = (arm, seed)
     if kind == "study":
         return list(pools["study"])
+    if kind == "study_excluded":                  # stage 2 for H1: excluded records only
+        return [p for p in pools["study"] if not included(arm, pools["set_of"][p])]
     if kind in ("fresh", "fresh_reserve"):
         lo, hi = (0, N_FRESH) if kind == "fresh" else (N_FRESH, N_FRESH + N_FRESH_RESERVE)
         chosen = []

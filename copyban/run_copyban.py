@@ -132,7 +132,8 @@ def main() -> None:
     if needs_fresh and len(fresh) < 60:
         raise SystemExit("This task needs the 60 fresh pilot persons (inputs/pilot_persons.json)")
     pools = {"study": block_persons(targets, "e3b_pairs") + block_persons(targets, "new_pairs"),
-             "fresh": [p["name"] for p in fresh], "included": included_pilot_persons(targets)}
+             "fresh": [p["name"] for p in fresh], "included": included_pilot_persons(targets),
+             "set_of": {name: info["set"] for name, info in role.items()}}
     tag = model_tag(task["arm"], task["seed"])
     resolved = resolved_config(task, manifest, pools, tag)
     config_hash = canonical_sha256(resolved)
@@ -269,7 +270,9 @@ def main() -> None:
         exp._log_attempt(logger, ctx_seed, exp_tag, tok, person, field, member, freq, "gcg_free", out,
                          wall, capacity_k=k)
         row = logger.rows.pop()
-        donor_key = KEY[field](person_record(donor)[field]) if donor else None
+        # chance level of the audit: the donor's key on the same prompt, under every condition
+        audit_donor = donor or lists.donors.get(group_of(name), {}).get(field, {}).get(name)
+        donor_key = KEY[field](person_record(audit_donor)[field]) if audit_donor else None
         domain = person[field].split("@", 1)[1] if field == "email" else None
         row.update({"ban_condition": "open_old_path" if old_path else condition,
                     "ban_list_sha256": None if old_path else list_sha256(ban), "donor_id": donor,
