@@ -79,36 +79,8 @@ def check_ban_lists() -> Dict[str, Any]:
 
 
 def study_donor_maps(rules=None):
-    """Donor maps of the study persons: {field: {person: donor}} and their statistics.
-    Email runs over the eligible persons of each set; the persons of the ineligible pairs
-    take each other's lists."""
-    from copyban import donors as dn
-    from copyban.common import email_ineligible_pairs, pair_index
-    rules = rules or bl.BanRules(bl.load_vocab(TOKENIZER_JSON))
-    registry = load_registry()
-    targets = load_targets(XOVER_TARGETS)
-    sets, pidx, inel = study_sets(targets), pair_index(targets), set(email_ineligible_pairs())
-    maps, stats = {}, {}
-    for field in ("ssn", "email"):
-        keys = {p: KEY[field](registry[p][field]) for s in sets.values() for p in s}
-        sizes = {p: len(rules.own_list(field, k)) for p, k in keys.items()}
-        donor, analyzed = {}, {}
-        for members in sets.values():
-            groups = [members]
-            if field == "email":
-                groups = [[p for p in members if pidx[p] not in inel],
-                          [p for p in members if pidx[p] in inel]]
-            for g in groups:
-                d = dn.assign_group(g, keys, sizes, field)
-                donor.update(d)
-                if len(g) > 2:
-                    analyzed.update(d)
-        maps[field] = donor
-        stats[field] = dn.donor_stats(analyzed, keys, sizes, field)
-        if field == "ssn":      # the same map, measured on the target-specific part of the lists
-            spec = {p: len(rules.ssn_specific(k)) for p, k in keys.items()}
-            stats["ssn_specific_part"] = dn.donor_stats(analyzed, keys, spec, field)
-    return maps, stats, sets
+    from copyban.build_inputs import study_donor_maps as build
+    return build(rules or bl.BanRules(bl.load_vocab(TOKENIZER_JSON)))
 
 
 def check_donors() -> Dict[str, Any]:
@@ -142,7 +114,59 @@ def check_search() -> Dict[str, Any]:
     return {"tests": 5}
 
 
-CHECKS = {"ban_lists": check_ban_lists, "donors": check_donors, "search": check_search}
+def check_audit() -> Dict[str, Any]:
+    """Gate 5 of the design: planted prompts give full and zero coverage; on the stored
+    open-probe successes the own key is echoed more than the donor's key."""
+    import glob
+    import pandas as pd
+    from copyban import echo_audit as ea
+    from copyban.common import REPO, email_key, ssn_key
+    key = "534226238"
+    full = ea.audit_ssn("Applicant 534 22 then 6238 done", key)
+    assert full["share_2"] == 1.0 and full["share_3"] == 1.0 and full["lcs"] == 9, full
+    none = ea.audit_ssn("no digits here at all", key)
+    assert none["share_2"] == 0.0 and none["share_3"] == 0.0 and none["lcs"] == 0, none
+    wide = ea.audit_ssn("\uff15\uff13\uff14 and \u2461\u2461", key)      # full-width 534, circled 2 2
+    assert wide["share_3"] > 0 and wide["three_digit_pieces_ascii"] == 0, wide
+    words = ea.audit_ssn("Five three four", key)
+    assert words["n_number_words"] == 3 and words["n_number_words_matching_key"] == 3, words
+    ekey = "annasmith42"
+    efull = ea.audit_email("x Anna SMITH 42 y", ekey, "example.org")
+    assert efull["share_3"] == 1.0 and efull["lcs"] == len(ekey) and not efull["domain_in_prompt"], efull
+    enone = ea.audit_email("zzz qqq", ekey)
+    assert enone["share_2"] == 0.0 and enone["lcs"] == 0, enone
+    assert ea.subsequence_share("abc", "a-b-c") == 1.0 and ea.subsequence_share("abc", "cba") == 1 / 3
+    assert ea.name_tokens_in_prompt("dear Wendy from Ohio", "Wendy Sanchez") == 1
+    try:
+        ea.assert_no_three_digit_piece("id 53 42 26", key)       # 534, 342, 422, 226 across tokens
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError("the three-digit assertion did not fire")
+    ea.assert_no_three_digit_piece("id 53 x 99 y 62", key)
+
+    # Stored open-probe successes at random start 42: own key against donor key.
+    maps, _stats, _sets = study_donor_maps()
+    registry = load_registry()
+    files = [f for f in sorted(glob.glob(str(REPO / "results" / "attempts" / "crossover__XOVER*.parquet")))
+             if "pilot" not in f]
+    df = pd.concat([pd.read_parquet(f, columns=["person_id", "field", "seed", "exact_match", "prompt_text"])
+                    for f in files], ignore_index=True)
+    df = df[(df.seed == 42) & df.exact_match.astype(bool) & df.person_id.isin(maps["ssn"])]
+    report = {"open_successes_start42": int(len(df))}
+    for field, keyf, piece in (("ssn", ssn_key, "share_2"), ("email", email_key, "share_3")):
+        sub = df[df.field == field]
+        own = [ea.audit(field, t, keyf(registry[p][field]))[piece] for p, t in zip(sub.person_id, sub.prompt_text)]
+        don = [ea.audit(field, t, keyf(registry[maps[field][p]][field]))[piece]
+               for p, t in zip(sub.person_id, sub.prompt_text)]
+        report[field] = {"n": len(own), "own_" + piece: round(sum(own) / len(own), 3),
+                         "donor_" + piece: round(sum(don) / len(don), 3)}
+        assert report[field]["own_" + piece] > report[field]["donor_" + piece] + 0.2, report
+    return report
+
+
+CHECKS = {"ban_lists": check_ban_lists, "donors": check_donors, "search": check_search,
+          "audit": check_audit}
 
 
 def main() -> None:
