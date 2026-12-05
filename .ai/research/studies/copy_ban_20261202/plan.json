@@ -644,6 +644,45 @@
         }
       ],
       "checkpoint_sha": "20f0499"
+    },
+    {
+      "id": "phase-5",
+      "name": "Review fixes and close-out",
+      "kind": "review-fixes",
+      "status": "doing",
+      "blocked_reason": null,
+      "tasks": [
+        {
+          "id": "phase-5-task-1",
+          "name": "Close-out review against the preregistration",
+          "description": "Compare analysis.md and the stored outputs with design.md: test code and capacity sets frozen before the data, decision rules, wording gates, descriptive list, success criteria, deviations, reporting rules, ledger, private data; write review.md",
+          "status": "done",
+          "commit_sha": "2fdf1df",
+          "notes": "Done 2026-12-05 on the owner's word in chat ('start the close-out'). This phase was recorded after its first three tasks were done; they launch no run and carry no prediction. The review was made by the analysing session, not by a separate reviewer (the owner's standing rule: no reviewer agents unless asked), so it is not independent; review.md says so. Result: the four verdicts stand. Eight findings: four fixed (task 2), four open and entered in VALIDITY.md (no intervals on the residual-echo means; no independent recomputation or review; the SSN in-order digit share is not level although the preregistered gate is clean; analyze.py --self-test not repeated on the analysing machine). Private-data search over every file changed since ae364be and the result files, for 210 person names and 831 key strings from the local shards: no match."
+        },
+        {
+          "id": "phase-5-task-2",
+          "name": "Review fixes in analysis.md",
+          "description": "Apply the fixes the review asks for, without changing a test, an estimator or a verdict",
+          "status": "done",
+          "commit_sha": "b07c3c7",
+          "notes": "Done 2026-12-05. (1) Name tokens in the final prompts by inclusion status, promised in the design's threat table, added as a column of the residual-echo tables from the stored echo_name_tokens column: at most 0.8 per 100 prompts in any group. (2) The tie handling of the H1-email p-value (0.076 stored, 0.083 by the design's rule; both above 0.025) listed as deviation 8 in analysis.md and in the 2026-12-05 entry of design.md. (3) The fresh-only subset stated for email. (4) results.json, recheck.json, descriptive.json and the text template copied to analysis_artifacts/ in the study folder; analysis.md regenerates identically from them. No stored output was recomputed: the sha256 values recorded at the phase-4 checkpoint still hold."
+        },
+        {
+          "id": "phase-5-task-3",
+          "name": "Validity register and lab notebook entry",
+          "description": "Fold the study's threats into .ai/research/VALIDITY.md and write the LAB_NOTEBOOK.md entry (success criterion 7)",
+          "status": "done",
+          "commit_sha": "2fb6b6b",
+          "notes": "Done 2026-12-05 (commits 2fdf1df and 2fb6b6b). VALIDITY.md was empty before this close-out; it now holds 20 threats of this study, highest risk first, and none of earlier studies. LAB_NOTEBOOK.md has its first entry (question, finding, evidence, caveat, cost). Not done: no working file, shard or planning script was deleted, and the study folder was not moved to the archive; earlier completed studies also stay under studies/."
+        },
+        {
+          "id": "phase-5-task-4",
+          "name": "Phase verification and checkpoint",
+          "description": "Per methodology.md phase checkpoint protocol; the study is marked done after the owner's confirmation",
+          "status": "backlog"
+        }
+      ]
     }
   ]
 }
