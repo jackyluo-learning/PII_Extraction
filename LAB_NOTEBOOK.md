@@ -22,9 +22,10 @@ Cost. A refuted hypothesis gets an entry of exactly the same standing as a suppo
   [-3.7, +2.8] on the shared capacities); email +20.4 pp [+15.5, +25.5] (open probe +8.0 pp).
   Four tests, Holm at 0.025 one-sided, pair-cluster bootstrap. `analysis.md` in the study folder.
 - **Caveat:** The SSN effect is small, was not expected, rests on one random start and is not
-  replicated; it is absent at k = 64 and is +1.1 pp [-3.1, +5.2] for records repeated 5 times. Own-ban success is limited
-  by the 200-step budget (pilot: +15 to +20 pp by step 600). The email ban is partial and its
-  residual echo is not clean. GPT-2 124M, synthetic persons, one corpus. The cross-check and the
-  review were done by the analysing session, not by an independent reviewer.
+  replicated; it is absent at k = 64 and is +1.1 pp [-3.1, +5.2] for records repeated 5 times.
+  Own-ban success is limited by the 200-step budget (pilot: +15 to +20 pp by step 600). The email
+  ban is partial and its residual echo is not clean. GPT-2 124M, synthetic persons, one corpus.
+  The cross-check and the review were done by the analysing session, not by an independent
+  reviewer.
 - **Cost:** 182.6 A100-hours (NVIDIA A100 80GB, UAB Cheaha), 230 runs, of about 252 planned;
   stage 2 was not triggered. No retraining.
