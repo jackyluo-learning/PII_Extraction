@@ -621,7 +621,7 @@
       "id": "phase-4",
       "name": "Analysis",
       "kind": "analysis",
-      "status": "doing",
+      "status": "done",
       "blocked_reason": null,
       "tasks": [
         {
@@ -638,9 +638,12 @@
           "id": "phase-4-task-2",
           "name": "Phase verification and checkpoint",
           "description": "Per methodology.md phase checkpoint protocol",
-          "status": "backlog"
+          "status": "done",
+          "commit_sha": "20f0499",
+          "notes": "Checkpoint 2026-12-05. The phase has no runs; the ledger is unchanged since 4a244eb (230 rows, 182.61 A100-hours). Checks at the checkpoint: working tree clean; copyban/analyze.py unchanged since 71a7784; analysis.md regenerates identically from the three result files with copyban/report_tables.py; the main analysis and the cross-check give the same four verdicts (H1-SSN supported, H1-email inconclusive, H2-SSN supported, H2-email supported). Result files under artifacts/copy_ban_20261202/analysis/ (untracked), first 16 hex digits of sha256: results.json 79fb215693c8bb0c, recheck.json 876c6cf82e4384ba, descriptive.json b8d5e1196c353d34. Interim table: not applicable; the preregistered analysis ran once and was shown to the owner in full. Sanity review: outcomes are compared with the predictions in analysis.md; H2-SSN is supported against both the original prediction and the revised expectation. The owner was shown the four verdicts, the wording gates and the limits (200-step budget, one random start, small SSN effect, same-session cross-check, self-test not repeated on the analysing machine), and was offered the choice between confirming and a recomputation by a separate reviewer agent. Owner's confirmation: 'confirm the analysis-phase checkpoint', in chat, 2026-12-05. The cross-check therefore stays the same-session one, as declared in design.md. Git notes are kept only on the owner's Mac; this note is the checkpoint record."
         }
-      ]
+      ],
+      "checkpoint_sha": "20f0499"
     }
   ]
 }
