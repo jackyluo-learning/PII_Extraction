@@ -379,8 +379,8 @@
             303
           ],
           "est_accelerator_hours": 0.3,
-          "status": "backlog",
-          "notes": "2026-12-03: not queued yet. The code did not exist when the main array was submitted; it is now written and tested on CPU (copyban/fixed_prompts.py, copyban/test_fixed_prompts.py, slurm/copyban_fixed.slurm; preflight passes locally with 400 rows per checkpoint). It ships to the cluster only after every queued task has ended, so that the checkout stays at 062663f for the main array. The owner agreed in chat (2026-12-03) to run it after the main array. Decoding is the target's length plus 20 new tokens, as in the crossover runs, not 48 tokens."
+          "status": "doing",
+          "notes": "2026-12-03: not queued yet. The code did not exist when the main array was submitted; it is now written and tested on CPU (copyban/fixed_prompts.py, copyban/test_fixed_prompts.py, slurm/copyban_fixed.slurm; preflight passes locally with 400 rows per checkpoint). It ships to the cluster only after every queued task has ended, so that the checkout stays at 062663f for the main array. The owner agreed in chat (2026-12-03) to run it after the main array. Decoding is the target's length plus 20 new tokens, as in the crossover runs, not 48 tokens. 2026-12-05 (owner's word in chat): cluster checkout fast-forwarded from 062663f to 223b2ae by git bundle (clean tree); cluster_check passed; preflight passed on all six checkpoints, 400 attempts each, config hashes identical over two runs (M1_s101 18de658b, M2_s101 93490e64, M1_s202 b7be2b82, M2_s202 6f966dbb, M1_s303 7fb15648, M2_s303 fe0e792f). No local comparison: the raw target registry is not on the Windows machine. Submitted as Slurm array 41695798, indices 0-5, four at a time."
         },
         {
           "id": "phase-3-task-6",
