@@ -1,0 +1,27 @@
+{
+  "statistics": {
+    "H1-ssn": {
+      "w1_pp": 5.27,
+      "w3_pp": 5.0,
+      "trigger": false
+    },
+    "H2-ssn": {
+      "w1_pp": 3.28,
+      "w3_pp": 2.77,
+      "noise_share_f": 0.427,
+      "trigger": false
+    },
+    "H1-email": {
+      "w1_pp": 2.85,
+      "w3_pp": 2.7,
+      "trigger": false
+    },
+    "H2-email": {
+      "w1_pp": 4.98,
+      "w3_pp": 4.61,
+      "noise_share_f": 0.211,
+      "trigger": false
+    }
+  },
+  "n_stage2_tasks": 0
+}

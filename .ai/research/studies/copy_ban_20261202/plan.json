@@ -403,7 +403,8 @@
             202,
             303
           ],
-          "status": "backlog"
+          "status": "done",
+          "notes": "Run 2026-12-05 (owner's word in chat), locally on Windows rather than on the cluster: same frozen script, inputs and seed; the 144 open shards were copied from the cluster and all match configs/open_shards.json. Noise estimates from pilot B2 in configs/stage2_noise.json. Half-widths (95%, stage 1) and projections at three random starts: H1-SSN w1 5.27 pp, w3 5.00 pp; H1-email w1 2.85, w3 2.70; H2-SSN w1 3.28, w3 2.77 (f 0.427); H2-email w1 4.98, w3 4.61 (f 0.211). No statistic triggers (w1 > 4.0 and w3 <= 4.0): H1-SSN and H2-email stay above 4.0 pp even at three starts, so they are person-limited; the other two are already within 4.0 pp. Stage 2 does not run; tasks_stage2.json holds no task. Outputs: configs/stage2_trigger.json, configs/tasks_stage2.json."
         },
         {
           "id": "phase-3-task-8",
