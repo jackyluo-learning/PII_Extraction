@@ -1,0 +1,29 @@
+{
+  "fields": {
+    "ssn": {
+      "v_exc": 0.10208333333333333,
+      "v_inc": 0.1130952380952381,
+      "n_cells": {
+        "fresh": 240,
+        "included_pilot": 168
+      },
+      "capacities": [
+        16,
+        24
+      ]
+    },
+    "email": {
+      "v_exc": 0.07291666666666667,
+      "v_inc": 0.044642857142857144,
+      "n_cells": {
+        "fresh": 240,
+        "included_pilot": 168
+      },
+      "capacities": [
+        8,
+        16
+      ]
+    }
+  },
+  "payload_sha256": "bc814cb6e438bdb879df983ad4f95e48419776f8fa749d5cd1a066b8cf3ec180"
+}
