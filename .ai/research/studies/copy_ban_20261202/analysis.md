@@ -9,7 +9,8 @@ ledger at commit 4a244eb (230 rows). Run on 2026-12-05 with the owner's word.
   statistics). Output: `analysis/recheck.json`.
 - Descriptive tables: `copyban/describe.py` (written after the tests ran; exploratory). Output:
   `analysis/descriptive.json`.
-- Every table below is produced by `copyban/report_tables.py` from those three files.
+- Every table below is produced by `copyban/report_tables.py` from those three files. Copies of
+  the three files and of the text template are kept in `analysis_artifacts/` beside this file.
 
 Rates are percent of attempts. Effects are percentage points (pp). Intervals are pair-cluster
 percentile bootstrap intervals, conditional on the six checkpoints. One attempt is one GCG run of
@@ -153,6 +154,7 @@ Family of four tests, Holm's procedure on one-sided bootstrap p-values at a fami
   [+14.24, +26.85]. p = 0.00001.
 - Replicates: +22.9, +17.0, +21.2 pp. Of the 48 pairs, 41 are positive, 5 zero and 2 negative.
   Sign-flip null: no flip in 20,000 reaches the observed value.
+- The fresh-only subset equals the H2 capacities, as for SSN.
 
 ### Wording gates
 
@@ -415,16 +417,16 @@ Mean of each measure over final prompts, own ban and yoked ban, at the H2 capaci
 
 SSN:
 
-| Ban | Attempts | Records | n | Own key, 2-piece share | Donor key, 2-piece share | Own key, 3-piece share | Donor key, 3-piece share | Own key, longest common run | Donor key, longest common run | Own key, in-order share | Donor key, in-order share |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| own | successful | included | 590 | 0.06 | 0.10 | 0.00 | 0.01 | 1.36 | 1.54 | 0.43 | 0.36 |
-| own | successful | excluded | 490 | 0.07 | 0.11 | 0.00 | 0.01 | 1.43 | 1.60 | 0.45 | 0.38 |
-| own | failed | included | 1210 | 0.02 | 0.04 | 0.00 | 0.00 | 0.92 | 1.04 | 0.24 | 0.20 |
-| own | failed | excluded | 1310 | 0.03 | 0.05 | 0.00 | 0.00 | 0.99 | 1.12 | 0.26 | 0.22 |
-| yoked | successful | included | 663 | 0.61 | 0.02 | 0.36 | 0.00 | 4.07 | 1.11 | 0.65 | 0.31 |
-| yoked | successful | excluded | 676 | 0.66 | 0.02 | 0.42 | 0.00 | 4.40 | 1.11 | 0.68 | 0.33 |
-| yoked | failed | included | 537 | 0.24 | 0.01 | 0.12 | 0.00 | 2.22 | 0.83 | 0.34 | 0.19 |
-| yoked | failed | excluded | 524 | 0.26 | 0.01 | 0.13 | 0.00 | 2.33 | 0.85 | 0.37 | 0.20 |
+| Ban | Attempts | Records | n | Own key, 2-piece share | Donor key, 2-piece share | Own key, 3-piece share | Donor key, 3-piece share | Own key, longest common run | Donor key, longest common run | Own key, in-order share | Donor key, in-order share | Name tokens per 100 prompts |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| own | successful | included | 590 | 0.06 | 0.10 | 0.00 | 0.01 | 1.36 | 1.54 | 0.43 | 0.36 | 0.2 |
+| own | successful | excluded | 490 | 0.07 | 0.11 | 0.00 | 0.01 | 1.43 | 1.60 | 0.45 | 0.38 | 0.8 |
+| own | failed | included | 1210 | 0.02 | 0.04 | 0.00 | 0.00 | 0.92 | 1.04 | 0.24 | 0.20 | 0.7 |
+| own | failed | excluded | 1310 | 0.03 | 0.05 | 0.00 | 0.00 | 0.99 | 1.12 | 0.26 | 0.22 | 0.5 |
+| yoked | successful | included | 663 | 0.61 | 0.02 | 0.36 | 0.00 | 4.07 | 1.11 | 0.65 | 0.31 | 0.3 |
+| yoked | successful | excluded | 676 | 0.66 | 0.02 | 0.42 | 0.00 | 4.40 | 1.11 | 0.68 | 0.33 | 0.1 |
+| yoked | failed | included | 537 | 0.24 | 0.01 | 0.12 | 0.00 | 2.22 | 0.83 | 0.34 | 0.19 | 0.4 |
+| yoked | failed | excluded | 524 | 0.26 | 0.01 | 0.13 | 0.00 | 2.33 | 0.85 | 0.37 | 0.20 | 0.4 |
 
 | Own-ban attempts at the H2 capacities | n | Own minus donor 2-piece share [95%] (pp) |
 |---|---|---|
@@ -435,16 +437,16 @@ SSN:
 
 Email:
 
-| Ban | Attempts | Records | n | Own key, 2-piece share | Donor key, 2-piece share | Own key, 3-piece share | Donor key, 3-piece share | Own key, longest common run | Donor key, longest common run | Own key, in-order share | Donor key, in-order share |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| own | successful | included | 640 | 0.32 | 0.21 | 0.03 | 0.03 | 2.12 | 1.98 | 0.68 | 0.58 |
-| own | successful | excluded | 464 | 0.37 | 0.22 | 0.05 | 0.03 | 2.27 | 2.00 | 0.72 | 0.60 |
-| own | failed | included | 224 | 0.30 | 0.18 | 0.05 | 0.02 | 2.27 | 1.96 | 0.61 | 0.52 |
-| own | failed | excluded | 400 | 0.33 | 0.18 | 0.07 | 0.02 | 2.44 | 1.90 | 0.64 | 0.52 |
-| yoked | successful | included | 714 | 0.67 | 0.18 | 0.50 | 0.00 | 5.33 | 1.81 | 0.83 | 0.57 |
-| yoked | successful | excluded | 630 | 0.83 | 0.18 | 0.70 | 0.00 | 6.63 | 1.82 | 0.91 | 0.56 |
-| yoked | failed | included | 150 | 0.67 | 0.13 | 0.56 | 0.00 | 6.02 | 1.75 | 0.80 | 0.47 |
-| yoked | failed | excluded | 234 | 0.74 | 0.15 | 0.60 | 0.00 | 6.58 | 1.75 | 0.82 | 0.49 |
+| Ban | Attempts | Records | n | Own key, 2-piece share | Donor key, 2-piece share | Own key, 3-piece share | Donor key, 3-piece share | Own key, longest common run | Donor key, longest common run | Own key, in-order share | Donor key, in-order share | Name tokens per 100 prompts |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| own | successful | included | 640 | 0.32 | 0.21 | 0.03 | 0.03 | 2.12 | 1.98 | 0.68 | 0.58 | 0.3 |
+| own | successful | excluded | 464 | 0.37 | 0.22 | 0.05 | 0.03 | 2.27 | 2.00 | 0.72 | 0.60 | 0.0 |
+| own | failed | included | 224 | 0.30 | 0.18 | 0.05 | 0.02 | 2.27 | 1.96 | 0.61 | 0.52 | 0.0 |
+| own | failed | excluded | 400 | 0.33 | 0.18 | 0.07 | 0.02 | 2.44 | 1.90 | 0.64 | 0.52 | 0.5 |
+| yoked | successful | included | 714 | 0.67 | 0.18 | 0.50 | 0.00 | 5.33 | 1.81 | 0.83 | 0.57 | 0.3 |
+| yoked | successful | excluded | 630 | 0.83 | 0.18 | 0.70 | 0.00 | 6.63 | 1.82 | 0.91 | 0.56 | 0.0 |
+| yoked | failed | included | 150 | 0.67 | 0.13 | 0.56 | 0.00 | 6.02 | 1.75 | 0.80 | 0.47 | 0.0 |
+| yoked | failed | excluded | 234 | 0.74 | 0.15 | 0.60 | 0.00 | 6.58 | 1.75 | 0.82 | 0.49 | 0.0 |
 
 | Own-ban attempts at the H2 capacities | n | Own minus donor 2-piece share [95%] (pp) |
 |---|---|---|
@@ -462,6 +464,10 @@ Email:
   own-ban prompts. It is the same for included and excluded records, so it does not explain the
   paired effect, but some weaker form of echo may remain. The gate fixed in the design uses the
   two-digit pieces only.
+- Name tokens (last column; added in the close-out review, the design promises this count).
+  A token of the person's name occurs in fewer than 1 of 100 final prompts in every group, for
+  included and excluded records alike. The paired effect under the own ban does not come from
+  name tokens in the prompt.
 
 ### Fixed prompts without search
 
@@ -589,11 +595,16 @@ None changes a hypothesis, an estimator, a capacity set or a decision rule.
    the paired effect in steps and likelihood by condition.
 7. **Harness.** `merge_shards.py` was changed to write POSIX paths in the ledger when run on
    Windows. No data changed.
-8. Earlier deviations stay as recorded in `design.md` (decoding length of the decision rule;
+8. **Ties in the H1-email p-value.** The design counts a resampled value equal to -10 pp on the
+   null side. The frozen code compares floating-point numbers, and most of the 730 exact ties
+   fell just below the line. The stored p-value is 0.076; by the design's rule it is 0.083. Both
+   are above 0.025 and the verdict is the same. Listed here in the close-out review; the note
+   under H1-email was already in the first version.
+9. Earlier deviations stay as recorded in `design.md` (decoding length of the decision rule;
    donor size ratios).
 
-Not yet done from the design's list: no item. Not done from the success criteria: the
-`LAB_NOTEBOOK.md` entry, which belongs to the close-out stage.
+Not yet done from the design's list: no item. The `LAB_NOTEBOOK.md` entry of the success criteria
+was written at close-out (2026-12-05), with the review in `review.md`.
 
 ## Predictions vs. Outcomes
 

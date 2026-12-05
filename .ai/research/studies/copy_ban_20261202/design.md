@@ -1049,3 +1049,8 @@ the stage-2 trigger gained the projection condition.
   that are post hoc.
   (f) Harness. `copyban/merge_shards.py` now writes POSIX paths in the ledger when run on
   Windows (commit 339c5f5). No data changed.
+  (g) Ties in the H1-email p-value. The decision rule counts a resampled value equal to -10 pp on
+  the null side. The frozen code compares floating-point numbers, and most of the 730 exact ties
+  fell just below the line: the stored p-value is 0.076, and 0.083 by the rule as written. Both
+  are above 0.025, so the verdict is the same. Found when the outcome was read; listed at
+  close-out.

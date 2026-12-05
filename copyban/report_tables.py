@@ -126,8 +126,10 @@ def tables():
             for label in ("successful", "failed"):
                 for mem in ("included", "excluded"):
                     x = ec[f"{cond}_{label}_{mem}"]
-                    rows.append([cond, label, mem, x["n"]] + [("n/a" if x["echo_" + c] is None else f"{x['echo_' + c]:.2f}") for c, _ in cols])
-        T[f"ECHO_{field.upper()}"] = table(["Ban", "Attempts", "Records", "n"] + [h for _, h in cols], rows)
+                    rows.append([cond, label, mem, x["n"]] + [("n/a" if x["echo_" + c] is None else f"{x['echo_' + c]:.2f}") for c, _ in cols]
+                                + [f"{100 * x['echo_name_tokens']:.1f}"])
+        T[f"ECHO_{field.upper()}"] = table(["Ban", "Attempts", "Records", "n"] + [h for _, h in cols]
+                                           + ["Name tokens per 100 prompts"], rows)
         g, gi = R["echo_gate"][field], ec["gate_difference_by_inclusion"]
         rows = [["successful (the gate)", g["successful"]["n_attempts"], pp(g["successful"]["mean_difference"]) + " " + iv(g["successful"]["ci95"])],
                 ["all attempts", g["all_attempts"]["n_attempts"], pp(g["all_attempts"]["mean_difference"]) + " " + iv(g["all_attempts"]["ci95"])],

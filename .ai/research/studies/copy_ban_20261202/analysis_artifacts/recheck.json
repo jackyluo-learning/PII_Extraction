@@ -1,0 +1,189 @@
+{
+ "written": "2026-12-05, after the main analysis",
+ "bootstrap": {
+  "resamples": 100000,
+  "seed": 5
+ },
+ "data_checks": {
+  "rows": 15600,
+  "duplicate_cells": 0,
+  "random_starts": [
+   42
+  ],
+  "persons": 100,
+  "persons_not_in_pair_table": 0,
+  "label_vs_crossing_disagreements": 0,
+  "prompt_length_not_k": 0,
+  "steps_above_200": 0,
+  "banned_tokens_in_final_prompts": 0,
+  "cells_not_600": {},
+  "yoked_rows_without_donor": 0,
+  "yoked_donor_is_self": 0,
+  "yoked_list_not_the_donors_own_list": 0,
+  "yoked_donor_in_other_set": 0,
+  "own_and_yoked_list_equal": 0
+ },
+ "tests": {
+  "H1-ssn": {
+   "n_pairs": 50,
+   "delta_floor": -0.3766666666666666,
+   "ci95": [
+    -0.43066666666666664,
+    -0.32466666666666666
+   ],
+   "ci_refutation": [
+    -0.4446666666666667,
+    -0.3113333333333333
+   ],
+   "p_support": 9.99990000099999e-06,
+   "per_replicate": {
+    "101": -0.376,
+    "202": -0.37,
+    "303": -0.384
+   },
+   "floor_own": 0.11599999999999999,
+   "floor_yoked": 0.49266666666666675,
+   "floor_yoked_ci95": [
+    0.43400000000000005,
+    0.5513333333333335
+   ],
+   "R": 0.7645466847090664,
+   "R_ci95": [
+    0.7183307992656894,
+    0.8083989501312336
+   ],
+   "t_ci95": [
+    -0.4313129179948853,
+    -0.3220204153384479
+   ],
+   "t_ci_refutation": [
+    -0.447185011269165,
+    -0.3061483220641682
+   ],
+   "pairs_with_negative_difference": 50,
+   "evaluable": true,
+   "holm_reject": true,
+   "verdict": "supported"
+  },
+  "H2-ssn": {
+   "n_pairs": 50,
+   "capacities": [
+    16,
+    20,
+    24,
+    32,
+    48,
+    64
+   ],
+   "tau_bar": 0.05555555555555555,
+   "ci95": [
+    0.02333333333333333,
+    0.08888888888888888
+   ],
+   "ci_refutation": [
+    0.014999999999999996,
+    0.09833333333333333
+   ],
+   "p_support": 0.0003699963000369996,
+   "per_replicate": {
+    "101": 0.08833333333333332,
+    "202": 0.026666666666666665,
+    "303": 0.05166666666666666
+   },
+   "t_ci95": [
+    0.02164749556770694,
+    0.08946361554340417
+   ],
+   "t_ci_refutation": [
+    0.011798843962229182,
+    0.09931226714888192
+   ],
+   "t_p_one_sided": 0.0009235122725387025,
+   "pairs_positive": 32,
+   "pairs_zero": 3,
+   "pairs_negative": 15,
+   "holm_reject": true,
+   "verdict": "supported"
+  },
+  "H1-email": {
+   "n_pairs": 48,
+   "delta_floor": -0.12013888888888886,
+   "ci95": [
+    -0.1486111111111111,
+    -0.09236111111111107
+   ],
+   "ci_refutation": [
+    -0.15625,
+    -0.0847222222222222
+   ],
+   "p_support": 0.08239917600823991,
+   "per_replicate": {
+    "101": -0.13125,
+    "202": -0.12708333333333335,
+    "303": -0.10208333333333336
+   },
+   "floor_own": 0.7166666666666667,
+   "floor_yoked": 0.8368055555555557,
+   "floor_yoked_ci95": [
+    0.8104166666666667,
+    0.8631944444444444
+   ],
+   "R": 0.1435684647302906,
+   "R_ci95": [
+    0.11054852320675111,
+    0.17704918032786887
+   ],
+   "t_ci95": [
+    -0.14932919415567958,
+    -0.09094858362209814
+   ],
+   "t_ci_refutation": [
+    -0.15782821347216602,
+    -0.0824495643056117
+   ],
+   "pairs_with_negative_difference": 43,
+   "evaluable": true,
+   "holm_reject": false,
+   "verdict": "inconclusive"
+  },
+  "H2-email": {
+   "n_pairs": 48,
+   "capacities": [
+    6,
+    8,
+    12
+   ],
+   "tau_bar": 0.20370370370370372,
+   "ci95": [
+    0.1550925925925926,
+    0.2546296296296296
+   ],
+   "ci_refutation": [
+    0.1423611111111111,
+    0.2696759259259259
+   ],
+   "p_support": 9.99990000099999e-06,
+   "per_replicate": {
+    "101": 0.22916666666666666,
+    "202": 0.17013888888888887,
+    "303": 0.21180555555555555
+   },
+   "t_ci95": [
+    0.15211532109140807,
+    0.25529208631599937
+   ],
+   "t_ci_refutation": [
+    0.13709490056750867,
+    0.27031250683989877
+   ],
+   "t_p_one_sided": 1.5460829749359076e-10,
+   "pairs_positive": 41,
+   "pairs_zero": 5,
+   "pairs_negative": 2,
+   "holm_reject": true,
+   "verdict": "supported"
+  }
+ },
+ "agrees_with_main_analysis": true,
+ "problems": []
+}
