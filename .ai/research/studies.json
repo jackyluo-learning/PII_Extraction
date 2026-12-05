@@ -240,7 +240,7 @@
     {
       "study_id": "copy_ban_20261202",
       "type": "experiment",
-      "status": "doing",
+      "status": "done",
       "question": "On the six crossover GPT-2 124M fine-tunes, does forbidding context-free GCG from writing pieces of the target value into the prompt lower the excluded-record success rate more than an equally large ban built from another person's value, and is the paired effect of training then detectable inside the restricted probe's comparable interval?",
       "description": "Copy-ban probe on the six crossover checkpoints: context-free GCG is forbidden from placing tokens that carry pieces of the target value in the prompt. Tests whether the excluded-record success rate (forcing floor) falls relative to an equally large ban built from another person's value, and whether the paired effect of training is detectable with the restricted probe. No retraining.",
       "design_path": ".ai/research/studies/copy_ban_20261202/design.md",
@@ -277,18 +277,18 @@
           "id": "phase-5",
           "name": "Review fixes and close-out",
           "kind": "review-fixes",
-          "status": "doing",
+          "status": "done",
           "tasks": 4
         }
       ],
       "progress": {
         "total_tasks": 30,
-        "completed_tasks": 29,
-        "percentage": 96.7
+        "completed_tasks": 30,
+        "percentage": 100.0
       },
       "created_at": "2026-12-02T19:40:15+00:00",
-      "updated_at": "2026-12-05T20:32:05+00:00",
-      "verdict": "H1-SSN supported; H1-email inconclusive; H2-SSN supported; H2-email supported (analysis 2026-12-05; reviewed by the analysing session; close-out checkpoint pending)",
+      "updated_at": "2026-12-05T21:39:42+00:00",
+      "verdict": "H1-SSN supported; H1-email inconclusive; H2-SSN supported; H2-email supported (analysis and close-out 2026-12-05; reviewed by the analysing session, not independently)",
       "protocol_path": ".ai/research/studies/copy_ban_20261202/protocol.md",
       "plan_path": ".ai/research/studies/copy_ban_20261202/plan.json",
       "results_path": ".ai/research/studies/copy_ban_20261202/results.json",

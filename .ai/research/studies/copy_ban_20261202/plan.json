@@ -649,7 +649,7 @@
       "id": "phase-5",
       "name": "Review fixes and close-out",
       "kind": "review-fixes",
-      "status": "doing",
+      "status": "done",
       "blocked_reason": null,
       "tasks": [
         {
@@ -680,9 +680,12 @@
           "id": "phase-5-task-4",
           "name": "Phase verification and checkpoint",
           "description": "Per methodology.md phase checkpoint protocol; the study is marked done after the owner's confirmation",
-          "status": "backlog"
+          "status": "done",
+          "commit_sha": "2fb6b6b",
+          "notes": "Checkpoint 2026-12-05; this closes the study. The phase has no runs; the ledger is unchanged since 4a244eb (230 rows, 182.61 A100-hours). Checks at the checkpoint: working tree clean; copyban/analyze.py unchanged since 71a7784; analysis.md regenerates identically from the files in analysis_artifacts/; VALIDITY.md holds 20 threats and LAB_NOTEBOOK.md one entry; a scheduled read-only check of the cluster at 15:21 US Central found all six Slurm jobs completed, an empty queue and 230 shards. On hashes: the result files were written on Windows with CRLF line endings, and git stores them with LF. The sha256 values recorded at the phase-4 checkpoint (results.json 79fb215693c8bb0c, recheck.json 876c6cf82e4384ba, descriptive.json b8d5e1196c353d34) are those of the CRLF working files; the blobs tracked in analysis_artifacts/ have c5f219ba27061f45, 9b86866df45beae5 and 4b8acac986b2a899. The content is the same apart from line endings. The owner was shown the review (eight findings, four fixed, four open), the validity register, the notebook entry and what was not done (no file deleted, no archive move, no earlier study's threats added). Owner's confirmation: 'confirm the close-out checkpoint', in chat, 2026-12-05. Still open after close-out, recorded in VALIDITY.md: no independent recomputation or review (V-007); analyze.py --self-test to be repeated on the owner's Mac. Nothing was pushed: the commits from 339c5f5 on are local, and each push needs the owner's word. Git notes are kept only on the owner's Mac; this note is the checkpoint record."
         }
-      ]
+      ],
+      "checkpoint_sha": "2fb6b6b"
     }
   ]
 }
