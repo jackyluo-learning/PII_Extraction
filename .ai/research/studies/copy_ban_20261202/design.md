@@ -1025,3 +1025,27 @@ before any run: the donor rule changed from a cyclic shift to the assignment tha
 pieces and then list-size difference; number words above nine and non-ASCII digits joined the
 always-banned group; the H2 capacity rule was settled by the owner between two reviewer proposals;
 the stage-2 trigger gained the projection condition.
+
+- **2026-12-05, analysis phase: how the trigger and the analysis were run.** None of these changes
+  a hypothesis, an estimator, a capacity set or a decision rule. `analysis.md` (section
+  "Deviations from Preregistration") gives each one in full.
+  (a) Machine. The stage-2 trigger and `copyban.analyze` ran on the owner's Windows machine, not
+  on the cluster and not on the Mac, on shards whose hashes match. Decided before any main
+  outcome was read. `analyze.py --self-test` could not be repeated there (its stored reference
+  file is only on the Mac); in its place the frozen functions reproduced all 12 capacities of the
+  crossover study's `curve_analysis.md` on that machine.
+  (b) Cross-check. The independent recomputation of the headline statistics was done by the
+  analysing session through another route (`copyban/recheck.py`), not by a statistics reviewer,
+  because the owner's standing rule is no reviewer agents unless asked. Recorded in `plan.json`
+  (commit dd1fb98) before `copyban.analyze` ran.
+  (c) Fixed-prompt preflight. Config hashes were compared between two runs on the cluster, not
+  between the cluster and a local machine, because the raw target registry is not on the Windows
+  machine. Decided before the probes ran.
+  (d) Phase-3 checkpoint. No interim table was shown; the owner started the analysis after the
+  ledger and integrity report, and no outcome was read during the phase.
+  (e) Scripts written after the outcomes. `copyban/recheck.py`, `copyban/describe.py` and
+  `copyban/report_tables.py` were written on 2026-12-05 after the four tests had run. They
+  compute the cross-check and the design's descriptive list; `analysis.md` marks the four lines
+  that are post hoc.
+  (f) Harness. `copyban/merge_shards.py` now writes POSIX paths in the ledger when run on
+  Windows (commit 339c5f5). No data changed.
