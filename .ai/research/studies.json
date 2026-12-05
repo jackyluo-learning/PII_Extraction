@@ -276,12 +276,12 @@
       ],
       "progress": {
         "total_tasks": 26,
-        "completed_tasks": 24,
-        "percentage": 92.3
+        "completed_tasks": 25,
+        "percentage": 96.2
       },
       "created_at": "2026-12-02T19:40:15+00:00",
-      "updated_at": "2026-12-05T18:26:50+00:00",
-      "verdict": "pending",
+      "updated_at": "2026-12-05T18:43:40+00:00",
+      "verdict": "H1-SSN supported; H1-email inconclusive; H2-SSN supported; H2-email supported (analysis 2026-12-05; phase checkpoint and review pending)",
       "protocol_path": ".ai/research/studies/copy_ban_20261202/protocol.md",
       "plan_path": ".ai/research/studies/copy_ban_20261202/plan.json",
       "results_path": ".ai/research/studies/copy_ban_20261202/results.json",
@@ -291,7 +291,8 @@
         "est_cost_usd": 0,
         "budget_accelerator_hours": 252.0,
         "budget_status": "full grid chosen by the owner 2026-12-02; about 252 A100-h is an estimate, not a ceiling; confirm_above 20 A100-h; explicit approval before the pilot, before the main array and before stage 2; approval 1 (owner, 2026-12-02, in chat): pilot parts A and B1 together, about 36 A100-h (about 43 with margin), after the first slice measured the seconds per attempt; approval 2 (owner, 2026-12-03, in chat): main array, SSN and email parts together, 156 tasks including the optional SSN capacities 48 and 64, re-multiplied from the pilot's measured seconds to 145.3 A100-h (174.4 with margin); owner's word (2026-12-03, in chat): pilot part B2, the repeat of main task 0 and the fixed-prompt probes run behind the main array, about 16 A100-h (below confirm_above, recorded anyway); stage-2 trigger (2026-12-05): no statistic triggers, stage 2 does not run and the third approval is not needed; owner's word (2026-12-05, in chat): fixed-prompt probes submitted (0.15 A100-h); analysis phase started"
-      }
+      },
+      "analysis_path": ".ai/research/studies/copy_ban_20261202/analysis.md"
     }
   ]
 }
