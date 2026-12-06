@@ -1,0 +1,8 @@
+{
+  "study_id": "dp_arm_20261206",
+  "type": "experiment",
+  "status": "backlog",
+  "created_at": "2026-12-06T19:40:18+00:00",
+  "updated_at": "2026-12-06T21:28:58+00:00",
+  "description": "DRAFT design, revision 2 after five domain reviews (all CONCERNS); not approved and not registered. DP-SGD fine-tuning arms on the crossover corpora (public-only; person-level sampling and clipping without noise; epsilon 8, 4 and 1), probed with the open probe and the own ban on the same 100 persons, with the base model as lower anchor. The reviews found a feasibility problem: with 100 persons as privacy units the noisy arms will likely learn nothing from the person rows. The design therefore starts with a go/no-go stage; nothing else is launched before the owner decides. Stage 0 was approved by the owner on 2026-12-06; its code (dparm/) is written and unit-tested locally, the noise levels are computed (configs/accounting.json), and nothing has run on the cluster (see stage0.md)."
+}
