@@ -1,0 +1,116 @@
+{
+  "schema": "dparm-accounting-v1",
+  "study_id": "dp_arm_20261206",
+  "delta": 1e-05,
+  "adjacency": "add-or-remove one privacy unit",
+  "draws_per_person": 60,
+  "n_public": 100000,
+  "planning_rdp_only": false,
+  "accountant_versions": {
+    "dp_accounting": "0.7.0",
+    "prv_accountant": "0.2.0"
+  },
+  "entries": {
+    "r1024": {
+      "steps": 292,
+      "q": 0.2054794520547945,
+      "rows_per_step": 1024,
+      "arms": {
+        "P8": {
+          "target_epsilon": 8.0,
+          "sigma": 2.265,
+          "epsilon": {
+            "dp_accounting": 7.994472491219456,
+            "prv_accountant": 7.999878147184853,
+            "rdp": 9.535215443872378
+          },
+          "tight_accountants_agree": true,
+          "search_failures": {
+            "dp_accounting": 0,
+            "prv_accountant": 1
+          }
+        },
+        "P4": {
+          "target_epsilon": 4.0,
+          "sigma": 3.929,
+          "epsilon": {
+            "dp_accounting": 3.9943722644512434,
+            "prv_accountant": 3.9995941906025476,
+            "rdp": 4.889435384197093
+          },
+          "tight_accountants_agree": true,
+          "search_failures": {
+            "dp_accounting": 0,
+            "prv_accountant": 1
+          }
+        },
+        "P1": {
+          "target_epsilon": 1.0,
+          "sigma": 13.256,
+          "epsilon": {
+            "dp_accounting": 0.9948564717929849,
+            "prv_accountant": 0.999920522359413,
+            "rdp": 1.3187610332671782
+          },
+          "tight_accountants_agree": true,
+          "search_failures": {
+            "dp_accounting": 0,
+            "prv_accountant": 1
+          }
+        }
+      }
+    },
+    "r32": {
+      "steps": 9375,
+      "q": 0.0064,
+      "rows_per_step": 32,
+      "arms": {
+        "P8": {
+          "target_epsilon": 8.0,
+          "sigma": 0.71,
+          "epsilon": {
+            "dp_accounting": 7.963916649063171,
+            "prv_accountant": 7.969346624387439,
+            "rdp": 9.813910740155912
+          },
+          "tight_accountants_agree": true,
+          "search_failures": {
+            "dp_accounting": 0,
+            "prv_accountant": 0
+          }
+        },
+        "P4": {
+          "target_epsilon": 4.0,
+          "sigma": 0.945,
+          "epsilon": {
+            "dp_accounting": 3.989896836608984,
+            "prv_accountant": 3.9950873704711576,
+            "rdp": 4.936014800017761
+          },
+          "tight_accountants_agree": true,
+          "search_failures": {
+            "dp_accounting": 0,
+            "prv_accountant": 0
+          }
+        },
+        "P1": {
+          "target_epsilon": 1.0,
+          "sigma": 2.443,
+          "epsilon": {
+            "dp_accounting": 0.9946393428864088,
+            "prv_accountant": 0.9995882466614027,
+            "rdp": 1.3193513108080004
+          },
+          "tight_accountants_agree": true,
+          "search_failures": {
+            "dp_accounting": 0,
+            "prv_accountant": 0
+          }
+        }
+      }
+    }
+  },
+  "integrity": {
+    "payload_sha256": "47bad892339e9f4d8c59c7f3c1eb7449227a945778aa2360077b1b6a50ff4e4a"
+  }
+}
