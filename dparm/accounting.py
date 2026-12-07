@@ -177,15 +177,42 @@ def load_accounting(path=CONFIG_DIR / "accounting.json") -> dict:
 
 def sigma_for(accounting: dict, regime: str, arm: str, steps: int, q: float, *,
               allow_planning: bool = False) -> float:
-    """Noise multiplier of one arm, after checking that it was computed for this (T, q)."""
-    if ARMS[arm][1] is None:
+    """Noise multiplier of one arm. The payload hash is no signature, so the content is
+    checked too: the file must be for this study, delta, draw count, step count and rate,
+    and its own epsilon values must meet the arm's target at a positive, finite sigma."""
+    target = ARMS[arm][1]
+    if target is None:
         return 0.0
-    if accounting["planning_rdp_only"] and not allow_planning:
+    planning = bool(accounting["planning_rdp_only"])
+    if planning and not allow_planning:
         raise RuntimeError("the accounting file is a planning file (Renyi only)")
+    if (accounting.get("study_id") != STUDY_ID or accounting.get("delta") != DELTA
+            or accounting.get("draws_per_person") != DRAWS_PER_PERSON):
+        raise RuntimeError("the accounting was computed for another study, delta or draw count")
     entry = accounting["entries"][regime]
     if entry["steps"] != steps or abs(entry["q"] - q) > 1e-15:
         raise RuntimeError("the accounting was computed for a different step count or rate")
-    return float(entry["arms"][arm]["sigma"])
+    record = entry["arms"][arm]
+    sigma = float(record["sigma"])
+    if record["target_epsilon"] != target or not (math.isfinite(sigma) and sigma > 0):
+        raise RuntimeError(f"{regime} {arm}: no positive noise multiplier for epsilon {target}")
+    for name in (("rdp",) if planning else tuple(TIGHT)):
+        if not record["epsilon"][name] <= target:
+            raise RuntimeError(f"{regime} {arm}: {name} gives an epsilon above the target")
+    if not planning and record["tight_accountants_agree"] is not True:
+        raise RuntimeError(f"{regime} {arm}: the tight accountants are not recorded as agreeing")
+    # Bind sigma to the stored values: the Renyi figure is recomputed here, without a library.
+    if abs(rdp_epsilon(q, sigma, steps, DELTA) - record["epsilon"]["rdp"]) > 1e-6:
+        raise RuntimeError(f"{regime} {arm}: sigma does not give the stored Renyi epsilon")
+    return sigma
+
+
+def arm_record(accounting: dict, regime: str, arm: str) -> dict:
+    """What a training manifest records about the accounting of its arm."""
+    record = accounting["entries"][regime]["arms"][arm]
+    return {"sigma": record["sigma"], "target_epsilon": record["target_epsilon"],
+            "epsilon": record["epsilon"], "accountant_versions": accounting["accountant_versions"],
+            "payload_sha256": accounting["integrity"]["payload_sha256"]}
 
 
 def main() -> None:

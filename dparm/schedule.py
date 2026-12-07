@@ -25,16 +25,18 @@ import numpy as np
 from dparm.common import (CONFIG_DIR, CORPORA, DRAWS_PER_PERSON, PRIVATE_DIR, PUBLIC_PASSES,
                           REGIMES, STUDY_ID, TRAINING_SEEDS, XOVER_CONFIG_DIR, check_layout,
                           corpus_layout, derived_seed, init_salt, load_json, load_salt,
-                          load_targets, salt_fingerprint, sha256_file, steps_and_rate, write_json)
+                          load_targets, restrict_umask, salt_fingerprint, schedule_scope,
+                          sha256_file, steps_and_rate, write_json)
 
-BAND_TAIL = 1e-5      # per-unit two-sided tail of the binomial band (sanity condition 5)
+BAND_TAIL = 1e-5      # per-unit two-sided tail of the binomial band, a diagnostic only
 
 
 def build_schedule(n_public: int, unit_sizes: Sequence[int], rows_per_step: int, *,
-                   sampling_seed: int, public_seed: int,
+                   sampling_seed: int, document_seed: int, public_seed: int,
                    passes: int = PUBLIC_PASSES, draws: float = DRAWS_PER_PERSON) -> Dict[str, Any]:
     """Public rows by shuffled passes; units by independent Bernoulli(q) trials per step;
-    one uniformly chosen document ordinal per drawn unit."""
+    one uniformly chosen document ordinal per drawn unit. Three independent generators.
+    Nothing is rejected or redrawn: the accountant assumes exactly these trials."""
     steps = passes * n_public // rows_per_step
     if steps < 1:
         raise ValueError("no whole step fits")
@@ -47,7 +49,8 @@ def build_schedule(n_public: int, unit_sizes: Sequence[int], rows_per_step: int,
     rng = np.random.Generator(np.random.PCG64(sampling_seed))
     sizes = np.asarray(unit_sizes, dtype=np.int64)
     drawn = rng.random((steps, len(sizes))) < q
-    ordinal = np.minimum((rng.random((steps, len(sizes))) * sizes).astype(np.int64), sizes - 1)
+    doc_rng = np.random.Generator(np.random.PCG64(document_seed))
+    ordinal = np.minimum((doc_rng.random((steps, len(sizes))) * sizes).astype(np.int64), sizes - 1)
     step_idx, slot_idx = np.nonzero(drawn)          # sorted by step, then slot
     return {"steps": steps, "q": q, "rows_per_step": rows_per_step, "n_public": n_public,
             "unit_sizes": sizes.astype(np.int32), "public": public,
@@ -75,17 +78,24 @@ def binomial_band(steps: int, q: float, tail: float = BAND_TAIL) -> tuple:
     return int(binom.ppf(tail / 2, steps, q)), int(binom.ppf(1 - tail / 2, steps, q))
 
 
-def summary(s: Dict[str, Any]) -> Dict[str, Any]:
-    """What may be tracked: nothing keyed by unit."""
+def tracked_summary(s: Dict[str, Any]) -> Dict[str, Any]:
+    """What may be tracked: settings and a hash. Nothing that depends on the outcome of
+    the sampling trials, which are part of the mechanism's secret randomness."""
+    return {"steps": int(s["steps"]), "q": float(s["q"]), "rows_per_step": int(s["rows_per_step"]),
+            "n_public": int(s["n_public"]), "n_units": int(len(s["unit_sizes"])),
+            "sha256": schedule_sha256(s)}
+
+
+def private_summary(s: Dict[str, Any]) -> Dict[str, Any]:
+    """Realised draws, for the private store only. The binomial band is a diagnostic of
+    the builder: a schedule outside it is still used, never rejected or rebuilt."""
     counts = draw_counts(s)
     lo, hi = binomial_band(int(s["steps"]), float(s["q"]))
     per_step = np.bincount(s["draw_step"], minlength=int(s["steps"]))
-    return {"steps": int(s["steps"]), "q": float(s["q"]), "rows_per_step": int(s["rows_per_step"]),
-            "n_public": int(s["n_public"]), "n_units": int(len(s["unit_sizes"])),
-            "n_draws": int(len(s["draw_slot"])), "steps_without_person": int((per_step == 0).sum()),
+    return {"n_draws": int(len(s["draw_slot"])), "steps_without_person": int((per_step == 0).sum()),
             "draws_per_unit": {"min": int(counts.min()), "median": float(np.median(counts)),
                                "max": int(counts.max())},
-            "binomial_band": [lo, hi], "band_pass": bool(counts.min() >= lo and counts.max() <= hi),
+            "binomial_band": [lo, hi], "in_band": bool(counts.min() >= lo and counts.max() <= hi),
             "sha256": schedule_sha256(s)}
 
 
@@ -115,14 +125,13 @@ def main() -> None:
     ap.add_argument("--corpora-report", default=str(XOVER_CONFIG_DIR / "corpora.json"))
     ap.add_argument("--targets", default=str(XOVER_CONFIG_DIR / "targets.json"))
     args = ap.parse_args()
+    restrict_umask()
     if args.init_salt:
         print(f"[schedule] salt created, fingerprint {salt_fingerprint(init_salt())}")
         return
     if args.seed is None or args.regime is None:
         ap.error("--seed and --regime are required")
     out = schedule_path(args.seed, args.regime)
-    if out.exists():
-        raise SystemExit(f"Refusing to overwrite {out}")
 
     report, targets = load_json(args.corpora_report), load_targets(args.targets)
     layouts = {}
@@ -136,20 +145,26 @@ def main() -> None:
     if m1["public"] != m2["public"] or m1["units"] != m2["units"]:
         raise SystemExit("M1 and M2 differ in the positions of public passages or of units")
 
-    salt = load_salt()
+    salt, scope = load_salt(), schedule_scope(args.regime)
     s = build_schedule(len(m1["public"]), [len(u) for u in m1["units"]], REGIMES[args.regime],
-                       sampling_seed=derived_seed(salt, args.seed, "sampling"),
-                       public_seed=derived_seed(salt, args.seed, "public_order"))
+                       sampling_seed=derived_seed(salt, args.seed, "sampling", scope),
+                       document_seed=derived_seed(salt, args.seed, "document", scope),
+                       public_seed=derived_seed(salt, args.seed, "public_order", scope))
     steps, q = steps_and_rate(len(m1["public"]), args.regime)
     assert (s["steps"], s["q"]) == (steps, q)
-    info = summary(s)
-    if not info["band_pass"]:
-        raise SystemExit(f"realised draws leave the binomial band: {info}")
-    save_schedule(s, out)
+    if out.exists():
+        # A re-run: the salt gives the same schedule again, and only the tracked entry is
+        # rewritten. A stored schedule is never replaced by another one.
+        if schedule_sha256(load_schedule(out)) != schedule_sha256(s):
+            raise SystemExit(f"{out} exists and is not the schedule this salt and corpus give")
+    else:
+        save_schedule(s, out)
+        write_json(private_summary(s), out.with_suffix(".summary.json"))     # private store only
+    info = tracked_summary(s)
     tracked = CONFIG_DIR / "schedules.json"
     table = load_json(tracked) if tracked.exists() else {"study_id": STUDY_ID, "schedules": {}}
     table["schedules"][f"s{args.seed}_{args.regime}"] = dict(
-        info, salt_fingerprint=salt_fingerprint(salt), file_sha256=sha256_file(out))
+        info, scope=scope, salt_fingerprint=salt_fingerprint(salt), file_sha256=sha256_file(out))
     write_json(table, tracked)
     print(json.dumps(info, indent=1))
 

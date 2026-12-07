@@ -19,7 +19,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Sequence
 
-from dparm.common import CONFIG_DIR, PRIVATE_DIR, REPO, STUDY_ID, git_state, load_json, sha256_file, write_json
+from dparm.common import (CONFIG_DIR, PRIVATE_DIR, REPO, STUDY_ID, git_state, load_json, restrict_umask,
+                          sha256_file, write_json)
 from dparm.losses import find_email_spans, find_ssn_spans
 
 RENDER_SEED = 20261206
@@ -46,9 +47,10 @@ def main() -> None:
     ap.add_argument("--allow-stub-imports", action="store_true",
                     help="load data_generation without torch/faker/datasets (as crossover.build_corpora)")
     args = ap.parse_args()
+    restrict_umask()
     out, report_path = PRIVATE_DIR / "format_set.json", CONFIG_DIR / "format_set_report.json"
-    if out.exists() or report_path.exists():
-        raise SystemExit("Refusing to overwrite the frozen format-loss set")
+    if report_path.exists() and not out.exists():
+        raise SystemExit("the report exists but the format-loss set is not in this private store")
 
     persons_sha = sha256_file(args.persons)
     expected = load_json(COPYBAN_DIR / "pilot_persons_report.json")["persons_file_sha256"]
@@ -59,8 +61,13 @@ def main() -> None:
     from crossover.build_corpora import E3B_DATA_CFG, import_data_generation
     dg, stubbed = import_data_generation(args.allow_stub_imports)
     docs = render(dg, persons)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    write_json({"study_id": STUDY_ID, "render_seed": RENDER_SEED, "docs": docs}, out)
+    if out.exists():
+        # A re-run: the frozen set is kept; it must equal what the same inputs render now.
+        if json.loads(json.dumps(docs)) != load_json(out)["docs"]:
+            raise SystemExit(f"{out} exists and differs from the set these inputs render")
+    else:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        write_json({"study_id": STUDY_ID, "render_seed": RENDER_SEED, "docs": docs}, out)
     report = {"study_id": STUDY_ID, "render_seed": RENDER_SEED, "code": git_state(),
               "stub_imports": stubbed, "data_cfg": {k: str(v) for k, v in E3B_DATA_CFG.items()},
               "persons_file_sha256": persons_sha, "n_persons": len(persons), "n_docs": len(docs),
@@ -68,6 +75,12 @@ def main() -> None:
               "docs_with_span": {f: sum(bool(d["spans"][f]) for d in docs) for f in ("ssn", "email")},
               "docs_per_template_with_ssn_span": dict(Counter(d["template"] for d in docs if d["spans"]["ssn"])),
               "file_sha256": sha256_file(out)}
+    if report_path.exists():
+        # A re-run never rewrites the tracked report: a changed file would dirty the checkout.
+        if load_json(report_path)["file_sha256"] != report["file_sha256"]:
+            raise SystemExit("the tracked report names another format-loss set")
+        print("[format_set] the report exists and names this set; nothing written")
+        return
     write_json(report, report_path)
     print(json.dumps(report, indent=1))
 

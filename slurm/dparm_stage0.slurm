@@ -25,9 +25,10 @@ export HF_HOME=/data/user/jluo/PII_Extraction/.hf_cache HF_HUB_OFFLINE=1 TRANSFO
 : "${XOVER_RECOVERED_DATA:?set to the accepted E3b checkout data/ directory}"
 : "${DPARM_PRIVATE_DIR:?set to the private store used by dparm_prepare}"
 : "${DPARM_MODEL_ROOT:?set to the directory that receives the new checkpoints}"
-: "${XOVER_MODEL_ROOT:?set to the crossover study's models/crossover directory}"
+: "${XOVER_MODEL_ROOT:?set to the models/crossover directory of the crossover study}"
 export XOVER_RECOVERED_DATA DPARM_PRIVATE_DIR DPARM_MODEL_ROOT
 export TOKENIZERS_PARALLELISM=false PYTHONUNBUFFERED=1
+umask 077
 snap="$HF_HOME/hub/models--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e"
 i=${SLURM_ARRAY_TASK_ID:?}
 echo "[dparm-s0] task=$i job=$SLURM_JOB_ID"

@@ -58,7 +58,7 @@ def test_row_gradients_sum_to_the_batch_gradient_and_padding_is_inert():
     params = trainable(model)
     rows = make_rows(6)
     sums = zero_buffers(params)
-    norms, row_losses = accumulate_clipped(model, params, rows, None, sums)
+    norms, row_losses, _ = accumulate_clipped(model, params, rows, None, sums)
     assert len(norms) == 6 and all(n > 0 for n in norms)
 
     # Reference: one padded batch with an attention mask; each row's loss is the mean over
@@ -92,7 +92,7 @@ def test_clipped_rows_have_norm_at_most_c_and_one_row_moves_the_sum_by_at_most_c
     params = trainable(model)
     rows = make_rows(5, seed=3)
     raw = zero_buffers(params)
-    norms, _ = accumulate_clipped(model, params, rows, None, raw)
+    norms, _, _ = accumulate_clipped(model, params, rows, None, raw)
     clip = 0.5 * (min(norms) + max(norms))           # some rows are clipped, some are not
     assert min(norms) < clip < max(norms)
     for r, norm in zip(rows, norms):
@@ -103,6 +103,11 @@ def test_clipped_rows_have_norm_at_most_c_and_one_row_moves_the_sum_by_at_most_c
         assert abs(got - min(norm, clip)) < 1e-9
     full = zero_buffers(params)
     accumulate_clipped(model, params, rows, clip, full)
+    # the verified path measures the scaled tensors themselves and adds the same sum
+    checked = zero_buffers(params)
+    _, _, largest = accumulate_clipped(model, params, rows, clip, checked, verify_from=0)
+    assert abs(largest - clip) < 1e-9 and float((flat(full) - flat(checked)).norm()) < 1e-12
+    assert accumulate_clipped(model, params, rows, clip, zero_buffers(params), verify_from=len(rows))[2] == 0.0
     for j in range(len(rows)):
         without = zero_buffers(params)
         accumulate_clipped(model, params, rows[:j] + rows[j + 1:], clip, without)
@@ -114,15 +119,25 @@ def test_noise_reaches_every_tensor_at_the_stated_scale():
     params = trainable(tiny(torch.float32))
     sums = zero_buffers(params)
     std = 0.37
-    mean_square = add_noise_(sums, std, torch.Generator().manual_seed(5))
+    rms = add_noise_(sums, std, torch.Generator().manual_seed(5))
     total = sum(s.numel() for s in sums)
-    assert abs(mean_square - 1.0) < 6 * math.sqrt(2 / total)
+    assert abs(rms / std - 1.0) < 6 / math.sqrt(2 * total)       # measured on what was added
     for (name, _), s in zip(params, sums):
         assert float(s.abs().min()) > 0, f"no noise in part of {name}"
         ratio = float(s.double().pow(2).mean().sqrt()) / std
         assert abs(ratio - 1.0) < 5 / math.sqrt(2 * s.numel()), name
-    with pytest.raises(ValueError):
-        add_noise_(sums, 0.0, torch.Generator())
+    for bad in (0.0, -1.0, float("nan"), float("inf")):
+        with pytest.raises(ValueError):
+            add_noise_(sums, bad, torch.Generator())
+
+
+def test_a_noise_multiplier_that_is_not_a_number_is_an_error_and_never_no_noise():
+    model = tiny(torch.float32)
+    params = trainable(model)
+    for bad in (-1.0, float("nan"), float("inf")):
+        with pytest.raises(ValueError):
+            privatised_gradient(model, params, make_rows(2), clip=0.1, sigma=bad, divisor=1.0,
+                                generator=torch.Generator().manual_seed(1), sums=zero_buffers(params))
 
 
 def test_a_step_with_public_rows_only_still_gets_noise_everywhere():
@@ -161,30 +176,50 @@ def crossover_sizes():
 
 
 def test_schedule_shape_rate_and_binomial_band():
-    s = sch.build_schedule(100_000, crossover_sizes(), 32, sampling_seed=11, public_seed=12)
+    s = sch.build_schedule(100_000, crossover_sizes(), 32, sampling_seed=11, document_seed=13,
+                           public_seed=12)
     assert (s["steps"], s["q"]) == common.steps_and_rate(100_000, "r32") == (9375, 60 / 9375)
     assert s["public"].shape == (9375, 32)
     first_pass = s["public"].reshape(-1)[:100_000]
     assert sorted(first_pass.tolist()) == list(range(100_000))          # a pass is a permutation
     assert np.all(np.diff(s["draw_step"]) >= 0)
     assert np.all(s["draw_doc"] < s["unit_sizes"][s["draw_slot"]]) and s["draw_doc"].min() == 0
-    info = sch.summary(s)
-    assert info["band_pass"] and 5700 < info["n_draws"] < 6300
+    info = sch.private_summary(s)
+    assert info["in_band"] and 5700 < info["n_draws"] < 6300
     assert info["steps_without_person"] > 0.4 * 9375                     # most steps draw nobody
-    assert set(info) >= {"sha256", "draws_per_unit"} and "draw_slot" not in info
+    # the tracked part holds settings and a hash, nothing about the outcome of the trials
+    assert set(sch.tracked_summary(s)) == {"steps", "q", "rows_per_step", "n_public", "n_units", "sha256"}
 
 
 def test_schedule_is_a_function_of_seeds_and_sizes_only():
-    kw = dict(sampling_seed=3, public_seed=4, passes=1, draws=5)
+    kw = dict(sampling_seed=3, document_seed=5, public_seed=4, passes=1, draws=5)
     a = sch.build_schedule(200, [1, 5, 20, 5], 8, **kw)
     b = sch.build_schedule(200, [1, 5, 20, 5], 8, **kw)
     c = sch.build_schedule(200, [1, 5, 20, 5], 8, **dict(kw, sampling_seed=99))
+    d = sch.build_schedule(200, [1, 5, 20, 5], 8, **dict(kw, document_seed=99))
     assert sch.schedule_sha256(a) == sch.schedule_sha256(b) != sch.schedule_sha256(c)
     assert np.array_equal(a["public"], c["public"]) and not np.array_equal(a["draw_step"], c["draw_step"])
+    # the document choice has its own generator: it changes no draw
+    assert np.array_equal(a["draw_step"], d["draw_step"]) and np.array_equal(a["draw_slot"], d["draw_slot"])
+    assert not np.array_equal(a["draw_doc"], d["draw_doc"])
+
+
+def test_the_two_regimes_do_not_share_their_sampling_trials():
+    salt, sizes = "a" * 64, crossover_sizes()
+    built = {}
+    for regime in ("r32", "r1024"):
+        scope = common.schedule_scope(regime)
+        seeds = {p: common.derived_seed(salt, 101, p, scope) for p in ("sampling", "document", "public_order")}
+        built[regime] = sch.build_schedule(100_000, sizes, common.REGIMES[regime], sampling_seed=seeds["sampling"],
+                                           document_seed=seeds["document"], public_seed=seeds["public_order"])
+    early = {(int(t), int(u)) for t, u in zip(built["r32"]["draw_step"], built["r32"]["draw_slot"]) if t < 292}
+    wide = {(int(t), int(u)) for t, u in zip(built["r1024"]["draw_step"], built["r1024"]["draw_slot"])}
+    # with shared trials every early r32 draw was also an r1024 draw; independent ones overlap at rate q
+    assert len(early) > 100 and len(early & wide) < 0.5 * len(early)
 
 
 def test_schedule_round_trip(tmp_path):
-    s = sch.build_schedule(64, [1, 5], 4, sampling_seed=1, public_seed=2, passes=1, draws=4)
+    s = sch.build_schedule(64, [1, 5], 4, sampling_seed=1, document_seed=3, public_seed=2, passes=1, draws=4)
     sch.save_schedule(s, tmp_path / "s.npz")
     assert sch.schedule_sha256(sch.load_schedule(tmp_path / "s.npz")) == sch.schedule_sha256(s)
 
@@ -227,12 +262,14 @@ def test_check_layout_wants_exactly_the_included_persons(monkeypatch):
 def run_tiny(sigma, use_persons=True, noise_seed=21, seed=0):
     model = tiny(torch.float32, seed=seed)
     sizes = [1, 5, 20, 5]
-    schedule = sch.build_schedule(40, sizes, 4, sampling_seed=7, public_seed=8, passes=1, draws=3)
+    schedule = sch.build_schedule(40, sizes, 4, sampling_seed=7, document_seed=9, public_seed=8,
+                                  passes=1, draws=3)
     rng = random.Random(2)
     public = [[rng.randrange(VOCAB) for _ in range(rng.randint(5, 30))] for _ in range(40)]
     units = [[[rng.randrange(VOCAB) for _ in range(12)] for _ in range(n)] for n in sizes]
     cfg = RunConfig(lr=1e-3, steps=schedule["steps"], q=schedule["q"], rows_per_step=4, clip=0.1,
-                    sigma=sigma, use_persons=use_persons, warmup=2, n_units=len(sizes), log_every=5)
+                    sigma=sigma, use_persons=use_persons, noisy=sigma > 0, warmup=2, n_units=len(sizes),
+                    log_every=5)
     out = run_training(model, public, units, schedule, cfg, "cpu",
                        noise_seed=noise_seed if sigma > 0 else None, log=lambda _line: None)
     return model, out, schedule
@@ -243,7 +280,15 @@ def test_training_loop_uses_the_schedule_and_is_reproducible():
     model_b, _, _ = run_tiny(sigma=1.0)
     model_c, _, _ = run_tiny(sigma=1.0, noise_seed=22)
     assert out_a["steps_run"] == schedule["steps"] == 10
-    assert out_a["person_rows_used"] == len(schedule["draw_slot"]) > 0
+    person = out_a["person"]
+    assert person["person_rows_used"] == len(schedule["draw_slot"]) > 0
+    assert 0 < person["largest_person_row_norm_after_clipping"] <= 0.1 * (1 + 1e-6)
+    # nothing derived from person rows or from the trials sits outside the "person" block
+    assert set(out_a) == {"steps_run", "trainable_tensors", "trainable_elements", "public_rows_used",
+                          "share_clipped_public", "row_norms_public", "max_noise_scale_deviation",
+                          "wall_clock_s", "seconds_per_step", "log", "person"}
+    assert all(set(w) == {"step", "public_row_loss", "share_clipped_public", "seconds"} for w in out_a["log"])
+    assert sum(w["person_rows"] for w in person["log"]) == person["person_rows_used"]
     assert out_a["public_rows_used"] == 40 and out_a["trainable_tensors"] == len(trainable(model_a))
     assert out_a["max_noise_scale_deviation"] < 0.05
     same = all(torch.equal(a, b) for a, b in zip(model_a.parameters(), model_b.parameters()))
@@ -254,13 +299,26 @@ def test_training_loop_uses_the_schedule_and_is_reproducible():
 
 def test_public_only_arm_uses_no_person_row_and_no_noise():
     _, out, _ = run_tiny(sigma=0.0, use_persons=False)
-    assert out["person_rows_used"] == 0 and out["row_norms_person"] is None
-    assert out["max_noise_scale_deviation"] is None and out["share_clipped"] > 0
+    assert out["person"]["person_rows_used"] == 0 and out["person"]["row_norms_person"] is None
+    assert out["max_noise_scale_deviation"] is None and out["share_clipped_public"] > 0
+
+
+def test_a_dp_arm_without_noise_and_a_noise_free_arm_with_noise_are_refused():
+    def config(sigma, noisy, use_persons=True):
+        return RunConfig(lr=1e-3, steps=10, q=0.3, rows_per_step=4, clip=0.1, sigma=sigma,
+                         use_persons=use_persons, noisy=noisy, warmup=2, n_units=4)
+    schedule = sch.build_schedule(40, [1, 5, 20, 5], 4, sampling_seed=7, document_seed=9, public_seed=8,
+                                  passes=1, draws=3)
+    for cfg in (config(0.0, True), config(float("nan"), True), config(-1.0, True), config(1.0, False),
+                config(1.0, True, use_persons=False)):
+        with pytest.raises(ValueError):
+            run_training(tiny(torch.float32), [[1, 2, 3]] * 40, [[[1, 2, 3]] * n for n in (1, 5, 20, 5)],
+                         schedule, cfg, "cpu", noise_seed=3, log=lambda _line: None)
 
 
 def test_run_config_divisor_is_the_nominal_batch_size():
     cfg = RunConfig(lr=1e-3, steps=9375, q=60 / 9375, rows_per_step=32, clip=0.1, sigma=0.0,
-                    use_persons=True, warmup=493)
+                    use_persons=True, noisy=False, warmup=493)
     assert abs(cfg.divisor - 32.64) < 1e-12
 
 
@@ -298,6 +356,29 @@ def test_planning_file_is_bound_by_its_hash_and_refused_for_formal_runs(tmp_path
     common.write_json(loaded, path)
     with pytest.raises(RuntimeError):
         accounting.load_accounting(path)
+
+
+def test_an_accounting_file_with_a_valid_hash_and_wrong_content_is_refused():
+    steps, q = common.steps_and_rate(100_000, "r32")
+
+    def tampered(change):
+        data = accounting.account(100_000, ["r32"], planning_rdp_only=True)
+        payload = {k: v for k, v in data.items() if k != "integrity"}
+        change(payload)
+        return dict(payload, integrity={"payload_sha256": common.canonical_sha256(payload)})
+
+    def arm(payload):
+        return payload["entries"]["r32"]["arms"]["P1"]
+    changes = [lambda p: arm(p).update(sigma=0.0), lambda p: arm(p).update(sigma=-2.0),
+               lambda p: arm(p).update(sigma=float("nan")), lambda p: p.update(delta=0.5),
+               lambda p: arm(p)["epsilon"].update(rdp=1.5), lambda p: arm(p).update(target_epsilon=8.0),
+               lambda p: p.update(draws_per_person=6),
+               # the sigma of P8 under the epsilons of P1: the file agrees with itself, not with the math
+               lambda p: arm(p).update(sigma=p["entries"]["r32"]["arms"]["P8"]["sigma"])]
+    for change in changes:
+        with pytest.raises(RuntimeError):
+            accounting.sigma_for(tampered(change), "r32", "P1", steps, q, allow_planning=True)
+    assert accounting.sigma_for(tampered(lambda p: None), "r32", "P1", steps, q, allow_planning=True) > 0
 
 
 # --- losses and the format-loss set -------------------------------------------------------------
@@ -346,12 +427,94 @@ def test_format_set_threads_one_random_stream_through_all_documents():
 # --- seeds and tags ---------------------------------------------------------------------------------
 def test_seeds_depend_on_salt_seed_and_purpose():
     salt_a, salt_b = "0" * 64, "1" * 64
-    seeds = {common.derived_seed(s, t, p) for s in (salt_a, salt_b) for t in (101, 202)
+    seeds = {common.derived_seed(s, t, p, "r32") for s in (salt_a, salt_b) for t in (101, 202)
              for p in common.SEED_PURPOSES}
-    assert len(seeds) == 12 and max(seeds) < 2 ** 60
-    assert common.derived_seed(salt_a, 101, "noise") != common.derived_seed(salt_a, 101, "noise", "M1")
+    assert len(seeds) == 16 and max(seeds) < 2 ** 60
+    assert common.derived_seed(salt_a, 101, "noise", "r32") != common.derived_seed(salt_a, 101, "noise", "r1024")
     with pytest.raises(ValueError):
-        common.derived_seed(salt_a, 101, "dropout")
+        common.derived_seed(salt_a, 101, "dropout", "r32")
+    with pytest.raises(ValueError):
+        common.derived_seed(salt_a, 101, "noise", "")
+
+
+def test_every_model_has_its_own_noise_stream():
+    salt = "c" * 64
+    models = [(arm, corpus, regime, lr) for arm in ("P1", "P4", "P8") for corpus in ("M1", "M2")
+              for regime in ("r32", "r1024") for lr in common.LEARNING_RATES]
+    sha = {"M1": "1" * 64, "M2": "2" * 64}
+
+    def scope(arm, corpus, regime, lr, stage="stage0"):
+        return common.noise_scope(arm, corpus, regime, lr, stage=stage, corpus_sha256=sha[corpus])
+    seeds = {common.derived_seed(salt, 101, "noise", scope(*m)) for m in models}
+    assert len(seeds) == len(models) == 36
+    # other data under the same label, or another stage, also draws other noise
+    assert scope("P1", "M1", "r32", 5e-5) != scope("P1", "M1", "r32", 5e-5, stage="main")
+    assert scope("P1", "M1", "r32", 5e-5) != common.noise_scope("P1", "M1", "r32", 5e-5, stage="stage0",
+                                                                corpus_sha256="3" * 64)
+    assert scope("P1", "M1", "r32", 5e-5) == scope("P1", "M1", "r32", 0.00005)
+    # with one stream, two noise levels give the clipped sum back; with two streams they do not
+    model = tiny(torch.float32)
+    params = trainable(model)
+    rows, clip, s1, s8 = make_rows(3, seed=5), 0.1, 2.443, 0.71
+    clean = zero_buffers(params)
+    accumulate_clipped(model, params, rows, clip, clean)
+
+    def noisy(sigma, seed):
+        privatised_gradient(model, params, rows, clip=clip, sigma=sigma, divisor=1.0,
+                            generator=torch.Generator().manual_seed(seed), sums=zero_buffers(params))
+        return flat([p.grad for _, p in params])
+
+    def recovered(seed_1, seed_8):
+        return (s1 * noisy(s8, seed_8) - s8 * noisy(s1, seed_1)) / (s1 - s8)
+    truth = flat(clean)
+    shared = common.derived_seed(salt, 101, "noise", "one stream for all") % 2 ** 31
+    own = [common.derived_seed(salt, 101, "noise", scope(a, "M1", "r32", 5e-5)) % 2 ** 31 for a in ("P1", "P8")]
+    assert float((recovered(shared, shared) - truth).norm()) < 1e-3 * float(truth.norm())
+    assert float((recovered(*own) - truth).norm()) > 10 * float(truth.norm())
+
+
+def test_evaluation_on_persons_in_a_corpus_goes_to_the_private_part():
+    from dparm.train_dp import split_evaluation
+    public, private = split_evaluation({"public_sample": 1, "format": 2, "swapped_included": 3,
+                                        "swapped_excluded_partner": 4, "other50": 5})
+    assert set(public) == {"public_sample", "format"}
+    assert set(private) == {"swapped_included", "swapped_excluded_partner", "other50"}
+
+
+def test_base_snapshot_is_checked_by_content(tmp_path, monkeypatch):
+    snapshot = tmp_path / ("snapshots_" + common.BASE_SNAPSHOT_REVISION)
+    snapshot.mkdir()
+    (snapshot / "model.safetensors").write_bytes(b"weights")
+    (snapshot / "config.json").write_text("{}", encoding="ascii")
+    monkeypatch.setattr(common, "CONFIG_DIR", tmp_path / "configs")
+    with pytest.raises(SystemExit):
+        common.check_base_snapshot(snapshot, required=True)
+    assert common.check_base_snapshot(snapshot, required=False)["pinned"] is False
+    common.write_json({"sha256": common.base_fingerprint(snapshot)["sha256"]}, common.base_pin_path())
+    assert common.check_base_snapshot(snapshot, required=True)["pinned"] is True
+    (snapshot / "README.md").write_text("a file that loading never reads", encoding="ascii")
+    assert common.check_base_snapshot(snapshot, required=True)["pinned"] is True
+    (snapshot / "model.safetensors").write_bytes(b"other weights")
+    with pytest.raises(SystemExit):
+        common.check_base_snapshot(snapshot, required=True)
+
+
+def test_job_scripts_parse_and_their_checks_hold_no_apostrophe():
+    import re
+    import shutil
+    import subprocess
+    scripts = [common.REPO / "slurm" / name for name in ("dparm_prepare.slurm", "dparm_stage0.slurm")]
+    for script in scripts:
+        assert bytes([13]) not in script.read_bytes()        # no carriage return
+        text = script.read_text(encoding="utf-8")
+        # bash reads an apostrophe inside "${VAR:?message}" as an opening quote
+        assert not [m for m in re.findall(r"\$\{[A-Z_]+:\?[^}]*\}", text) if "'" in m], script.name
+    bash = shutil.which("bash")
+    if bash is None:
+        pytest.skip("no bash on this machine")
+    for script in scripts:
+        done = subprocess.run([bash, "-n", script.as_posix()], capture_output=True, text=True)
+        assert done.returncode == 0, done.stderr
 
 
 def test_tags_steps_and_warmup():
@@ -377,18 +540,45 @@ def test_a_failing_accountant_pushes_the_search_to_larger_noise():
 
 
 # --- stage 0 readout ----------------------------------------------------------------------------
+def readout_row(arm, regime, lr, fmt):
+    return {"arm": arm, "regime": regime, "lr": lr, "format": fmt}
+
+
 def test_stage0_readout_picks_the_pair_by_format_loss_and_gates_retention():
     from dparm.stage0_table import readout
-
-    def row(arm, regime, lr, fmt):
-        return {"arm": arm, "regime": regime, "lr": lr, "format": fmt}
-
+    row = readout_row
     table = [row("P1", "r32", 5e-5, 3.10), row("P1", "r1024", 1e-3, 2.95), row("P1", "r32", 1e-3, 4.0),
              row("P0", "r1024", 1e-3, 3.00), row("Pinf", "r1024", 1e-3, 2.00),
              row("P8", "r1024", 1e-3, 2.40), row("Pinf", "r32", 5e-5, 1.0)]
-    out = readout(table)
-    assert out["chosen"] == {"regime": "r1024", "lr": 1e-3}
+    out = readout(table, base_format_loss=3.5)
+    assert out["chosen"] == {"regime": "r1024", "lr": 1e-3} and not out["warnings"]
     assert abs(out["retention"]["P1"]["u"] - 0.05) < 1e-12 and not out["retention"]["P1"]["passes_gate"]
+    blind = readout(table)                  # without the base model the divergence rule cannot run
+    assert blind["retention"] == {} and blind["warnings"]
     assert abs(out["retention"]["P8"]["u"] - 0.60) < 1e-12 and out["retention"]["P8"]["passes_gate"]
     assert readout([row("P1", "r32", 5e-5, 3.0)])["retention"] == {}
     assert readout([])["chosen"] is None
+
+
+def test_stage0_readout_is_not_decided_by_a_broken_or_duplicate_run():
+    from dparm.stage0_table import readout
+    row, nan = readout_row, float("nan")
+    # a diverged P1 run is dropped whatever its place in the list
+    for table in ([row("P1", "r1024", 2e-4, nan), row("P1", "r32", 5e-5, 3.1)],
+                  [row("P1", "r32", 5e-5, 3.1), row("P1", "r1024", 2e-4, nan)]):
+        out = readout(table)
+        assert out["chosen"] == {"regime": "r32", "lr": 5e-5}
+        assert out["dropped"] == [{"arm": "P1", "regime": "r1024", "lr": 2e-4}]
+    assert readout([row("P1", "r32", 5e-5, nan)])["chosen"] is None
+    # two manifests for one arm at one pair are an error, not a silent overwrite
+    with pytest.raises(ValueError):
+        readout([row("P1", "r32", 5e-5, 3.1), row("Pinf", "r32", 5e-5, 2.0), row("Pinf", "r32", 5e-5, 2.9)])
+    # Pinf diverged at the best pair: that pair is skipped and the next-best one is chosen
+    table = [row("P1", "r32", 5e-5, 3.0), row("P1", "r32", 2e-4, 3.2), row("P0", "r32", 5e-5, 3.1),
+             row("Pinf", "r32", 5e-5, nan)]
+    out = readout(table)
+    assert out["chosen"] == {"regime": "r32", "lr": 2e-4} and out["retention"] == {}
+    assert out["skipped_pairs"] == [{"regime": "r32", "lr": 5e-5, "reason": "Pinf diverged"}]
+    table[-1] = row("Pinf", "r32", 5e-5, 3.6)                 # finite, but worse than the base model
+    assert readout(table, base_format_loss=3.5)["chosen"] == {"regime": "r32", "lr": 2e-4}
+    assert readout(table, base_format_loss=3.7)["chosen"] == {"regime": "r32", "lr": 5e-5}
