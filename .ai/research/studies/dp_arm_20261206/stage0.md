@@ -114,6 +114,12 @@ format loss over all tokens. The gate is u ≥ 0.5; this threshold is still an o
    `configs/schedules.json` and `configs/format_set_report.json` back, commit, ship the new
    commit. The salt, the schedules and the format-loss set stay on the cluster. The job can be
    re-run: no step replaces an output that exists.
+   **Done on 2026-12-06** (job 41705276, 2.5 minutes, at commit `2474b74`; jobs 41705209 and
+   41705253 failed before writing anything, see the fix in `2474b74`). 35 unit tests passed on
+   a compute node with PyTorch 2.6.0 and transformers 5.16.1. The base pin's
+   `model.safetensors` hash equals the name of its Hugging Face cache blob, the hub's SHA-256
+   of the file. Checkout `/data/user/jluo/PII_Extraction_dparm`, private store
+   `/data/user/jluo/dparm_private`, pytest in `/data/user/jluo/dparm_testdeps`.
 3. **Cluster, GPU, part A** (`slurm/dparm_stage0.slurm`, tasks 0 to 9). Loss evaluation of the
    base model and of the R0 checkpoint M1_s101; two timing slices; six trainings at the noise
    level of P1.
@@ -203,9 +209,8 @@ accounting, one of the implementation. Both returned CONCERNS.
 ## Not done, and what it needs
 1. **Shipping.** The bundle from the committed checkout, and its transfer to the cluster. The
    accountant packages are not needed on the cluster: the trainer only reads the file.
-2. **Cluster checks.** The whole path has only run on Windows with toy data. That `pytest` and
-   SciPy are in the cluster environment; that the base pin's `model.safetensors` hash equals
-   an independent record of the GPT-2 weights (the pin is trust on first use); that
+2. **Cluster checks.** Done: the unit tests in the cluster environment and the base pin. Still
+   open, and checked by the first GPU tasks: that
    transformers 5.16.1 accepts the `eager` attention setting; the directories and the
    fresh-persons file named above; the real token lengths of the documents (the trainer stops
    if a PII document reaches 512 tokens or a row has fewer than two tokens).

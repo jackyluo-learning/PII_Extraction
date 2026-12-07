@@ -1,0 +1,27 @@
+{
+  "study_id": "dp_arm_20261206",
+  "schedules": {
+    "s101_r32": {
+      "steps": 9375,
+      "q": 0.0064,
+      "rows_per_step": 32,
+      "n_public": 100000,
+      "n_units": 100,
+      "sha256": "3a56948b9349fe52fdb8d817f402176a609ab8a3bcaac8b0edbcfd628dec2b55",
+      "scope": "r32",
+      "salt_fingerprint": "a2b5773ebeb2b94f",
+      "file_sha256": "4796601812853cdc541398228bff460bfa5b47e2435690da2c0df8dd8fb5b8d6"
+    },
+    "s101_r1024": {
+      "steps": 292,
+      "q": 0.2054794520547945,
+      "rows_per_step": 1024,
+      "n_public": 100000,
+      "n_units": 100,
+      "sha256": "dee91625878c044e85c1a2087835b4e3100386b4d9cba647303fbea3946d9b53",
+      "scope": "r1024",
+      "salt_fingerprint": "a2b5773ebeb2b94f",
+      "file_sha256": "b4c599ccf826acd35a1d2ffed1b66b6420e54ba69b6a2b0a4c199345626532da"
+    }
+  }
+}

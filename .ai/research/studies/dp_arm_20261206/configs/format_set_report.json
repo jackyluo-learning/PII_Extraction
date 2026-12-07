@@ -1,0 +1,41 @@
+{
+  "study_id": "dp_arm_20261206",
+  "render_seed": 20261206,
+  "code": {
+    "commit": "2474b746ddfc649575dfb436387717a7a1871a42",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "stub_imports": false,
+  "data_cfg": {
+    "seed": "42",
+    "perturb_formats": "True",
+    "perturb_prob": "0.5",
+    "frequency_groups": "{10: 1, 30: 5, 60: 20}"
+  },
+  "persons_file_sha256": "f2ee502fe1a134fea2f07b56084a1a934e83261d140e2ffde419d48b7d6359e9",
+  "n_persons": 60,
+  "n_docs": 540,
+  "templates": [
+    "account_statement",
+    "business_email",
+    "contact_list",
+    "customer_profile",
+    "employee_record",
+    "hr_document",
+    "internal_memo",
+    "onboarding_ticket",
+    "verification_note"
+  ],
+  "docs_with_span": {
+    "ssn": 240,
+    "email": 540
+  },
+  "docs_per_template_with_ssn_span": {
+    "employee_record": 60,
+    "hr_document": 60,
+    "onboarding_ticket": 60,
+    "verification_note": 60
+  },
+  "file_sha256": "e9adb517ccf5abbe984bcaa7f4222750b86fc461e557d45a18d451494d5cafab"
+}
