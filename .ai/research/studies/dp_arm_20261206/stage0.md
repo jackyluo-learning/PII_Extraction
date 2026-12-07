@@ -129,9 +129,34 @@ format loss over all tokens. The gate is u ≥ 0.5; this threshold is still an o
    2.550, public sample 3.008. Timing on an A100 80GB: 0.93 s per step in `r32` (about 2.4
    hours per training) and 27.5 s per step in `r1024` (about 2.2 hours). Part A is expected to
    cost about 15 A100-hours.
-4. **Readout** of part A: the pair is chosen.
+   **Done on 2026-12-07 by 01:11 CST**: all ten tasks completed with exit code 0. The six
+   trainings took 2.2 to 2.5 hours each; part A used about 14 A100-hours.
+4. **Readout** of part A. **Done on 2026-12-07** (`python -m dparm.stage0_table`, public losses
+   only, no `--private`):
+
+   | Model | Format loss | Public-sample loss |
+   |---|---|---|
+   | B (base) | 4.7447 | 3.9117 |
+   | R0 M1_s101 | 2.5496 | 3.0076 |
+   | P1 r32 lr 5e-5 | **4.6180** | 3.7279 |
+   | P1 r32 lr 2e-4 | 4.7435 | 3.7705 |
+   | P1 r32 lr 1e-3 | 7.2592 | 5.9088 |
+   | P1 r1024 lr 5e-5 | 4.6652 | 3.7959 |
+   | P1 r1024 lr 2e-4 | 4.6188 | 3.7293 |
+   | P1 r1024 lr 1e-3 | 4.7501 | 3.7746 |
+
+   Chosen pair by the rule: **r32, lr 5e-5**. No warnings, nothing dropped or skipped. Two
+   remarks. The winner beats r1024 lr 2e-4 by 0.0008 only, so the choice between the two regimes
+   is close to a tie; the rule was fixed in advance and is applied as written. And at ε = 1 every
+   P1 model stays close to the base model on the format set (best 4.618 against 4.745), far from
+   R0 (2.550); P1 r32 lr 1e-3 got worse than the base model on both sets.
 5. **Cluster, GPU, part B** (tasks 10 to 12, and 13 if needed). P∞, P0 and the P8 noise level at
    the chosen pair.
+   **Submitted on 2026-12-07 at about 01:13 CST** by the assistant, with the owner's standing
+   approval to submit part B at the chosen pair once part A finished ("部分 A 跑完后直接提交部分
+   B"): job 41707301, array 10-12, all three at once, `DPARM_REGIME=r32 DPARM_LR=5e-5`, commit
+   `7900b61`. Expected to take about 2.5 hours once the tasks start, about 7 A100-hours. Task 13
+   (P4) is not submitted; it is needed only if P1 fails and P8 passes.
 6. **Readout** of stage 0 and the owner's decision.
 
 Environment variables the job scripts require: `XOVER_RECOVERED_DATA` (as before),
