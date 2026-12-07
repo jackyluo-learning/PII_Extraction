@@ -1,9 +1,10 @@
 # Stage 0 of dp_arm_20261206: go/no-go
 
 **Status, 2026-12-06.** The owner approved stage 0 ("先写训练代码，只跑 stage 0"). The code is
-written and unit-tested locally, the noise levels are computed (step 1 below), and both are
-committed on the local branch; nothing is pushed. Nothing has run on the cluster and no compute
-has been spent. Every cluster launch below still needs the owner's explicit approval.
+written, unit-tested locally and reviewed (see "Code review"); the noise levels are computed
+(step 1 below). Everything is committed on the local branch; nothing is pushed. Nothing has run
+on the cluster and no compute has been spent. Every cluster launch below still needs the
+owner's explicit approval.
 
 ## What stage 0 decides
 Whether a model trained with person-level DP noise keeps what the person rows teach about the
@@ -27,8 +28,34 @@ The owner can change them before the first run.
 | Optimizer | AdamW, weight decay 0.01, linear schedule, warm-up 493 steps (`r32`) or 15 (`r1024`) |
 | Learning rates | 5e-5, 2e-4, 1e-3 |
 | Noise | σ for ε = 1, 4, 8 at δ = 1e-5, from two tight accountants; see "Noise levels" |
-| Seeds | derived from a salt that stays in the private store on the cluster |
+| Seeds | derived from a salt that stays in the private store on the cluster; see "Randomness" |
 | Attention implementation | `eager` |
+
+## Randomness
+- **Noise: one stream per model.** The noise seed depends on the training seed, the arm, the
+  corpus, the regime and the learning rate. No two models share noise. A repeat with a tag
+  suffix redraws the same noise on purpose.
+- **Sampling: one schedule per training seed and regime.** It has three generators (draws,
+  document choice, public order). The arms of a regime use the same schedule, and so would
+  M1 and M2 of a training seed (the paired design; open decision 15). The two regimes have
+  independent schedules.
+- **What follows for the claim.** Each noisy model's weights, taken alone, carry the stated
+  person-level guarantee. Nothing is claimed for two models together: models that share a
+  schedule do not compose by the usual rule.
+- **No schedule is rejected.** The realised draws are compared with a binomial band as a
+  diagnostic in the private store. A schedule outside the band is still used.
+- In regime `r1024`, 292 steps of 1,024 rows use 299,008 public rows: 992 passages are used
+  twice instead of three times, and a step at a pass boundary can hold a passage twice. This
+  concerns public rows only.
+
+## What leaves the private store
+The private store (`DPARM_PRIVATE_DIR`) holds the salt, the schedules with their realised
+draws, the format-loss set, and one record per run with everything that is an un-noised
+function of person rows or of the sampling trials: losses and gradient norms of person rows,
+counts of person rows, losses of the final model on documents of persons in a corpus. The
+manifest under `results/manifests/`, `train_meta.json` in the model directory and the job log
+hold public-row statistics, the loss on a public sample and the format loss only. The tracked
+`configs/schedules.json` holds settings, a hash, the scope and the salt fingerprint.
 
 ## Noise levels
 Computed on 2026-12-06 in a separate local environment (`dp-acct`: Python 3.11.18,
@@ -82,10 +109,11 @@ format loss over all tokens. The gate is u ≥ 0.5; this threshold is still an o
    `python -m dparm.accounting --n-public 100000` wrote `configs/accounting.json`. The code and
    the file are committed locally. The bundle is made when the owner is ready to ship.
 2. **Cluster, CPU** (`slurm/dparm_prepare.slurm`). Unit tests in the cluster environment; the
-   seed salt; the two sampling schedules of seed 101; the format-loss set from the copy-ban
-   pilot's fresh persons. Bring `configs/schedules.json` and `configs/format_set_report.json`
-   back, commit, ship the new commit. The salt, the schedules and the format-loss set stay on
-   the cluster.
+   content pin of the base model; the seed salt; the two sampling schedules of seed 101; the
+   format-loss set from the copy-ban pilot's fresh persons. Bring `configs/base_snapshot.json`,
+   `configs/schedules.json` and `configs/format_set_report.json` back, commit, ship the new
+   commit. The salt, the schedules and the format-loss set stay on the cluster. The job can be
+   re-run: no step replaces an output that exists.
 3. **Cluster, GPU, part A** (`slurm/dparm_stage0.slurm`, tasks 0 to 9). Loss evaluation of the
    base model and of the R0 checkpoint M1_s101; two timing slices; six trainings at the noise
    level of P1.
@@ -95,7 +123,8 @@ format loss over all tokens. The gate is u ≥ 0.5; this threshold is still an o
 6. **Readout** of stage 0 and the owner's decision.
 
 Environment variables the job scripts require: `XOVER_RECOVERED_DATA` (as before),
-`DPARM_PRIVATE_DIR` (a directory outside every checkout), `DPARM_MODEL_ROOT`, and
+`DPARM_PRIVATE_DIR` (a directory outside every checkout), `DPARM_FRESH_PERSONS` (the
+`pilot_persons.json` of the copy-ban checkout; prepare job only), `DPARM_MODEL_ROOT`, and
 `XOVER_MODEL_ROOT` (the crossover study's `models/crossover`).
 
 ## Jobs and cost (planning)
@@ -116,25 +145,69 @@ The job time limit is 8 hours per task. Part A alone is above the lab's approval
 4 accelerator-hours.
 
 ## What was checked locally
-- 26 unit tests pass on CPU (`tests/test_dparm.py`; PyTorch 2.11.0, transformers 5.12.0). They
+- 35 unit tests pass on CPU (`tests/test_dparm.py`; PyTorch 2.11.0, transformers 5.12.0;
+  42 together with the crossover tests). They
   cover: the 148 trainable tensors of GPT-2 124M and the shared embedding; the sum of per-row
-  gradients against one padded batch; clipping and the sensitivity bound; noise in every tensor
-  at the stated scale; a step without clipping or noise against a plain AdamW step; the
-  schedule's rate, binomial band and independence from names; reproducibility of the training
-  loop from its seeds; the Rényi cross-check against the planning values; the noise search,
-  also when an accountant fails; the loss evaluation and the value-span finder; the readout.
+  gradients against one padded batch; clipping and the sensitivity bound, also measured on
+  the scaled tensors; noise in every tensor at the stated scale; a step without clipping or
+  noise against a plain AdamW step; the schedule's rate and its three generators; independent
+  trials for the two regimes; one noise stream per model, with the noise-cancelling
+  combination as the test; refusal of a DP arm without positive noise and of an accounting
+  file with wrong content; the split of public and private outputs; the base-model pin; the
+  job scripts' syntax; reproducibility of the training loop from its seeds; the Rényi
+  cross-check; the noise search; the loss evaluation and the value-span finder; the readout,
+  also with a diverged or duplicate run.
 - The full-size path ran on a GPU with random weights: 3.4 GB of memory, the noise scale within
-  0.01% of σC, every row clipped at C = 0.1.
+  0.02% of σC, every row clipped at C = 0.1, a person row's measured norm after clipping
+  0.1000000043.
+
+## Code review
+Two independent reviews of commit `79621a9` on 2026-12-06, one of the privacy argument and the
+accounting, one of the implementation. Both returned CONCERNS.
+- **Confirmed.** One model's mechanism: sensitivity C, independent Bernoulli sampling at the
+  accounted rate, noise σC in all 148 tensors. The six noise levels, also by a reviewer's own
+  privacy-loss computation without a DP library. The training loop against an independent
+  re-implementation.
+- **Found and fixed.**
+  1. All noisy models of a training seed shared one noise stream, and the two regimes shared
+     their sampling trials. Two models together had no guarantee, and the arms were nearly
+     one model, so stage 0 could not have told P1 from P8. Now: see "Randomness".
+  2. The GPU job script did not parse (an apostrophe in a parameter check).
+  3. Person-derived statistics and realised draws went to the manifest, the model directory,
+     the log and a tracked file. Now: see "What leaves the private store".
+  4. A schedule outside the binomial band was rejected, which conditions the sampling.
+  5. A DP arm trained without noise if its σ was 0 or not a number; the accounting file was
+     trusted on its hash alone.
+  6. Two run-time checks could not fail. The clipping check now measures the scaled tensors of
+     every person row; the noise check measures what was added.
+  7. The readout could be decided by a diverged or duplicate run. The prepare job could not be
+     re-run and did not find the fresh-persons file. The base model was checked by path only.
+     A DP arm could run on the CPU generator, which reads 32 bits of the seed.
+- **Second pass.** Both reviewers checked the fixes against the working tree and found every
+  finding fixed. The noise-cancelling combination of P8 and P1 now leaves a residual equal to
+  independent noise; the toy attacks on a pair of models fall to chance (AUC 0.51 and 0.52,
+  with a shared-seed control still at 1.00); the two regimes share 44 of 191 early draws, 39
+  expected by chance. One reviewer re-ran a toy pipeline end to end (pin, salt, schedules,
+  format set, timing slice, six trainings, evaluation, readout) and 18 checks per manifest.
+  Their remaining low-severity points were also fixed: σ is bound to the stored Rényi value;
+  the noise scope includes the stage and the corpus hash; no retention is computed without
+  the base model's loss; the format-set report is not rewritten on a re-run; the base pin
+  covers only the files that loading reads.
+- **Not changed, stated as limits.** The schedule is shared by the arms of a regime. The
+  guarantee is for an idealised real-valued Gaussian; 32-bit sampling and the generators are
+  not cryptographic. The layout has a fixed 100 slots, so adjacency is "one slot emptied".
+  Two stops depend on the data: a PII row at the length limit, and a non-finite gradient.
 
 ## Not done, and what it needs
 1. **Shipping.** The bundle from the committed checkout, and its transfer to the cluster. The
    accountant packages are not needed on the cluster: the trainer only reads the file.
-2. **An independent review of the privacy-critical code** (`dparm/dp_step.py`,
-   `dparm/schedule.py`, `dparm/accounting.py`). So far it is covered only by tests written by
-   the same author.
-3. **Cluster checks.** That `pytest` is in the cluster environment; that transformers 5.16.1
-   accepts the `eager` attention setting; the three directories named above; the real token
-   lengths of the documents (the trainer stops if a PII document reaches 512 tokens).
-4. **The 0.5 gate** (open decision 8), before the readout.
+2. **Cluster checks.** The whole path has only run on Windows with toy data. That `pytest` and
+   SciPy are in the cluster environment; that the base pin's `model.safetensors` hash equals
+   an independent record of the GPT-2 weights (the pin is trust on first use); that
+   transformers 5.16.1 accepts the `eager` attention setting; the directories and the
+   fresh-persons file named above; the real token lengths of the documents (the trainer stops
+   if a PII document reaches 512 tokens or a row has fewer than two tokens).
+3. **The 0.5 gate** (open decision 8), before the readout.
+4. **Open decision 15**, before any M2 model is trained: stage 0 trains M1 only.
 5. **Not part of stage 0:** attacks, the implementation audit, the main trainings, the analysis
    module and the attack runner.

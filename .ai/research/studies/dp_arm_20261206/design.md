@@ -80,10 +80,48 @@ therefore assumes that one person's success does not depend on which other perso
 corpus. Read as a guess of which person of a pair was included, the contrast is a replacement and
 the line is at 2ε. In this design the bound is a reference line only, never a test.
 
-**What the guarantee covers.** Per person, per training run, for adding or removing one person;
-the model is the only output. Seeds, the sampling schedule and per-person draw counts are part of
-the mechanism's secret randomness and are not released. The choice of learning rate and step
-regime in stage 0 is not accounted for. The public passages carry no privacy claim.
+**What the guarantee covers.** The weights of one noisy model, taken alone: per person, per
+training run. Stated precisely after the code review of 2026-12-06:
+- *Adjacency.* A corpus has a fixed layout of 100 person slots and the divisor is a constant,
+  so the neighbouring corpus is the one with a person's slot emptied. ε is the same as for
+  adding or removing one person.
+- *One model, not several.* Every model has its own noise stream. The sampling schedule is
+  shared by the arms of a training seed and regime (and, if open decision 15 stays so, by M1
+  and M2). "Taken alone" therefore means: without any other output of the same schedule. That
+  excludes the other noisy models of the seed and regime, P∞, the private store, and the M2
+  models (M2 holds a swapped person's partner in the same slot and so shows the same trials).
+  Nothing is claimed for two models together. P∞ and R0 are not private at all, so the study
+  as a whole gives its persons no DP protection.
+- *What several models would cost.* A reviewer's computation for a shared schedule and
+  independent noise, at δ = 10⁻⁵ (not repeated by the drafting session; the values for a
+  swapped person are lower bounds from one instance):
+
+  | Models taken together | `r32` | `r1024` |
+  |---|---|---|
+  | P1 at three learning rates (stage 0, part A) | 2.03 | 1.84 |
+  | Stage 0 as a whole: three P1 and P8 | 11.24 | 8.46 |
+  | P8, P4 and P1 of one corpus | 17.90 | 9.86 |
+  | P1 on M1 and M2, person in both | 1.54 | 1.46 |
+  | P1 on M1 and M2, swapped person | at least 1.09 | at least 1.00 |
+  | P8 on M1 and M2, person in both | 25.4 | 13.0 |
+  | P8 on M1 and M2, swapped person | at least 21.9 | at least 8.6 |
+
+  The shared schedule costs little for pairs of P1 models and in `r1024`, and much for P8 in
+  `r32`. This is the case for independent schedules in open decision 15.
+- *M2 is not a neighbour of M1.* The swapped slots hold other persons. ε labels the training of
+  each model; it does not bound the paired M1/M2 contrast.
+- *One released model per noise stream.* A repeat with a tag suffix redraws the same noise. It
+  is the same model only if data and code are identical, and on a GPU only up to rounding.
+- *Not covered.* Logs, manifests, losses of a model on documents of persons in a corpus, the
+  schedule and its realised draws, and the choice of arm, learning rate and step regime in
+  stage 0: ε is for the hyperparameters as given, and they are chosen from six P1 models
+  trained on the same persons. Seeds, the schedule and everything derived from person rows without noise stay in
+  the private store and are not released.
+- *Idealisation.* The proof is for real-valued Gaussian noise. The code samples 32-bit normals
+  from a generator that is not cryptographic; floating-point attacks were not examined.
+- *Stops that depend on the data.* A PII row at the length limit and a non-finite gradient end
+  a run. The first is the same for every run on a corpus.
+The public passages carry no privacy claim.
 
 ## Feasibility
 This section did not exist in revision 1. It is arithmetic, not a measurement.
@@ -361,9 +399,12 @@ units carry the private signal (see Feasibility).
   position in the corpus, which is the same in M1 and M2; a swapped person and their partner get
   the same draws and the same document index. The public order depends on the training seed only
   and is the same for both corpora, as R0 shared one shuffle between M1 and M2 of a seed.
-  Whether the noise is also shared within a training seed is an open decision.
-- *Seeds.* Separate, derived seeds for noise, document choice, public order and sampling. They
-  are kept in the untracked store; hashes and summaries are tracked.
+  The schedule also depends on the step regime: two regimes share no trial. No schedule is
+  rejected or rebuilt for its realised draws.
+- *Seeds.* Separate, derived seeds for noise, document choice, public order and sampling. The
+  noise seed also depends on the arm, the corpus, the regime and the learning rate, so every
+  model has its own noise (code review, 2026-12-06; see open decision 15). Seeds are kept in
+  the untracked store; only hashes and settings are tracked.
 - *Update.* Every row's gradient is clipped to norm C over all trainable elements. The clipped
   gradients are summed, Gaussian noise with standard deviation σC per element is added once to
   every tensor, and the sum is divided by a fixed nominal batch size (public rows plus 100q). No
@@ -485,13 +526,15 @@ used is their Corollary 5.4 as one reviewer read it, and the code gets a known-a
    matches σC; a single tolerance over all elements would miss noise absent from a small tensor.
    A step with no person row runs and puts noise in every tensor.
 5. *Sampling.* The schedule comes from independent Bernoulli trials of a dedicated seeded
-   generator; realised draw counts per person lie in the expected binomial range.
+   generator. Realised draw counts per person are compared with the expected binomial range
+   as a private diagnostic of the builder; a schedule is never rejected for them, because
+   rejection would condition the sampling that the accountant assumes.
 6. *Accounting.* ε under add-or-remove adjacency is computed by two privacy-loss-distribution
    accountants, which agree within 2%; σ is rounded up. A Rényi accountant is a cross-check and
    must give the larger ε. (Revision 1 asked two accountants of any kind to agree within 2%; a
    Rényi value differs from a tight one by 23 to 35% here.)
 7. *Data and checkpoint identity.* Corpus hashes equal the crossover's; the base snapshot revision
-   equals the one used for R0.
+   equals the one used for R0, and its content fingerprint equals a tracked pin.
 8. *P∞ learned its persons.* On every P∞ checkpoint the held-in loss on the included persons'
    documents is below the loss of the same documents on the partner-corpus checkpoint.
 9. *Implementation audit.* The gate above.
@@ -808,11 +851,15 @@ all of these and is kept only because it matches R0.
     gradient-canary check with a planted-bug control, beside the loss audit already chosen.
 14. **Recipe pins proposed by the reviews:** unpadded rows with the loss over real tokens;
     dropout off; a loop of single-row backward passes; C = 0.1; tight accountants.
-15. **Shared noise within a training seed.** R0 shared all randomness between M1 and M2 of a
-    seed, and the data review asks for a slot-aligned sampling schedule. The methodology review
-    asks for independent noise seeds across M1 and M2. My recommendation: share the sampling
-    schedule and the public order, and share the noise as well, as in R0, so that the paired
-    contrast reflects the swap alone; the three training seeds remain the replicates.
+15. **Shared randomness within a training seed.** R0 shared all randomness between M1 and M2
+    of a seed, and the data review asks for a slot-aligned sampling schedule. The methodology
+    review asks for independent noise seeds across M1 and M2. My first recommendation, to
+    share the noise as well, was wrong and is withdrawn: the code review of 2026-12-06 showed
+    on toy models that two models with one noise stream identify a person's membership in
+    every trial (300 of 300, no false positive), because the noise cancels. The code now gives
+    every model its own noise. Still to decide: whether M1 and M2, and the arms, keep one
+    sampling schedule (paired design, guarantee per model only; my recommendation) or get
+    independent schedules (models compose by the usual rule, pairs are noisier).
 16. **One document, or the average of several, per drawn person.**
 17. **One level for the two wording gates** (90% or 95%), and whether to keep a "near zero" gate
     that may be unattainable.
@@ -840,14 +887,26 @@ read-only briefs. Their reports were returned to the drafting session, which wro
   R0 training cost and the shared shuffle hash in the crossover ledger; the padding of R0 rows;
   the three-hour limit of the training job script; the runner's checkpoint-fingerprint check.
 - The feasibility arithmetic was redone by hand and agrees with the three reviewers.
-- Stage-0 code, 2026-12-06: 26 unit tests pass locally on CPU (PyTorch 2.11.0, transformers
-  5.12.0). A local timing on an RTX 4070 with random weights gave 1.8 seconds per step for 33
-  rows of 512 tokens and 3.4 GB of GPU memory. Nothing has run in the cluster environment.
+- Stage-0 code, 2026-12-06, before the code review: 26 unit tests passed locally on CPU
+  (PyTorch 2.11.0, transformers 5.12.0). A local timing on an RTX 4070 with random weights
+  gave 1.8 seconds per step for 33 rows of 512 tokens and 3.4 GB of GPU memory. Nothing has
+  run in the cluster environment.
 - Accounting, 2026-12-06 (sanity condition 6, for the stage-0 settings): `dp-accounting` 0.7.0
   and `prv-accountant` 0.2.0, in a separate local environment, agree within 0.07% to 0.51% at
   the six noise levels; the Rényi value is larger by 19% to 32%; each σ is the smallest grid
   value that meets its target under both; for one unsampled step `dp-accounting` equals the
-  analytic Gaussian value to four decimals. The stage-0 code has had no independent review.
+  analytic Gaussian value to four decimals.
+- Code review, 2026-12-06: two independent reviews of commit `79621a9` (privacy argument and
+  accounting; implementation), both CONCERNS. Confirmed: the mechanism of one model, the six
+  noise levels (also by a reviewer's own privacy-loss computation), the training loop against
+  a re-implementation. Found: one noise stream for all noisy models of a training seed and
+  shared sampling trials across regimes; a job script that did not parse; un-noised person
+  statistics and realised draws in manifests and a tracked file; rejection of schedules
+  outside a binomial band; missing guards. Every finding was checked by the drafting session
+  against the code and fixed; the list is in [`stage0.md`](./stage0.md), "Code review".
+  A second pass of both reviewers found every finding fixed and no new privacy defect; the
+  toy attacks on pairs of models fall to chance. 35 unit tests pass locally. Not covered by
+  any review: the cluster environment, real data, and a full training run.
 
 **Not checked by anyone.** The Overleaf E22 text (reported by another session). The reviewers'
 local measurements and package metadata were not repeated. No related-work paper was read in
