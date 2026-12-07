@@ -123,6 +123,12 @@ format loss over all tokens. The gate is u ≥ 0.5; this threshold is still an o
 3. **Cluster, GPU, part A** (`slurm/dparm_stage0.slurm`, tasks 0 to 9). Loss evaluation of the
    base model and of the R0 checkpoint M1_s101; two timing slices; six trainings at the noise
    level of P1.
+   **Submitted on 2026-12-06 at 20:26 CST** by the assistant with the owner's approval ("提交 GPU
+   部分 A"): job 41705312, array 0-9, at most four at a time, commit `7900b61`. First results:
+   task 0 (base model) format loss 4.745, public sample 3.912; task 1 (R0 M1_s101) format loss
+   2.550, public sample 3.008. Timing on an A100 80GB: 0.93 s per step in `r32` (about 2.4
+   hours per training) and 27.5 s per step in `r1024` (about 2.2 hours). Part A is expected to
+   cost about 15 A100-hours.
 4. **Readout** of part A: the pair is chosen.
 5. **Cluster, GPU, part B** (tasks 10 to 12, and 13 if needed). P∞, P0 and the P8 noise level at
    the chosen pair.
