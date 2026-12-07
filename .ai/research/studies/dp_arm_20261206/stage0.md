@@ -124,7 +124,9 @@ format loss over all tokens. The gate is u ≥ 0.5; this threshold is still an o
 
 Environment variables the job scripts require: `XOVER_RECOVERED_DATA` (as before),
 `DPARM_PRIVATE_DIR` (a directory outside every checkout), `DPARM_FRESH_PERSONS` (the
-`pilot_persons.json` of the copy-ban checkout; prepare job only), `DPARM_MODEL_ROOT`, and
+`pilot_persons.json` of the copy-ban checkout; prepare job only), `DPARM_TEST_DEPS` (a directory
+with pytest, pluggy and iniconfig installed by `pip --target`, because the shared venv has no
+pytest; prepare job only), `DPARM_MODEL_ROOT`, and
 `XOVER_MODEL_ROOT` (the crossover study's `models/crossover`).
 
 ## Jobs and cost (planning)

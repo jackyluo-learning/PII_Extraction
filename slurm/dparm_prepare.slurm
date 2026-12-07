@@ -22,11 +22,15 @@ export HF_HOME=/data/user/jluo/PII_Extraction/.hf_cache HF_HUB_OFFLINE=1 TRANSFO
 : "${XOVER_RECOVERED_DATA:?set to the accepted E3b checkout data/ directory}"
 : "${DPARM_PRIVATE_DIR:?set to a directory outside every checkout; it holds the seed salt}"
 : "${DPARM_FRESH_PERSONS:?set to pilot_persons.json of the copy-ban checkout}"
+: "${DPARM_TEST_DEPS:?set to a directory holding pytest, pluggy and iniconfig (pip --target)}"
 export XOVER_RECOVERED_DATA DPARM_PRIVATE_DIR PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
 umask 077
 cfg=.ai/research/studies/dp_arm_20261206/configs
 snap="$HF_HOME/hub/models--gpt2/snapshots/607a30d783dfa663caf39e06633721c8d4cfcd7e"
-.venv/bin/python -m pytest tests/test_dparm.py -q
+# The shared venv has no pytest; it comes from DPARM_TEST_DEPS, for this step only. pytest
+# imports readline at start-up, and the built-in readline of the module Python segfaults on
+# Cheaha compute nodes: None in sys.modules makes that import fail cleanly instead.
+PYTHONPATH="$DPARM_TEST_DEPS${PYTHONPATH:+:$PYTHONPATH}" .venv/bin/python -c   'import sys; sys.modules["readline"] = None; import pytest; sys.exit(pytest.console_main())'   tests/test_dparm.py -q -p no:cacheprovider
 [ -f "$cfg/base_snapshot.json" ] || .venv/bin/python -m dparm.base_pin --base-snapshot "$snap"
 [ -f "$DPARM_PRIVATE_DIR/seed_salt.hex" ] || .venv/bin/python -m dparm.schedule --init-salt
 for regime in r32 r1024; do
