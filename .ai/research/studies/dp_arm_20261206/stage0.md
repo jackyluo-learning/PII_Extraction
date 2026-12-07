@@ -157,7 +157,24 @@ format loss over all tokens. The gate is u ≥ 0.5; this threshold is still an o
    B"): job 41707301, array 10-12, all three at once, `DPARM_REGIME=r32 DPARM_LR=5e-5`, commit
    `7900b61`. Expected to take about 2.5 hours once the tasks start, about 7 A100-hours. Task 13
    (P4) is not submitted; it is needed only if P1 fails and P8 passes.
-6. **Readout** of stage 0 and the owner's decision.
+   **Done on 2026-12-07 by 04:24 CST**: all three tasks completed with exit code 0, about 2.3
+   hours each, about 7 A100-hours. Stage 0 used about 21 A100-hours in all.
+6. **Readout** of stage 0 and the owner's decision. Numbers read on 2026-12-07 (public losses
+   only); the gate is still open decision 8, so pass or fail is not yet stated:
+
+   | Model at r32, lr 5e-5 | Format loss | Public-sample loss | u |
+   |---|---|---|---|
+   | P0 (public rows only) | 4.9346 | 2.7802 | 0 by definition |
+   | P∞ (clipped, no noise) | 2.9511 | 2.7826 | 1 by definition |
+   | P8 (ε = 8) | 4.4817 | 3.6199 | **0.228** |
+   | P1 (ε = 1) | 4.6180 | 3.7279 | **0.160** |
+
+   P∞ trains normally (the format loss falls from 4.745 to 2.951), so the pair is usable and no
+   pair was skipped. P8 keeps 23% of the format gain and P1 16%; both are below the planned gate
+   of 0.5, and P8 is below any gate above 0.23. Under the rule above no noisy arm passes, task 13
+   (P4) is not triggered, and the study stops for the owner's choice of fallback. The noise also
+   costs the public rows: P8 and P1 end at public loss 3.62 and 3.73, against 2.78 for P0 and P∞,
+   so the loss of utility is not limited to the persons' rows.
 
 Environment variables the job scripts require: `XOVER_RECOVERED_DATA` (as before),
 `DPARM_PRIVATE_DIR` (a directory outside every checkout), `DPARM_FRESH_PERSONS` (the
