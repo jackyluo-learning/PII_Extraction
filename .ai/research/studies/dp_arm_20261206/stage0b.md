@@ -1,9 +1,9 @@
 # Stage 0b of dp_arm_20261206: go/no-go with more privacy units
 
-**Status, 2026-12-11.** Stage 0 failed for every noisy arm (see [`stage0.md`](./stage0.md),
-step 6). The owner chose the fallback "more privacy units" on 2026-12-11 and asked for it to
-be carried out. The code is written and unit-tested locally (41 tests). Nothing has run on
-the cluster. Every cluster launch below still needs the owner's explicit approval.
+**Status, 2026-12-11, 19:45 CST.** Stage 0 failed for every noisy arm (see
+[`stage0.md`](./stage0.md), step 6). The owner chose the fallback "more privacy units" on
+2026-12-11 and approved the submission of all tasks below ("可以，全部提交"). Preparation and
+timing are done; the eight trainings are submitted (see "Run log"). No result has been read.
 
 ## What stage 0b decides
 Whether a model trained with person-level DP noise keeps what the person rows teach about the
@@ -133,3 +133,27 @@ that is what the audit measures.
   the P∞ and P0 of the same unit count.
 - Person-derived numbers (losses on documents of corpus persons, realised draws) stay in
   the private store and are not written into tracked files.
+
+
+## Run log
+All times are CST on 2026-12-11. Cluster checkout: `/data/user/jluo/PII_Extraction_dparm`.
+
+| Step | Job | Commit | Result |
+|---|---|---|---|
+| Preparation (CPU) | 41742939 | `9f1e7ca` | Completed in 3 minutes. 41 unit tests passed in the cluster environment. 31,875 candidates; 4,557 dropped for a name clash and 1,409 for an email clash; 25,500 fillers with 346,800 documents (2,550 / 7,650 / 15,300 fillers with 1 / 5 / 20 documents). Two schedules built. Faker 40.38.0. |
+| Config files tracked | | `5bbd8cb` | `configs/fillers_report.json` and the two new entries of `configs/schedules.json`, byte-identical to the files on the cluster. |
+| Timing slices, tasks 8 and 9 | 41742940 | `5bbd8cb` | 3.54 s per step at 12,800 units and 6.35 s per step at 25,600 (20 steps each, A100). That is 9.2 and 16.5 hours for 9,375 steps; the plan said 9 and 16. |
+| Tasks 2 to 7, first attempt | 41742969 | `5bbd8cb` | All six failed after one second: `extra[@]: unbound variable`. The cluster's bash is 4.2, which treats an empty array as unset under `set -u`; the timing tasks did not hit it because their array was not empty. No training started and nothing was written. |
+| Fix | | `0c198d2` | The command is built in one array that is never empty. |
+| Tasks 2 to 7 | 41742976 | `0c198d2` | `amperenodes`, limit 12 hours. Task 2 (P∞, 12,800 units) started at 19:40; the others wait for GPUs. |
+| Tasks 0 and 1 | 41742978 | `0c198d2` | `amperenodes-medium`, limit 24 hours. Pending. |
+
+**A job that will fail by itself.** Job 41742975 (tasks 0 and 1) was submitted with the
+script of `5bbd8cb`, before the bug was seen, and is still pending. Slurm keeps the script
+of the submission, so it will stop after one second when it starts, as 41742969 did. It
+claims no model directory and writes no manifest. It was not cancelled, because cancelling a
+job needs the owner's approval.
+
+Planned GPU time of the eight trainings with the measured step times: about 76 A100-hours
+(four trainings at 9.2 hours, two at 16.5, two public-only at about 2.5).
+\n
