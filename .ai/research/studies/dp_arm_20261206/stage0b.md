@@ -145,14 +145,39 @@ All times are CST on 2026-12-11. Cluster checkout: `/data/user/jluo/PII_Extracti
 | Timing slices, tasks 8 and 9 | 41742940 | `5bbd8cb` | 3.54 s per step at 12,800 units and 6.35 s per step at 25,600 (20 steps each, A100). That is 9.2 and 16.5 hours for 9,375 steps; the plan said 9 and 16. |
 | Tasks 2 to 7, first attempt | 41742969 | `5bbd8cb` | All six failed after one second: `extra[@]: unbound variable`. The cluster's bash is 4.2, which treats an empty array as unset under `set -u`; the timing tasks did not hit it because their array was not empty. No training started and nothing was written. |
 | Fix | | `0c198d2` | The command is built in one array that is never empty. |
-| Tasks 2 to 7 | 41742976 | `0c198d2` | `amperenodes`, limit 12 hours. Task 2 (P∞, 12,800 units) started at 19:40; the others wait for GPUs. |
-| Tasks 0 and 1 | 41742978 | `0c198d2` | `amperenodes-medium`, limit 24 hours. Pending. |
+| Tasks 2 to 7 | 41742976 | `0c198d2` | All six completed by 2026-12-12. Wall times 8.7 to 9.3 hours for the 12,800-unit trainings, 2.3 hours for each public-only P0. |
+| Tasks 0 and 1 | 41742978 | `0c198d2` | `amperenodes-medium`, limit 24 hours. Still pending (Priority) at 17:39 on 2026-12-12. |
 
-**A job that will fail by itself.** Job 41742975 (tasks 0 and 1) was submitted with the
-script of `5bbd8cb`, before the bug was seen, and is still pending. Slurm keeps the script
-of the submission, so it will stop after one second when it starts, as 41742969 did. It
-claims no model directory and writes no manifest. It was not cancelled, because cancelling a
-job needs the owner's approval.
+**A job that failed by itself.** Job 41742975 (tasks 0 and 1) was submitted with the
+script of `5bbd8cb`, before the bug was seen. It started on 2026-12-12 and stopped after one
+second with the same `extra[@]: unbound variable`, as expected. It claimed no model
+directory and wrote no manifest. It was not cancelled, because cancelling a job needs the
+owner's approval.
+
+## Results at 12,800 units
+Read on 2026-12-12 with `python -m dparm.stage0_table --fillers 12700` at commit `0c198d2`
+on the cluster. Format loss and public loss only; per-person losses stay in the private
+store. Base model: format 4.7447, public 3.9117.
+
+| Model | Format loss | Public loss |
+|---|---|---|
+| P0, public only, 5e-5 | 4.9181 | 2.7977 |
+| P∞, no noise, 5e-5 | 1.9351 | 2.8786 |
+| P8, 5e-5 | 2.6153 | 3.8145 |
+| P1, 5e-5 | 3.2091 | 3.9089 |
+| P8, 2e-4 (task 5) | 2.2863 | 3.6879 |
+
+- Retention at (r32, 5e-5): **P8 u = 0.772, P1 u = 0.573. Both pass the gate of 0.5.**
+  In stage 0, at 100 units, they were 0.228 and 0.160.
+- Row "P8 passes at 12,800" of the outcome table applies. Row "P1 passes at 12,800" also
+  applies: the arithmetic of R was too pessimistic at ε = 1 (R = 0.29 there).
+- Task 5 has a lower format loss than task 3 (2.2863 against 2.6153). By the readout rule:
+  the learning rate of stage 0 is not the best one here. Whether P0 and P∞ at 2e-4 are
+  trained is the owner's decision.
+- The noisy arms lose most of the gain on public text: their public loss (3.69 to 3.91) is
+  close to the base model's 3.91, while P0 and P∞ reach 2.80 to 2.88. The gate does not
+  measure this; it is a utility cost to report.
+- A pass says that a DP model learned the format, not anything about a person's record.
 
 Planned GPU time of the eight trainings with the measured step times: about 76 A100-hours
 (four trainings at 9.2 hours, two at 16.5, two public-only at about 2.5).
