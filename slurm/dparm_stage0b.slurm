@@ -40,7 +40,8 @@ ARMS=(Pinf P8 Pinf P8 P1 P8 P0 P0 P8 P8)
 FILLERS=(25500 25500 12700 12700 12700 12700 12700 25500 12700 25500)
 LRS=(5e-5 5e-5 5e-5 5e-5 5e-5 2e-4 5e-5 5e-5 5e-5 5e-5)
 [ "$i" -ge 0 ] && [ "$i" -le 9 ] || { echo "unknown task $i" >&2; exit 2; }
-extra=()
-if [ "$i" -ge 8 ]; then extra=(--timing-steps 20); fi
-.venv/bin/python -m dparm.train_dp --corpus M1 --seed 101 --stage stage0b --regime r32 \
-  --base-snapshot "$snap" --arm "${ARMS[$i]}" --fillers "${FILLERS[$i]}" --lr "${LRS[$i]}" "${extra[@]}"
+# One array that is never empty: bash before 4.4 treats an empty array as unset under set -u.
+cmd=(.venv/bin/python -m dparm.train_dp --corpus M1 --seed 101 --stage stage0b --regime r32
+     --base-snapshot "$snap" --arm "${ARMS[$i]}" --fillers "${FILLERS[$i]}" --lr "${LRS[$i]}")
+if [ "$i" -ge 8 ]; then cmd+=(--timing-steps 20); fi
+"${cmd[@]}"
