@@ -1,0 +1,48 @@
+{
+  "study_id": "dp_arm_20261206",
+  "seed": 20261211,
+  "code": {
+    "commit": "9f1e7cadcc85f4cbb2941dda26e1b7d254d0c350",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "stub_imports": false,
+  "faker_version": "40.38.0",
+  "data_cfg": {
+    "seed": "42",
+    "perturb_formats": "True",
+    "perturb_prob": "0.5",
+    "frequency_groups": "{10: 1, 30: 5, 60: 20}"
+  },
+  "registry_sha256": "91901119f342d7d4ff9e052ceb7fce53bebacfe3fb593a7c1d7ff83a2e2978c6",
+  "fresh_persons_sha256": "f2ee502fe1a134fea2f07b56084a1a934e83261d140e2ffde419d48b7d6359e9",
+  "n_reserved_persons": 210,
+  "n_candidates": 31875,
+  "dropped_by_first_clashing_field": {
+    "name": 4557,
+    "email": 1409
+  },
+  "n_fillers": 25500,
+  "n_docs": 346800,
+  "units_by_size": {
+    "1": 2550,
+    "5": 7650,
+    "20": 15300
+  },
+  "docs_by_template": {
+    "account_statement": 38630,
+    "business_email": 38600,
+    "contact_list": 38439,
+    "customer_profile": 38511,
+    "employee_record": 38460,
+    "hr_document": 38592,
+    "internal_memo": 38633,
+    "onboarding_ticket": 38413,
+    "verification_note": 38522
+  },
+  "valid_counts": [
+    12700,
+    25500
+  ],
+  "file_sha256": "5934336e70b766bacd16d080c2b4c277ab9cea31000cc13bd12460d62e702327"
+}

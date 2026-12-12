@@ -22,6 +22,32 @@
       "scope": "r1024",
       "salt_fingerprint": "a2b5773ebeb2b94f",
       "file_sha256": "b4c599ccf826acd35a1d2ffed1b66b6420e54ba69b6a2b0a4c199345626532da"
+    },
+    "s101_r32_f12700": {
+      "steps": 9375,
+      "q": 0.0064,
+      "rows_per_step": 32,
+      "n_public": 100000,
+      "n_units": 12800,
+      "sha256": "68da20e3bbf74ee08f7da7d30fd103aa8f9273887b4f55073bf5c436698ceb6f",
+      "scope": "r32|f12700",
+      "salt_fingerprint": "a2b5773ebeb2b94f",
+      "file_sha256": "2b118fefa31cc3eb20e0f9994807831616278800e0f4a1599e4d7142a43933c2",
+      "fillers": 12700,
+      "fillers_sha256": "5934336e70b766bacd16d080c2b4c277ab9cea31000cc13bd12460d62e702327"
+    },
+    "s101_r32_f25500": {
+      "steps": 9375,
+      "q": 0.0064,
+      "rows_per_step": 32,
+      "n_public": 100000,
+      "n_units": 25600,
+      "sha256": "b4f54f062f43598afa71ebb423e699d8cd01e83555f68651681a027ba03371ca",
+      "scope": "r32|f25500",
+      "salt_fingerprint": "a2b5773ebeb2b94f",
+      "file_sha256": "c49430ff37d20f54e402cb40692e46fa5f0984514c0cf7f8bfc7ac63c5ce47c6",
+      "fillers": 25500,
+      "fillers_sha256": "5934336e70b766bacd16d080c2b4c277ab9cea31000cc13bd12460d62e702327"
     }
   }
 }
