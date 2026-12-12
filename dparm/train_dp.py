@@ -15,6 +15,10 @@ the manifest, the checkpoint directory or the log. The guarantee of a DP arm is 
 about the weights of one model.
 
 `--timing-steps N` runs N steps, saves no model and writes a timing manifest only.
+
+`--fillers N` (stage 0b) adds the first N filler persons of dparm.fillers as privacy units
+after the persons of the corpus. Nothing else changes: the same step count, draw probability
+and noise multiplier, so the accounting file of stage 0 applies as it is.
 """
 from __future__ import annotations
 
@@ -28,15 +32,17 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 from dparm.common import (ARMS, BASE_SNAPSHOT_REVISION, CLIP_NORM, CONFIG_DIR, CORPORA, DELTA,
-                          GPT2_ELEMENTS, GPT2_TENSORS, LEARNING_RATES, MANIFEST_DIR, MAX_SEQ_LENGTH,
+                          FILLER_COUNTS, GPT2_ELEMENTS, GPT2_TENSORS, LEARNING_RATES, MANIFEST_DIR,
+                          MAX_SEQ_LENGTH,
                           MODEL_ROOT, N_EVAL_DOCS, N_PUBLIC_EVAL, N_UNITS, PRIVATE_DIR,
                           PRIVATE_RUN_DIR, REGIMES, STUDY_ID, TRAINING_SEEDS, WEIGHT_DECAY,
                           XOVER_CONFIG_DIR, canonical_sha256, check_base_snapshot, check_layout,
                           corpus_layout, derived_seed, git_state, included, load_json, load_salt,
                           load_targets, model_tag, noise_scope, restrict_umask, roles,
-                          salt_fingerprint, schedule_scope, sha256_file, warmup_steps, write_json)
+                          salt_fingerprint, schedule_scope, sha256_file, units_key, warmup_steps,
+                          write_json)
 
-STAGES = ("stage0", "audit", "main")
+STAGES = ("stage0", "stage0b", "audit", "main")
 
 
 @dataclass(frozen=True)
@@ -293,6 +299,8 @@ def main() -> None:
     ap.add_argument("--base-snapshot", required=True, type=Path)
     ap.add_argument("--attn", default="eager", choices=["eager", "sdpa"])
     ap.add_argument("--suffix", default="", help="tag suffix, e.g. 'repro'")
+    ap.add_argument("--fillers", type=int, default=0, choices=(0,) + FILLER_COUNTS,
+                    help="filler persons added as privacy units after the corpus persons (stage 0b)")
     ap.add_argument("--timing-steps", type=int, default=None,
                     help="run this many steps, save no model, write a timing manifest")
     ap.add_argument("--allow-dirty", action="store_true", help="timing slice and smoke tests only")
@@ -307,6 +315,8 @@ def main() -> None:
         ap.error(f"base snapshot must be revision {BASE_SNAPSHOT_REVISION}")
     if args.allow_dirty and not timing:
         ap.error("--allow-dirty is for the timing slice only")
+    if bool(args.fillers) != (args.stage == "stage0b"):
+        ap.error("fillers are used in stage 0b, and only there")
     restrict_umask()
 
     # Imported before training: a missing dependency must not cost a finished run.
@@ -316,7 +326,7 @@ def main() -> None:
     state = git_state()
     if (not state["commit"] or state["dirty"]) and not args.allow_dirty:
         raise SystemExit("Formal training requires a clean, committed checkout")
-    tag = model_tag(args.arm, args.corpus, args.seed, args.regime, args.lr, args.suffix)
+    tag = model_tag(args.arm, args.corpus, args.seed, args.regime, args.lr, args.suffix, args.fillers)
     kind = "timing" if timing else "train"
     save_dir = MODEL_ROOT / tag
     manifest_path = MANIFEST_DIR / f"dparm__{kind}__{tag}.json"
@@ -343,11 +353,18 @@ def main() -> None:
 
     from dparm.accounting import arm_record, load_accounting, sigma_for
     from dparm.schedule import load_schedule, schedule_path, schedule_sha256
-    key = f"s{args.seed}_{args.regime}"
+    fillers = None
+    if args.fillers:
+        from dparm.fillers import load_fillers
+        fillers = load_fillers(args.fillers, set(roles(targets)))
+    key = units_key(args.seed, args.regime, args.fillers)
     tracked = load_json(CONFIG_DIR / "schedules.json")["schedules"][key]
-    schedule = load_schedule(schedule_path(args.seed, args.regime))
-    if schedule_sha256(schedule) != tracked["sha256"] or tracked.get("scope") != schedule_scope(args.regime):
+    schedule = load_schedule(schedule_path(args.seed, args.regime, args.fillers))
+    if (schedule_sha256(schedule) != tracked["sha256"]
+            or tracked.get("scope") != schedule_scope(args.regime, args.fillers)):
         raise SystemExit("the sampling schedule differs from its tracked hash or scope")
+    if fillers and tracked.get("fillers_sha256") != fillers["sha256"]:
+        raise SystemExit("the sampling schedule was built for another filler file")
     salt = load_salt()
     if salt_fingerprint(salt) != tracked["salt_fingerprint"]:
         raise SystemExit("the seed salt is not the one the schedule was built with")
@@ -360,9 +377,10 @@ def main() -> None:
     cfg = RunConfig(lr=args.lr, steps=schedule["steps"], q=schedule["q"],
                     rows_per_step=schedule["rows_per_step"], clip=CLIP_NORM, sigma=sigma,
                     use_persons=use_persons, noisy=noisy, warmup=warmup_steps(schedule["steps"]),
-                    max_steps=args.timing_steps)
+                    n_units=N_UNITS + args.fillers, max_steps=args.timing_steps)
     scope = noise_scope(args.arm, args.corpus, args.regime, args.lr, stage=args.stage,
-                        corpus_sha256=corpus_sha[args.corpus]) if noisy else None
+                        corpus_sha256=corpus_sha[args.corpus], fillers=args.fillers,
+                        fillers_sha256=fillers["sha256"] if fillers else "") if noisy else None
     resolved = {"study_id": STUDY_ID, "stage": args.stage, "kind": kind, "arm": args.arm,
                 "corpus": args.corpus, "seed": args.seed, "regime": args.regime, "suffix": args.suffix,
                 "base_snapshot_revision": BASE_SNAPSHOT_REVISION, "base_snapshot": base,
@@ -377,6 +395,8 @@ def main() -> None:
                 "per_row_method": "loop of single-row backward passes", "attn_implementation": args.attn,
                 "dropout": "off", "precision": "float32", "row": "unpadded document, mean loss over real tokens",
                 "max_seq_length": MAX_SEQ_LENGTH}
+    if fillers:         # absent without fillers, so a repeat of a stage-0 run keeps its config hash
+        resolved["fillers"] = {"n": fillers["n"], "sha256": fillers["sha256"]}
     config_hash = canonical_sha256(resolved)
 
     import torch
@@ -395,6 +415,9 @@ def main() -> None:
           f"dropout modules zeroed={n_dropout} device={device}")
     public_rows = tokenize_all(tokenizer, [corpus[i]["text"] for i in layout["public"]])
     unit_rows = [tokenize_all(tokenizer, [corpus[i]["text"] for i in unit]) for unit in layout["units"]]
+    if fillers:
+        flat = iter(tokenize_all(tokenizer, [doc for unit in fillers["units"] for doc in unit["docs"]]))
+        unit_rows += [[next(flat) for _ in unit["docs"]] for unit in fillers["units"]]
     short = sum(len(r) < 2 for r in public_rows) + sum(len(r) < 2 for u in unit_rows for r in u)
     longest_pii = max(len(r) for u in unit_rows for r in u)
     if short or longest_pii >= MAX_SEQ_LENGTH:

@@ -913,4 +913,11 @@ local measurements and package metadata were not repeated. No related-work paper
 full. Stage 0 has not been run, so no feasibility number is a measurement.
 
 ## Deviations
-None. The study has not started.
+1. **2026-12-11, stage 0b.** Stage 0 ended with no noisy arm passing (retention 0.228 for P8
+   and 0.160 for P1). By the stage-0 rule the study stopped and the owner chose a fallback:
+   "more privacy units". The fallback list said this needs a new corpus and would not fit
+   before the deadline. It is implemented differently: filler persons are added as privacy
+   units to the existing corpora, which keeps the 100 audited persons, their pairs and the
+   public passages. Stage 0b repeats the go/no-go at 12,800 and 25,600 units with the
+   stage-0 recipe; see [`stage0b.md`](./stage0b.md). The hypotheses, thresholds and attack
+   grid are not changed by this deviation. A stage 1 with fillers needs a revised plan.

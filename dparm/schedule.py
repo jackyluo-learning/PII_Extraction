@@ -2,6 +2,7 @@
 
     python -m dparm.schedule --init-salt
     python -m dparm.schedule --seed 101 --regime r32
+    python -m dparm.schedule --seed 101 --regime r32 --fillers 12700     (stage 0b)
 
 A schedule says, for every step, which public passages are used and which privacy units
 (persons) are drawn, with one document per drawn unit. It depends on the number of public
@@ -22,11 +23,11 @@ from typing import Any, Dict, Sequence
 
 import numpy as np
 
-from dparm.common import (CONFIG_DIR, CORPORA, DRAWS_PER_PERSON, PRIVATE_DIR, PUBLIC_PASSES,
-                          REGIMES, STUDY_ID, TRAINING_SEEDS, XOVER_CONFIG_DIR, check_layout,
-                          corpus_layout, derived_seed, init_salt, load_json, load_salt,
+from dparm.common import (CONFIG_DIR, CORPORA, DRAWS_PER_PERSON, FILLER_COUNTS, PRIVATE_DIR,
+                          PUBLIC_PASSES, REGIMES, STUDY_ID, TRAINING_SEEDS, XOVER_CONFIG_DIR,
+                          check_layout, corpus_layout, derived_seed, init_salt, load_json, load_salt,
                           load_targets, restrict_umask, salt_fingerprint, schedule_scope,
-                          sha256_file, steps_and_rate, write_json)
+                          sha256_file, steps_and_rate, units_key, write_json)
 
 BAND_TAIL = 1e-5      # per-unit two-sided tail of the binomial band, a diagnostic only
 
@@ -99,8 +100,8 @@ def private_summary(s: Dict[str, Any]) -> Dict[str, Any]:
             "sha256": schedule_sha256(s)}
 
 
-def schedule_path(seed: int, regime: str) -> Path:
-    return PRIVATE_DIR / "schedules" / f"schedule_s{seed}_{regime}.npz"
+def schedule_path(seed: int, regime: str, fillers: int = 0) -> Path:
+    return PRIVATE_DIR / "schedules" / f"schedule_{units_key(seed, regime, fillers)}.npz"
 
 
 def save_schedule(s: Dict[str, Any], path: Path) -> None:
@@ -122,6 +123,8 @@ def main() -> None:
     ap.add_argument("--init-salt", action="store_true", help="create the seed salt once, then exit")
     ap.add_argument("--seed", type=int, choices=TRAINING_SEEDS)
     ap.add_argument("--regime", choices=sorted(REGIMES))
+    ap.add_argument("--fillers", type=int, default=0, choices=(0,) + FILLER_COUNTS,
+                    help="filler persons that follow the corpus persons as privacy units (stage 0b)")
     ap.add_argument("--corpora-report", default=str(XOVER_CONFIG_DIR / "corpora.json"))
     ap.add_argument("--targets", default=str(XOVER_CONFIG_DIR / "targets.json"))
     args = ap.parse_args()
@@ -131,7 +134,7 @@ def main() -> None:
         return
     if args.seed is None or args.regime is None:
         ap.error("--seed and --regime are required")
-    out = schedule_path(args.seed, args.regime)
+    out = schedule_path(args.seed, args.regime, args.fillers)
 
     report, targets = load_json(args.corpora_report), load_targets(args.targets)
     layouts = {}
@@ -145,8 +148,15 @@ def main() -> None:
     if m1["public"] != m2["public"] or m1["units"] != m2["units"]:
         raise SystemExit("M1 and M2 differ in the positions of public passages or of units")
 
-    salt, scope = load_salt(), schedule_scope(args.regime)
-    s = build_schedule(len(m1["public"]), [len(u) for u in m1["units"]], REGIMES[args.regime],
+    sizes = [len(u) for u in m1["units"]]
+    fillers = None
+    if args.fillers:
+        from dparm.fillers import load_fillers
+        fillers = load_fillers(args.fillers, set(m1["unit_names"]) | set(m2["unit_names"]))
+        sizes += [len(u["docs"]) for u in fillers["units"]]
+
+    salt, scope = load_salt(), schedule_scope(args.regime, args.fillers)
+    s = build_schedule(len(m1["public"]), sizes, REGIMES[args.regime],
                        sampling_seed=derived_seed(salt, args.seed, "sampling", scope),
                        document_seed=derived_seed(salt, args.seed, "document", scope),
                        public_seed=derived_seed(salt, args.seed, "public_order", scope))
@@ -163,8 +173,10 @@ def main() -> None:
     info = tracked_summary(s)
     tracked = CONFIG_DIR / "schedules.json"
     table = load_json(tracked) if tracked.exists() else {"study_id": STUDY_ID, "schedules": {}}
-    table["schedules"][f"s{args.seed}_{args.regime}"] = dict(
-        info, scope=scope, salt_fingerprint=salt_fingerprint(salt), file_sha256=sha256_file(out))
+    entry = dict(info, scope=scope, salt_fingerprint=salt_fingerprint(salt), file_sha256=sha256_file(out))
+    if fillers:
+        entry.update(fillers=args.fillers, fillers_sha256=fillers["sha256"])
+    table["schedules"][units_key(args.seed, args.regime, args.fillers)] = entry
     write_json(table, tracked)
     print(json.dumps(info, indent=1))
 

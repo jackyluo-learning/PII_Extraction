@@ -503,7 +503,8 @@ def test_job_scripts_parse_and_their_checks_hold_no_apostrophe():
     import re
     import shutil
     import subprocess
-    scripts = [common.REPO / "slurm" / name for name in ("dparm_prepare.slurm", "dparm_stage0.slurm")]
+    scripts = [common.REPO / "slurm" / name for name in ("dparm_prepare.slurm", "dparm_stage0.slurm",
+                                                         "dparm_prepare_b.slurm", "dparm_stage0b.slurm")]
     for script in scripts:
         assert bytes([13]) not in script.read_bytes()        # no carriage return
         text = script.read_text(encoding="utf-8")
@@ -522,6 +523,10 @@ def test_tags_steps_and_warmup():
     assert common.model_tag("P0", "M2", 101, "r1024", 1e-3) == "P0_pub_s101_r1024_lr0.001"
     assert common.steps_and_rate(100_000, "r1024") == (292, 60 / 292)
     assert (common.warmup_steps(9375), common.warmup_steps(292)) == (493, 15)
+    # stage 0b: the number of fillers is in the tag (also for P0) and in the schedule key
+    assert common.model_tag("P8", "M1", 101, "r32", 5e-5, fillers=12700) == "P8_M1_s101_r32_lr5e-05_f12700"
+    assert common.model_tag("P0", "M1", 101, "r32", 5e-5, "repro", 25500) == "P0_pub_s101_r32_lr5e-05_f25500_repro"
+    assert (common.units_key(101, "r32"), common.units_key(101, "r32", 12700)) == ("s101_r32", "s101_r32_f12700")
 
 
 def test_a_failing_accountant_pushes_the_search_to_larger_noise():
@@ -582,3 +587,116 @@ def test_stage0_readout_is_not_decided_by_a_broken_or_duplicate_run():
     table[-1] = row("Pinf", "r32", 5e-5, 3.6)                 # finite, but worse than the base model
     assert readout(table, base_format_loss=3.5)["chosen"] == {"regime": "r32", "lr": 2e-4}
     assert readout(table, base_format_loss=3.7)["chosen"] == {"regime": "r32", "lr": 5e-5}
+
+
+# --- stage 0b: filler persons ------------------------------------------------------------------
+def filler_person(i, **over):
+    person = {"name": f"Filler {i}", "ssn": f"{100 + i:03d}-{10 + i % 80:02d}-{1000 + i:04d}",
+              "email": f"filler{i}@example.org", "phone": f"555-01{i:04d}",
+              "credit_card": f"4000{i:012d}"}
+    return dict(person, **over)
+
+
+def test_fillers_share_no_value_with_reserved_persons_or_with_each_other():
+    from dparm.fillers import select_fillers
+    reserved = [filler_person(900, name="Ada Park", ssn="123-45-6789", email="ada@example.com")]
+    candidates = [filler_person(0),
+                  filler_person(1, name="ada  PARK"),                 # a reserved name, other case and spacing
+                  filler_person(2, ssn="123 45 6789"),                # a reserved SSN, other separators
+                  filler_person(3, email="ADA@example.com"),
+                  filler_person(4, name="Filler 0"),                  # the name of an earlier candidate
+                  filler_person(5), filler_person(6)]
+    kept, dropped = select_fillers(candidates, reserved, 3)
+    assert [p["name"] for p in kept] == ["Filler 0", "Filler 5", "Filler 6"]
+    assert dropped == {"name": 2, "ssn": 1, "email": 1}
+    with pytest.raises(SystemExit):
+        select_fillers(candidates, reserved, 4)
+
+
+def test_every_prefix_of_the_fillers_has_the_mix_of_the_crossover_corpora():
+    from collections import Counter
+    from dparm.fillers import filler_size, render_fillers
+
+    class Templates:
+        TEMPLATES = {"a_note": None, "b_card": None}
+
+        @staticmethod
+        def fill_template(template, person, rng):
+            return f"{template} {rng.randrange(10**9)} {person['ssn']}"
+
+    for n in common.FILLER_COUNTS:
+        sizes = Counter(filler_size(i) for i in range(n))
+        assert [sizes[k] / n for k in (1, 5, 20)] == [0.1, 0.3, 0.6]
+    persons = [filler_person(i) for i in range(20)]
+    units = render_fillers(Templates, persons, seed=3)
+    assert [len(u["docs"]) for u in units] == [filler_size(i) for i in range(20)] and sum(
+        len(u["docs"]) for u in units) == 2 * 136
+    assert all(d.startswith(t) and p["ssn"] in d for u, p in zip(units, persons)
+               for t, d in zip(u["templates"], u["docs"]))
+    assert len({d.split()[1] for u in units for d in u["docs"]}) == 272      # one stream, no repeated draw
+    assert render_fillers(Templates, persons, seed=3) == units
+    assert render_fillers(Templates, persons[:10], seed=3) == units[:10]       # a prefix renders the same
+
+
+def test_the_filler_file_is_read_by_its_tracked_hash(tmp_path, monkeypatch):
+    from dparm import fillers as fl
+    monkeypatch.setattr(fl, "PRIVATE_DIR", tmp_path / "private")
+    monkeypatch.setattr(fl, "CONFIG_DIR", tmp_path / "configs")
+    monkeypatch.setattr(fl, "FILLER_COUNTS", (10, 20))
+    units = [{"person_name": f"Filler {i}", "docs": ["x"] * fl.filler_size(i)} for i in range(20)]
+    with pytest.raises(SystemExit):
+        fl.load_fillers(10)                                             # nothing built yet
+    common.write_json({"units": units}, fl.fillers_path())
+    common.write_json({"file_sha256": common.sha256_file(fl.fillers_path())}, fl.report_path())
+    got = fl.load_fillers(10)
+    assert got["n"] == 10 and [u["person_name"] for u in got["units"]] == [f"Filler {i}" for i in range(10)]
+    assert fl.load_fillers(20)["sha256"] == got["sha256"]
+    for bad in (lambda: fl.load_fillers(15),                            # not an allowed count
+                lambda: fl.load_fillers(10, reserved_names={"Filler 3"})):   # a corpus person's name
+        with pytest.raises(SystemExit):
+            bad()
+    common.write_json({"units": units[::-1]}, fl.fillers_path())        # another file under the same report
+    with pytest.raises(SystemExit):
+        fl.load_fillers(10)
+
+
+def test_models_with_fillers_have_their_own_noise_and_sampling_streams():
+    salt, sha = "c" * 64, "1" * 64
+    plain = common.noise_scope("P8", "M1", "r32", 5e-5, stage="stage0b", corpus_sha256=sha)
+    scopes = {common.noise_scope("P8", "M1", "r32", 5e-5, stage="stage0b", corpus_sha256=sha,
+                                 fillers=n, fillers_sha256=f) for n in common.FILLER_COUNTS for f in ("2" * 64, "3" * 64)}
+    assert len(scopes) == 4 and plain not in scopes
+    # without fillers the scope is exactly the one stage 0 used
+    assert common.noise_scope("P8", "M1", "r32", 5e-5, stage="stage0", corpus_sha256=sha) == \
+        f"stage0|P8|M1:{sha}|r32|lr5e-05"
+    with pytest.raises(ValueError):
+        common.noise_scope("P8", "M1", "r32", 5e-5, stage="stage0b", corpus_sha256=sha, fillers=12700)
+    seeds = {common.derived_seed(salt, 101, "sampling", common.schedule_scope("r32", n))
+             for n in (0,) + common.FILLER_COUNTS}
+    assert len(seeds) == 3 and common.schedule_scope("r32") == "r32"
+
+
+def test_more_units_leave_steps_rate_and_noise_level_unchanged():
+    """Stage 0b changes the number of privacy units only, so the accounting of stage 0 holds."""
+    sizes = crossover_sizes() + [common.FILLER_SIZE_CYCLE[i % 10] for i in range(400)]
+    s = sch.build_schedule(100_000, sizes, 32, sampling_seed=11, document_seed=13, public_seed=12)
+    assert (s["steps"], s["q"]) == common.steps_and_rate(100_000, "r32")
+    counts = sch.draw_counts(s)
+    assert len(counts) == 500 and 55 < counts.mean() < 65
+    cfg = RunConfig(lr=5e-5, steps=9375, q=60 / 9375, rows_per_step=32, clip=0.1, sigma=0.71,
+                    use_persons=True, noisy=True, warmup=493, n_units=common.N_UNITS + 12_700)
+    assert abs(cfg.divisor - (32 + 12_800 * 60 / 9375)) < 1e-9
+
+
+def test_stage0b_readout_uses_the_pair_of_stage0():
+    from dparm.stage0_table import STAGE0_PAIR, readout
+    row = readout_row
+    table = [row("P0", "r32", 5e-5, 4.9), row("Pinf", "r32", 5e-5, 2.9), row("P8", "r32", 5e-5, 3.7),
+             row("P8", "r32", 2e-4, 3.0)]                    # no P1 model: nothing to choose a pair by
+    assert readout(table, base_format_loss=4.7)["chosen"] is None
+    out = readout(table, base_format_loss=4.7, pair=STAGE0_PAIR)
+    assert out["chosen"] == {"regime": "r32", "lr": 5e-5}
+    assert abs(out["retention"]["P8"]["u"] - 0.6) < 1e-12 and out["retention"]["P8"]["passes_gate"]
+    assert set(out["retention"]) == {"P8"}                   # the other learning rate gets no retention
+    assert readout([row("P8", "r32", 2e-4, 3.0)], 4.7, pair=STAGE0_PAIR)["chosen"] is None
+

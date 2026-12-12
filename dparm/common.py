@@ -49,6 +49,12 @@ N_EVAL_DOCS = 200
 N_PUBLIC_EVAL = 500
 SEED_PURPOSES = ("noise", "sampling", "document", "public_order")
 GPT2_TENSORS, GPT2_ELEMENTS = 148, 124_439_808     # trainable tensors and elements of GPT-2 124M
+# Stage 0b (stage0b.md): filler persons added to the privacy units of a corpus. A filler has
+# 1, 5 or 20 documents in the proportions of the crossover corpora (10%, 30%, 60%), by its
+# index, so every prefix of the filler list has the same mix. With the 100 persons of a corpus
+# the two counts give 12,800 and 25,600 privacy units.
+FILLER_SIZE_CYCLE = (1, 5, 5, 5, 20, 20, 20, 20, 20, 20)
+FILLER_COUNTS = (12_700, 25_500)
 
 
 def steps_and_rate(n_public: int, regime: str) -> Tuple[int, float]:
@@ -61,9 +67,17 @@ def warmup_steps(steps: int) -> int:
     return max(1, round(R0_WARMUP * steps / R0_STEPS))
 
 
-def model_tag(arm: str, corpus: str, seed: int, regime: str, lr: float, suffix: str = "") -> str:
+def model_tag(arm: str, corpus: str, seed: int, regime: str, lr: float, suffix: str = "",
+              fillers: int = 0) -> str:
+    """`fillers` is part of the tag also for P0: its nominal batch size counts the fillers."""
     corpus = "pub" if arm == "P0" else corpus      # P0 uses no person rows; M1 and M2 coincide
-    return f"{arm}_{corpus}_s{seed}_{regime}_lr{lr:g}" + (f"_{suffix}" if suffix else "")
+    return (f"{arm}_{corpus}_s{seed}_{regime}_lr{lr:g}" + (f"_f{fillers}" if fillers else "")
+            + (f"_{suffix}" if suffix else ""))
+
+
+def units_key(seed: int, regime: str, fillers: int = 0) -> str:
+    """Key of a sampling schedule in configs/schedules.json and stem of its file name."""
+    return f"s{seed}_{regime}" + (f"_f{fillers}" if fillers else "")
 
 
 # ---------------------------------------------------------------------------
@@ -115,22 +129,30 @@ def derived_seed(salt: str, training_seed: int, purpose: str, scope: str) -> int
     return int(hashlib.sha256(text.encode()).hexdigest()[:15], 16)
 
 
-def noise_scope(arm: str, corpus: str, regime: str, lr: float, *, stage: str, corpus_sha256: str) -> str:
+def noise_scope(arm: str, corpus: str, regime: str, lr: float, *, stage: str, corpus_sha256: str,
+                fillers: int = 0, fillers_sha256: str = "") -> str:
     """Every model has its own noise stream. Two models that shared one could be combined
     to cancel the noise, and they would have no joint guarantee. The stage and the hash of
     the corpus file are part of the scope, so the same settings on other data or in another
     stage draw other noise. The tag suffix is left out on purpose: a reproducibility repeat
-    has to redraw the same noise, and only one of the two models may be released."""
+    has to redraw the same noise, and only one of the two models may be released. Models
+    with filler persons name their number and the hash of the filler file; without fillers
+    the scope is the one of stage 0."""
     if len(corpus_sha256) != 64:
         raise ValueError("the noise scope needs the sha256 of the corpus file")
-    return f"{stage}|{arm}|{corpus}:{corpus_sha256}|{regime}|lr{lr:g}"
+    scope = f"{stage}|{arm}|{corpus}:{corpus_sha256}|{regime}|lr{lr:g}"
+    if fillers:
+        if len(fillers_sha256) != 64:
+            raise ValueError("the noise scope needs the sha256 of the filler file")
+        scope += f"|f{fillers}:{fillers_sha256}"
+    return scope
 
 
-def schedule_scope(regime: str) -> str:
-    """One sampling schedule per training seed and regime. The arms and the two corpora of
-    a training seed share it (the paired design), so a guarantee is stated per model and
-    not for several models together."""
-    return regime
+def schedule_scope(regime: str, fillers: int = 0) -> str:
+    """One sampling schedule per training seed, regime and number of filler persons. The
+    arms and the two corpora of a training seed share it (the paired design), so a guarantee
+    is stated per model and not for several models together."""
+    return regime + (f"|f{fillers}" if fillers else "")
 
 
 def base_pin_path() -> Path:

@@ -1,6 +1,7 @@
 """Stage 0 readout: format loss of every stage-0 model, the chosen pair, and retention.
 
     python -m dparm.stage0_table [--private]
+    python -m dparm.stage0_table --fillers 12700 [--private]      (stage 0b)
 
 Reads the training and evaluation manifests under results/manifests/. The pair (regime,
 learning rate) is the one whose P1 model has the lowest format loss over all tokens.
@@ -17,6 +18,10 @@ Rules that keep a broken run from deciding the readout:
   (the manifest of `B`), because the divergence rule could not be applied.
 
 `--private` also prints the held-in losses from the private store, where they exist.
+
+`--fillers N` reads the stage-0b models trained with N filler persons. Stage 0b tunes
+nothing: its pair is the one stage 0 chose (`STAGE0_PAIR`), and models at another pair are
+listed without a retention.
 """
 from __future__ import annotations
 
@@ -25,20 +30,24 @@ import json
 import math
 from typing import Any, Dict, List, Optional
 
-from dparm.common import MANIFEST_DIR, PRIVATE_RUN_DIR, STUDY_ID, load_json
+from dparm.common import FILLER_COUNTS, MANIFEST_DIR, PRIVATE_RUN_DIR, STUDY_ID, load_json
 from dparm.losses import retention
 
 GATE = 0.5      # the design's utility gate; an open decision until the owner confirms it
 SEED, CORPUS = 101, "M1"        # stage 0 uses one training seed and one corpus
+STAGE0_PAIR = ("r32", 5e-5)     # chosen in stage 0 (stage0.md, step 4); stage 0b reuses it
 
 
-def rows() -> List[Dict[str, Any]]:
+def rows(fillers: int = 0) -> List[Dict[str, Any]]:
     out = []
+    stage = "stage0b" if fillers else "stage0"
     for path in sorted(MANIFEST_DIR.glob("dparm__train__*.json")):
         m = load_json(path)
         cfg = m.get("resolved_config", {})
-        if m.get("study_id") != STUDY_ID or m.get("stage") != "stage0" or cfg.get("suffix"):
+        if m.get("study_id") != STUDY_ID or m.get("stage") != stage or cfg.get("suffix"):
             continue            # a tagged repeat is compared by hand, never mixed into the readout
+        if cfg.get("fillers", {}).get("n", 0) != fillers:
+            continue
         if cfg["seed"] != SEED or (cfg["arm"] != "P0" and cfg["corpus"] != CORPUS):
             continue
         ev = m["evaluation"]
@@ -56,7 +65,9 @@ def _finite(value: Any) -> bool:
     return isinstance(value, (int, float)) and math.isfinite(value)
 
 
-def readout(table: List[Dict[str, Any]], base_format_loss: Optional[float] = None) -> Dict[str, Any]:
+def readout(table: List[Dict[str, Any]], base_format_loss: Optional[float] = None,
+            pair: Optional[tuple] = None) -> Dict[str, Any]:
+    """`pair` fixes (regime, learning rate) instead of choosing it by the P1 format loss."""
     seen = set()
     for r in table:
         key = (r["arm"], r["regime"], r["lr"])
@@ -67,11 +78,14 @@ def readout(table: List[Dict[str, Any]], base_format_loss: Optional[float] = Non
                               "base_format_loss": base_format_loss, "warnings": []}
     result["dropped"] = [{"arm": r["arm"], "regime": r["regime"], "lr": r["lr"]}
                          for r in table if not _finite(r["format"])]
-    ranked = sorted((r for r in table if r["arm"] == "P1" and _finite(r["format"])),
-                    key=lambda r: (r["format"], r["regime"], r["lr"]))
+    if pair is not None:
+        candidates = [pair] if any((r["regime"], r["lr"]) == pair for r in table) else []
+    else:
+        ranked = sorted((r for r in table if r["arm"] == "P1" and _finite(r["format"])),
+                        key=lambda r: (r["format"], r["regime"], r["lr"]))
+        candidates = [(r["regime"], r["lr"]) for r in ranked]
     at_pair: Dict[str, Dict[str, Any]] = {}
-    for candidate in ranked:
-        pair = (candidate["regime"], candidate["lr"])
+    for pair in candidates:
         at_pair = {r["arm"]: r for r in table if (r["regime"], r["lr"]) == pair}
         pinf = at_pair.get("Pinf")
         diverged = pinf is not None and (not _finite(pinf["format"]) or (
@@ -99,8 +113,9 @@ def readout(table: List[Dict[str, Any]], base_format_loss: Optional[float] = Non
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--private", action="store_true", help="also print held-in losses from the private store")
+    ap.add_argument("--fillers", type=int, default=0, choices=(0,) + FILLER_COUNTS)
     args = ap.parse_args()
-    table = rows()
+    table = rows(args.fillers)
     base_loss = None
     for name in ("B", "R0_M1_s101"):
         path = MANIFEST_DIR / f"dparm__eval__{name}.json"
@@ -110,7 +125,7 @@ def main() -> None:
                 base_loss = ev["format"]["all"]["loss"]
             print(f"{name:28s} format {ev['format']['all']['loss']:.4f}  public {ev['public_sample']['loss']:.4f}")
     for r in sorted(table, key=lambda r: (r["arm"], r["regime"], r["lr"])):
-        line = (f"{r['tag']:28s} format {r['format']:.4f}  public {r['public']:.4f}  "
+        line = (f"{r['tag']:36s} format {r['format']:.4f}  public {r['public']:.4f}  "
                 f"public rows clipped {r['share_clipped_public']}  {r['hours']:.2f} h")
         private = PRIVATE_RUN_DIR / f"dparm__train__{r['tag']}.json"
         if args.private and private.exists():
@@ -118,7 +133,7 @@ def main() -> None:
             line += (f"  | included {ev['swapped_included']['loss']:.4f}"
                      f"  partner {ev['swapped_excluded_partner']['loss']:.4f}")
         print(line)
-    print(json.dumps(readout(table, base_loss), indent=1))
+    print(json.dumps(readout(table, base_loss, STAGE0_PAIR if args.fillers else None), indent=1))
 
 
 if __name__ == "__main__":
