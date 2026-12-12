@@ -156,4 +156,3 @@ job needs the owner's approval.
 
 Planned GPU time of the eight trainings with the measured step times: about 76 A100-hours
 (four trainings at 9.2 hours, two at 16.5, two public-only at about 2.5).
-\n
