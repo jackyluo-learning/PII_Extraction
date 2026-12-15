@@ -140,8 +140,10 @@ rate 5·10⁻⁵, P8 trained on six checkpoints as insurance. Times are CST. Clu
 | Canary hashes tracked | | `afaf8b2` | `configs/canaries.json`, byte-identical to the file on the cluster. |
 | 4 audit trainings | 41789851 | `afaf8b2` | Submitted on 2026-12-15, `amperenodes`, limit 12 hours. Tasks: P∞, P1, P8, P1 with the planted bug. |
 | Code item 3 | | `81e6200` | `dparm/attack.py`, `dparm/attack_tables.py`, `configs/attack_tasks_{main,pilot,fixed}.json`, `slurm/dparm_attack.slurm`, `tests/test_dparm_attack.py`. Nothing launched. |
-| Owner decisions | | this commit | Decisions 8, 12, 13, 17 and 18 of design.md settled on 2026-12-15 ("可以，第 18 项不写"); `configs/decisions.json`. |
-| Code item 4 | | this commit | `dparm/analyze.py`, `tests/test_dparm_analyze.py`. No dparm model had been attacked. |
+| Owner decisions | | `7817302` | Decisions 8, 12, 13, 17 and 18 of design.md settled on 2026-12-15 ("可以，第 18 项不写"); `configs/decisions.json`. |
+| Code item 4 | | `7817302` | `dparm/analyze.py`, `tests/test_dparm_analyze.py`. No dparm model had been attacked. |
+| Third checkout | | `7817302` | `/data/user/jluo/PII_Extraction_dparm_attack`, for the attacks. Approved by the owner on 2026-12-15 ("可以，提交"), with the known-answer job. |
+| Known-answer job | 41792559 | `7817302` | Submitted on 2026-12-15: 6 tasks on the R0 models, 200 attempts, `amperenodes`, limit 1 hour instead of the script's 10. The preflight found clean code and unchanged inputs. The unit tests of code items 3 and 4 have not run in the cluster environment. |
 
 ## Implementation audit: settings fixed before any audit training (2026-12-15)
 - **Known-answer test of the bound.** The code gives the values of design.md: 4.86 with 400 of
