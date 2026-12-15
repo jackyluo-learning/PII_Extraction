@@ -1,0 +1,464 @@
+{
+  "study_id": "dp_arm_20261206",
+  "tasks": [
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M1_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "pilot_own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        }
+      ],
+      "table": "pilot",
+      "index": 0
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M1_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "pilot_own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        }
+      ],
+      "table": "pilot",
+      "index": 1
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M1_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "pilot_own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        }
+      ],
+      "table": "pilot",
+      "index": 2
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M1_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "pilot_own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        }
+      ],
+      "table": "pilot",
+      "index": 3
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M1_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "pilot_own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        }
+      ],
+      "table": "pilot",
+      "index": 4
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M1_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "pilot_own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        }
+      ],
+      "table": "pilot",
+      "index": 5
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M1_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "pilot_own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        }
+      ],
+      "table": "pilot",
+      "index": 6
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M1_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "pilot_own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        }
+      ],
+      "table": "pilot",
+      "index": 7
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M1_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "pilot_own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "fresh"
+        }
+      ],
+      "table": "pilot",
+      "index": 8
+    }
+  ]
+}

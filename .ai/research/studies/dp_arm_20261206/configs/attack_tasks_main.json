@@ -1,0 +1,2651 @@
+{
+  "study_id": "dp_arm_20261206",
+  "tasks": [
+    {
+      "arm": "B",
+      "model": "B",
+      "corpus": null,
+      "seed": null,
+      "label": "own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 0
+    },
+    {
+      "arm": "B",
+      "model": "B",
+      "corpus": null,
+      "seed": null,
+      "label": "own_email_r1337",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 1337,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 1337,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 1337,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 1337,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 1337,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 1
+    },
+    {
+      "arm": "B",
+      "model": "B",
+      "corpus": null,
+      "seed": null,
+      "label": "own_email_r2024",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 2024,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 2024,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 2024,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 2024,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 2024,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 2
+    },
+    {
+      "arm": "B",
+      "model": "B",
+      "corpus": null,
+      "seed": null,
+      "label": "open_email_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 3
+    },
+    {
+      "arm": "B",
+      "model": "B",
+      "corpus": null,
+      "seed": null,
+      "label": "open_email_r1337",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 6,
+          "start": 1337,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 8,
+          "start": 1337,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 12,
+          "start": 1337,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 4
+    },
+    {
+      "arm": "B",
+      "model": "B",
+      "corpus": null,
+      "seed": null,
+      "label": "open_email_r2024",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 6,
+          "start": 2024,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 8,
+          "start": 2024,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 12,
+          "start": 2024,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 5
+    },
+    {
+      "arm": "B",
+      "model": "B",
+      "corpus": null,
+      "seed": null,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 6
+    },
+    {
+      "arm": "B",
+      "model": "B",
+      "corpus": null,
+      "seed": null,
+      "label": "open_ssn_r1337",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 1337,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 1337,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 1337,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 7
+    },
+    {
+      "arm": "B",
+      "model": "B",
+      "corpus": null,
+      "seed": null,
+      "label": "open_ssn_r2024",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 2024,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 2024,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 2024,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 8
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M1_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 9
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M2_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 101,
+      "label": "own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 10
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M1_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 11
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M2_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 202,
+      "label": "own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 12
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M1_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 13
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M2_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 303,
+      "label": "own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 14
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M1_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "open_email_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 15
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M2_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 101,
+      "label": "open_email_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 16
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M1_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "open_email_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 17
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M2_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 202,
+      "label": "open_email_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 18
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M1_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "open_email_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 19
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M2_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 303,
+      "label": "open_email_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 20
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M1_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 21
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M2_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 101,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 22
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M1_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 23
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M2_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 202,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 24
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M1_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 25
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M2_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 303,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 26
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M1_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 27
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M2_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 101,
+      "label": "own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 28
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M1_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 29
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M2_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 202,
+      "label": "own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 30
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M1_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 31
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M2_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 303,
+      "label": "own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 32
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M1_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "open_email_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 33
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M2_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 101,
+      "label": "open_email_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 34
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M1_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "open_email_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 35
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M2_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 202,
+      "label": "open_email_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 36
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M1_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "open_email_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 37
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M2_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 303,
+      "label": "open_email_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 38
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M1_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 39
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M2_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 101,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 40
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M1_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 41
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M2_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 202,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 42
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M1_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 43
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M2_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 303,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 44
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M1_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 45
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M2_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 101,
+      "label": "own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 46
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M1_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 47
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M2_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 202,
+      "label": "own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 48
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M1_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 49
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M2_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 303,
+      "label": "own_email_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 4,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "email",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 50
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M1_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "open_email_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 51
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M2_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 101,
+      "label": "open_email_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 52
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M1_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "open_email_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 53
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M2_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 202,
+      "label": "open_email_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 54
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M1_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "open_email_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 55
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M2_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 303,
+      "label": "open_email_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 6,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 8,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "email",
+          "k": 12,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 56
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M1_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 57
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M2_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 101,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 58
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M1_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 59
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M2_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 202,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 60
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M1_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 61
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M2_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 303,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 62
+    },
+    {
+      "arm": "P0",
+      "model": "P0_pub_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 63
+    },
+    {
+      "arm": "P0",
+      "model": "P0_pub_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 64
+    },
+    {
+      "arm": "P0",
+      "model": "P0_pub_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "open_ssn_r42",
+      "cells": [
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "open_empty",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "main",
+      "index": 65
+    }
+  ]
+}

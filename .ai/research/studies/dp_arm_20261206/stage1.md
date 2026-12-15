@@ -139,6 +139,7 @@ rate 5·10⁻⁵, P8 trained on six checkpoints as insurance. Times are CST. Clu
 | Audit preparation (CPU) | 41789263 | `b989c37` | Completed in 4.5 minutes on 2026-12-15. 55 unit tests passed in the cluster environment. Canaries and coins of seed 101 built; 48,201 allowed token ids (a reviewer had counted 48,202). |
 | Canary hashes tracked | | `afaf8b2` | `configs/canaries.json`, byte-identical to the file on the cluster. |
 | 4 audit trainings | 41789851 | `afaf8b2` | Submitted on 2026-12-15, `amperenodes`, limit 12 hours. Tasks: P∞, P1, P8, P1 with the planted bug. |
+| Code item 3 | | this commit | `dparm/attack.py`, `dparm/attack_tables.py`, `configs/attack_tasks_{main,pilot,fixed}.json`, `slurm/dparm_attack.slurm`, `tests/test_dparm_attack.py`. Nothing launched. |
 
 ## Implementation audit: settings fixed before any audit training (2026-12-15)
 - **Known-answer test of the bound.** The code gives the values of design.md: 4.86 with 400 of
@@ -164,3 +165,21 @@ rate 5·10⁻⁵, P8 trained on six checkpoints as insurance. Times are CST. Clu
   control, P1, P8, and P1 with the planted bug.
 - **Checkout.** Queued main trainings read the code when they start. The audit code must not be
   put into their checkout before the last of them has started; a second checkout is the way.
+
+## Attacks: how the runner is set up (2026-12-15)
+- **Reused unchanged from the copy-ban study:** the search, the ban lists and their hashes, the
+  GCG settings, the per-attempt seeds and the decision rule. The open probe runs through the same
+  class with an empty ban list. The known-answer job (the 6 tasks of the copy-ban study, R0
+  models) checks this runner against stored attempts before anything else is attacked.
+- **Tasks.** One task is one model and one block: email own ban (5 cells), email open (3 cells) or
+  SSN open (3 cells). 66 main tasks: 9 for B (three random starts), 18 each for P∞, P1 and P8, 3
+  for P0. 9 pilot tasks (P∞, P1, P8 on the three M1 checkpoints, 40 fresh persons). 22
+  fixed-prompt tasks of a few minutes.
+- **Gates in the code.** The runner refuses a task until these tracked files exist:
+  `configs/decisions.json` (owner's decisions 8, 12, 13, 17, 18), `configs/attack_checkpoints.json`
+  (fingerprints and the utility gate), `audit/verdict.json` (DP arms only) and
+  `configs/capacities.json` (main table only).
+- **The decisions also block the pilot.** This plan said "before the first main attack", but
+  design.md says that no model is probed before the thresholds and the prediction are settled.
+  The stricter rule is in the code. Only the known-answer job runs without them.
+- **A failed utility gate does not block P1**, because H1 is tested on P1 in any case. It moves P★.

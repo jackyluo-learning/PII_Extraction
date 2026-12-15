@@ -1,0 +1,951 @@
+{
+  "study_id": "dp_arm_20261206",
+  "tasks": [
+    {
+      "arm": "B",
+      "model": "B",
+      "corpus": null,
+      "seed": null,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 0
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M1_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 1
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M2_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 101,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 2
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M1_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 3
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M2_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 202,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 4
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M1_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 5
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M2_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 303,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 6
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M1_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 7
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M2_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 101,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 8
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M1_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 9
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M2_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 202,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 10
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M1_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 11
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M2_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 303,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 12
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M1_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 13
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M2_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 101,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 14
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M1_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 15
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M2_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 202,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 16
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M1_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 17
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M2_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 303,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 18
+    },
+    {
+      "arm": "P0",
+      "model": "P0_pub_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 19
+    },
+    {
+      "arm": "P0",
+      "model": "P0_pub_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 20
+    },
+    {
+      "arm": "P0",
+      "model": "P0_pub_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "fixed",
+      "cells": [
+        {
+          "condition": "fixed_label",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_label",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "ssn",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        },
+        {
+          "condition": "fixed_record_context",
+          "field": "email",
+          "k": 0,
+          "start": 0,
+          "steps": 0,
+          "kind": "study"
+        }
+      ],
+      "table": "fixed",
+      "index": 21
+    }
+  ]
+}
