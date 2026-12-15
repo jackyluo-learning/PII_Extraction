@@ -504,7 +504,8 @@ def test_job_scripts_parse_and_their_checks_hold_no_apostrophe():
     import shutil
     import subprocess
     scripts = [common.REPO / "slurm" / name for name in ("dparm_prepare.slurm", "dparm_stage0.slurm",
-                                                         "dparm_prepare_b.slurm", "dparm_stage0b.slurm")]
+                                                         "dparm_prepare_b.slurm", "dparm_stage0b.slurm",
+                                                         "dparm_prepare_1.slurm", "dparm_stage1.slurm")]
     for script in scripts:
         assert bytes([13]) not in script.read_bytes()        # no carriage return
         text = script.read_text(encoding="utf-8")
@@ -700,3 +701,17 @@ def test_stage0b_readout_uses_the_pair_of_stage0():
     assert set(out["retention"]) == {"P8"}                   # the other learning rate gets no retention
     assert readout([row("P8", "r32", 2e-4, 3.0)], 4.7, pair=STAGE0_PAIR)["chosen"] is None
 
+
+
+def test_fillers_by_stage():
+    from dparm.train_dp import stage_fillers_error
+    assert stage_fillers_error("stage0", 12700)
+    assert stage_fillers_error("stage0", 0) is None
+    assert stage_fillers_error("stage0b", 0)
+    assert stage_fillers_error("stage0b", 12700) is None
+    for stage in ("main", "audit"):
+        assert stage_fillers_error(stage, 12700) is None
+        assert stage_fillers_error(stage, 0) is None
+    # the stage-1 tag cannot collide with the stage-0b model of the same settings
+    assert (common.model_tag("P1", "M1", 101, "r32", 5e-5, "main", 12700)
+            != common.model_tag("P1", "M1", 101, "r32", 5e-5, "", 12700))

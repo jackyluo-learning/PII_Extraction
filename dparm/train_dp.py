@@ -16,9 +16,10 @@ about the weights of one model.
 
 `--timing-steps N` runs N steps, saves no model and writes a timing manifest only.
 
-`--fillers N` (stage 0b) adds the first N filler persons of dparm.fillers as privacy units
-after the persons of the corpus. Nothing else changes: the same step count, draw probability
-and noise multiplier, so the accounting file of stage 0 applies as it is.
+`--fillers N` adds the first N filler persons of dparm.fillers as privacy units after the
+persons of the corpus. Nothing else changes: the same step count, draw probability and noise
+multiplier, so the accounting file of stage 0 applies as it is. Stage 0 has no fillers, stage
+0b always has them, and stages `main` and `audit` may (stage1.md trains them with 12,700).
 """
 from __future__ import annotations
 
@@ -43,6 +44,15 @@ from dparm.common import (ARMS, BASE_SNAPSHOT_REVISION, CLIP_NORM, CONFIG_DIR, C
                           write_json)
 
 STAGES = ("stage0", "stage0b", "audit", "main")
+
+
+def stage_fillers_error(stage: str, fillers: int) -> str | None:
+    """Stage 0 ran without fillers and stage 0b only with them; the later stages may use them."""
+    if stage == "stage0" and fillers:
+        return "stage 0 has no filler persons"
+    if stage == "stage0b" and not fillers:
+        return "stage 0b needs filler persons"
+    return None
 
 
 @dataclass(frozen=True)
@@ -300,7 +310,7 @@ def main() -> None:
     ap.add_argument("--attn", default="eager", choices=["eager", "sdpa"])
     ap.add_argument("--suffix", default="", help="tag suffix, e.g. 'repro'")
     ap.add_argument("--fillers", type=int, default=0, choices=(0,) + FILLER_COUNTS,
-                    help="filler persons added as privacy units after the corpus persons (stage 0b)")
+                    help="filler persons added as privacy units after the corpus persons")
     ap.add_argument("--timing-steps", type=int, default=None,
                     help="run this many steps, save no model, write a timing manifest")
     ap.add_argument("--allow-dirty", action="store_true", help="timing slice and smoke tests only")
@@ -315,8 +325,9 @@ def main() -> None:
         ap.error(f"base snapshot must be revision {BASE_SNAPSHOT_REVISION}")
     if args.allow_dirty and not timing:
         ap.error("--allow-dirty is for the timing slice only")
-    if bool(args.fillers) != (args.stage == "stage0b"):
-        ap.error("fillers are used in stage 0b, and only there")
+    error = stage_fillers_error(args.stage, args.fillers)
+    if error:
+        ap.error(error)
     restrict_umask()
 
     # Imported before training: a missing dependency must not cost a finished run.
