@@ -1,6 +1,6 @@
 # Stage 1 of dp_arm_20261206, revised for filler persons
 
-**DRAFT plan, 2026-12-14. Not approved. Nothing in it has been submitted.** It revises the
+**Approved by the owner on 2026-12-14; see the run log at the end.** It revises the
 stage 1 of [`design.md`](./design.md) after [`stage0b.md`](./stage0b.md). Every cluster launch
 needs the owner's explicit approval.
 
@@ -133,3 +133,30 @@ rate 5·10⁻⁵, P8 trained on six checkpoints as insurance. Times are CST. Clu
 | Preparation (CPU) | 41768959 | `bb55f19` | Completed in 3 minutes on 2026-12-14. 42 unit tests passed in the cluster environment. Schedules of seeds 202 and 303 built; seed 101 checked against stage 0b (same hash). |
 | Schedules tracked | | `ad7ac86` | `configs/schedules.json`, byte-identical to the file on the cluster. Shipping it was slow: the cluster file system stalled for about two minutes, and the fast-forward finished on its own. |
 | 21 main trainings | 41769403 | `ad7ac86` | Submitted at 23:29 on 2026-12-14, `amperenodes`, limit 12 hours. |
+| First main training done | 41769403_2 | `ad7ac86` | P∞, M1, seed 202: completed on 2026-12-15 in 9.0 hours. |
+| Code item 2 | | this commit | `dparm/canaries.py`, `dparm/audit.py`, hooks in the trainer, `slurm/dparm_prepare_audit.slurm`, `slurm/dparm_audit.slurm`, `tests/test_dparm_audit.py`. 55 unit tests pass locally. Nothing launched. |
+
+## Implementation audit: settings fixed before any audit training (2026-12-15)
+- **Known-answer test of the bound.** The code gives the values of design.md: 4.86 with 400 of
+  400 correct, 308 correct guesses to contradict ε = 1, 398 for ε = 4, none for ε = 8.
+- **Gradient canaries, guess counts.** The 100 highest scores are guessed included and the 100
+  lowest excluded. Chosen from a simulation of the canary coordinates alone (5,000 canaries,
+  9,375 steps, q = 0.0064; no text gradients; ten runs per noise level):
+
+  | Noise | σ | Lower bound, median (range) |
+  |---|---|---|
+  | P1 | 2.443 | 0.44 (0.09 to 0.58) |
+  | P8 | 0.710 | 1.83 (1.57 to 2.16) |
+  | P1 with the noise divided by four | 0.611 | 2.16 (1.88 to 2.38) |
+
+  The planted bug is therefore expected to be flagged against ε = 1. For P8 the check has
+  little power: the bound stays far below the claim of 8.
+- **Score.** The gate uses the sum over all steps, as in design.md. The log-likelihood ratio at
+  the claimed noise level is also stored and reported, as a descriptive score only.
+- **Input canaries.** 56 random tokens per person, behind a different 8-token prefix in each of
+  the 20 documents. The score is taken on the 56 tokens without a prefix.
+- **Nominal batch size.** It leaves the canaries out, so a row moves the model as in a main run.
+- **Four trainings, not five.** P4 was dropped from stage 1, so it needs no audit: P∞ as positive
+  control, P1, P8, and P1 with the planted bug.
+- **Checkout.** Queued main trainings read the code when they start. The audit code must not be
+  put into their checkout before the last of them has started; a second checkout is the way.

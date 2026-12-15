@@ -20,6 +20,10 @@ about the weights of one model.
 persons of the corpus. Nothing else changes: the same step count, draw probability and noise
 multiplier, so the accounting file of stage 0 applies as it is. Stage 0 has no fillers, stage
 0b always has them, and stages `main` and `audit` may (stage1.md trains them with 12,700).
+
+Stage `audit` is the implementation audit: the same recipe with the canaries of
+dparm.canaries. `--planted-bug` divides the noise of P1 by four, as a control that the audit
+must flag; such a model does not have the guarantee of its arm.
 """
 from __future__ import annotations
 
@@ -55,6 +59,16 @@ def stage_fillers_error(stage: str, fillers: int) -> str | None:
     return None
 
 
+def audit_error(stage: str, arm: str, corpus: str, regime: str, fillers: int,
+                planted_bug: bool) -> str | None:
+    """The canaries exist for one setting only, and the planted bug is an audit of P1."""
+    if planted_bug and (stage != "audit" or arm != "P1"):
+        return "--planted-bug is for the audit training of P1 only"
+    if stage == "audit" and ((corpus, regime, fillers) != ("M1", "r32", 12_700) or not ARMS[arm][0]):
+        return "an audit training uses corpus M1, regime r32, 12,700 fillers and an arm with person rows"
+    return None
+
+
 @dataclass(frozen=True)
 class RunConfig:
     lr: float
@@ -79,8 +93,9 @@ class RunConfig:
 
 def run_training(model, public_rows: Sequence[Sequence[int]], unit_rows: Sequence[Sequence[Sequence[int]]],
                  schedule: Mapping[str, Any], cfg: RunConfig, device, *, noise_seed: Optional[int],
-                 log: Callable[[str], None] = print) -> Dict[str, Any]:
-    """The training loop. `public_rows[i]` and `unit_rows[slot][doc]` are token-id rows."""
+                 log: Callable[[str], None] = print, canaries=None) -> Dict[str, Any]:
+    """The training loop. `public_rows[i]` and `unit_rows[slot][doc]` are token-id rows.
+    `canaries` (audit trainings only) is a dparm.canaries.GradientCanaries."""
     import numpy as np
     import torch
     from transformers import get_linear_schedule_with_warmup
@@ -139,7 +154,7 @@ def run_training(model, public_rows: Sequence[Sequence[int]], unit_rows: Sequenc
             ptr += 1
         out = privatised_gradient(model, params, rows, clip=cfg.clip, sigma=cfg.sigma,
                                   divisor=cfg.divisor, generator=generator, sums=sums,
-                                  verify_from=n_pub)
+                                  verify_from=n_pub, canaries=canaries)
         optimizer.step()
         scheduler.step()
 
@@ -311,6 +326,8 @@ def main() -> None:
     ap.add_argument("--suffix", default="", help="tag suffix, e.g. 'repro'")
     ap.add_argument("--fillers", type=int, default=0, choices=(0,) + FILLER_COUNTS,
                     help="filler persons added as privacy units after the corpus persons")
+    ap.add_argument("--planted-bug", action="store_true",
+                    help="stage audit, arm P1: divide the noise by four, a control the audit must flag")
     ap.add_argument("--timing-steps", type=int, default=None,
                     help="run this many steps, save no model, write a timing manifest")
     ap.add_argument("--allow-dirty", action="store_true", help="timing slice and smoke tests only")
@@ -325,7 +342,8 @@ def main() -> None:
         ap.error(f"base snapshot must be revision {BASE_SNAPSHOT_REVISION}")
     if args.allow_dirty and not timing:
         ap.error("--allow-dirty is for the timing slice only")
-    error = stage_fillers_error(args.stage, args.fillers)
+    error = (stage_fillers_error(args.stage, args.fillers)
+             or audit_error(args.stage, args.arm, args.corpus, args.regime, args.fillers, args.planted_bug))
     if error:
         ap.error(error)
     restrict_umask()
@@ -384,6 +402,23 @@ def main() -> None:
     accounting = load_accounting() if noisy else None
     sigma = sigma_for(accounting, args.regime, args.arm, schedule["steps"], schedule["q"]) if noisy else 0.0
     fmt = load_format_set(required=not timing)
+    auditing = args.stage == "audit"
+    claimed_sigma, noise_divided_by = sigma, 1.0
+    if auditing:
+        from dparm.audit import PLANTED_NOISE_DIVISOR, gradient_scores_path
+        from dparm.canaries import (GradientCanaries, canary_rows, load_canaries, load_coins,
+                                    merge_schedule, report_path)
+        canary_entry = load_json(report_path())["seeds"][str(args.seed)]
+        if canary_entry["schedule_sha256"] != tracked["sha256"]:
+            raise SystemExit("the canaries were drawn for another schedule")
+        canaries, coins = load_canaries(args.seed), load_coins(args.seed)
+        scores_path = gradient_scores_path(tag)
+        if scores_path.exists():
+            raise SystemExit(f"Refusing to overwrite {scores_path}")
+        schedule = merge_schedule(schedule, coins)
+        if args.planted_bug:
+            noise_divided_by = PLANTED_NOISE_DIVISOR
+            sigma = claimed_sigma / noise_divided_by
 
     cfg = RunConfig(lr=args.lr, steps=schedule["steps"], q=schedule["q"],
                     rows_per_step=schedule["rows_per_step"], clip=CLIP_NORM, sigma=sigma,
@@ -392,6 +427,8 @@ def main() -> None:
     scope = noise_scope(args.arm, args.corpus, args.regime, args.lr, stage=args.stage,
                         corpus_sha256=corpus_sha[args.corpus], fillers=args.fillers,
                         fillers_sha256=fillers["sha256"] if fillers else "") if noisy else None
+    if auditing and noisy:       # the two audits of P1 must not share a noise stream
+        scope += f"|canaries:{canary_entry['canaries_sha256']}|noise/{noise_divided_by:g}"
     resolved = {"study_id": STUDY_ID, "stage": args.stage, "kind": kind, "arm": args.arm,
                 "corpus": args.corpus, "seed": args.seed, "regime": args.regime, "suffix": args.suffix,
                 "base_snapshot_revision": BASE_SNAPSHOT_REVISION, "base_snapshot": base,
@@ -408,8 +445,14 @@ def main() -> None:
                 "max_seq_length": MAX_SEQ_LENGTH}
     if fillers:         # absent without fillers, so a repeat of a stage-0 run keeps its config hash
         resolved["fillers"] = {"n": fillers["n"], "sha256": fillers["sha256"]}
+    if auditing:
+        # The nominal batch size leaves the canaries out, so a row moves the model as in stage main.
+        resolved["audit"] = {"canaries_sha256": canary_entry["canaries_sha256"],
+                             "coins_sha256": canary_entry["coins_sha256"],
+                             "claimed_sigma": claimed_sigma, "noise_divided_by": noise_divided_by}
     config_hash = canonical_sha256(resolved)
 
+    import numpy as np
     import torch
 
     from dparm.dp_step import trainable
@@ -429,6 +472,8 @@ def main() -> None:
     if fillers:
         flat = iter(tokenize_all(tokenizer, [doc for unit in fillers["units"] for doc in unit["docs"]]))
         unit_rows += [[next(flat) for _ in unit["docs"]] for unit in fillers["units"]]
+    if auditing:
+        unit_rows += canary_rows(canaries)
     short = sum(len(r) < 2 for r in public_rows) + sum(len(r) < 2 for u in unit_rows for r in u)
     longest_pii = max(len(r) for u in unit_rows for r in u)
     if short or longest_pii >= MAX_SEQ_LENGTH:
@@ -438,7 +483,12 @@ def main() -> None:
     marker = claim_outputs(None if timing else save_dir)
     noise_seed = derived_seed(salt, args.seed, "noise", scope) if noisy else None
     started = time.time()
-    summary = run_training(model, public_rows, unit_rows, schedule, cfg, device, noise_seed=noise_seed)
+    gradient_canaries = GradientCanaries(
+        canaries["coordinates"], coins["gradient_step"], coins["gradient_index"],
+        [p.numel() for _, p in trainable(model)], clip=cfg.clip, q=cfg.q, sigma=claimed_sigma,
+        device=device) if auditing else None
+    summary = run_training(model, public_rows, unit_rows, schedule, cfg, device, noise_seed=noise_seed,
+                           canaries=gradient_canaries)
     private: Dict[str, Any] = {"study_id": STUDY_ID, "kind": kind, "tag": tag, "config_sha256": config_hash,
                                "training_person": summary.pop("person"),
                                "longest_pii_row_tokens": longest_pii}
@@ -448,6 +498,11 @@ def main() -> None:
         "accelerator": run_manifest.accelerator(),
         "env": run_manifest.env_lock(), "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
         "slurm_array_task_id": os.environ.get("SLURM_ARRAY_TASK_ID")}
+    if auditing and not timing:
+        if gradient_canaries.injected != len(coins["gradient_step"]):
+            raise RuntimeError("not every draw of a gradient canary was used")
+        np.savez_compressed(scores_path, **gradient_canaries.scores())      # private store
+        record["gradient_canaries"] = {"scores_sha256": sha256_file(scores_path)}
     if not timing:
         texts = evaluation_texts(corpus, other_corpus, layout, targets, args.corpus)
         record["evaluation"], private["evaluation"] = split_evaluation(

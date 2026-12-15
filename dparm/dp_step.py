@@ -123,21 +123,27 @@ def add_noise_(sums: List[torch.Tensor], std: float, generator: torch.Generator)
 def privatised_gradient(model: nn.Module, params: Named, rows: Sequence[torch.Tensor], *,
                         clip: Optional[float], sigma: float, divisor: float,
                         generator: Optional[torch.Generator], sums: List[torch.Tensor],
-                        verify_from: Optional[int] = None) -> dict:
+                        verify_from: Optional[int] = None, canaries=None) -> dict:
     """Fill every parameter's .grad with (clipped sum + noise) / divisor.
     `sums` are reusable buffers shaped like the parameters. `divisor` is a fixed nominal
     batch size, never the realised number of rows. `sigma` is zero for a noise-free arm;
-    anything that is not a finite number of at least zero is an error, never "no noise"."""
+    anything that is not a finite number of at least zero is an error, never "no noise".
+    `canaries` is for audit trainings only (dparm.canaries.GradientCanaries): it adds to the
+    clipped sum before the noise and reads the sum after the noise."""
     if not (sigma >= 0 and math.isfinite(sigma)):
         raise ValueError("the noise multiplier must be finite and at least zero")
     for s in sums:
         s.zero_()
     norms, losses, largest = accumulate_clipped(model, params, rows, clip, sums, verify_from)
+    if canaries is not None:
+        canaries.inject(sums)
     noise_rms = None
     if sigma > 0:
         if clip is None or generator is None:
             raise ValueError("noise needs a clipping norm and a generator")
         noise_rms = add_noise_(sums, sigma * clip, generator)
+    if canaries is not None:
+        canaries.observe(sums)
     for (_, p), s in zip(params, sums):
         p.grad = s.div_(divisor)
     return {"norms": norms, "losses": losses, "noise_rms": noise_rms, "largest_verified_norm": largest}

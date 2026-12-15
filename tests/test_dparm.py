@@ -429,7 +429,7 @@ def test_seeds_depend_on_salt_seed_and_purpose():
     salt_a, salt_b = "0" * 64, "1" * 64
     seeds = {common.derived_seed(s, t, p, "r32") for s in (salt_a, salt_b) for t in (101, 202)
              for p in common.SEED_PURPOSES}
-    assert len(seeds) == 16 and max(seeds) < 2 ** 60
+    assert len(seeds) == 4 * len(common.SEED_PURPOSES) and max(seeds) < 2 ** 60
     assert common.derived_seed(salt_a, 101, "noise", "r32") != common.derived_seed(salt_a, 101, "noise", "r1024")
     with pytest.raises(ValueError):
         common.derived_seed(salt_a, 101, "dropout", "r32")
@@ -505,7 +505,8 @@ def test_job_scripts_parse_and_their_checks_hold_no_apostrophe():
     import subprocess
     scripts = [common.REPO / "slurm" / name for name in ("dparm_prepare.slurm", "dparm_stage0.slurm",
                                                          "dparm_prepare_b.slurm", "dparm_stage0b.slurm",
-                                                         "dparm_prepare_1.slurm", "dparm_stage1.slurm")]
+                                                         "dparm_prepare_1.slurm", "dparm_stage1.slurm",
+                                                         "dparm_prepare_audit.slurm", "dparm_audit.slurm")]
     for script in scripts:
         assert bytes([13]) not in script.read_bytes()        # no carriage return
         text = script.read_text(encoding="utf-8")

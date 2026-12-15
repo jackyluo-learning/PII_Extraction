@@ -47,7 +47,8 @@ UNIT_SIZES = (1, 5, 20)       # documents per person in the crossover corpora
 N_UNITS = 100
 N_EVAL_DOCS = 200
 N_PUBLIC_EVAL = 500
-SEED_PURPOSES = ("noise", "sampling", "document", "public_order")
+SEED_PURPOSES = ("noise", "sampling", "document", "public_order",
+                 "canary_tokens", "canary_coordinates", "canary_coins", "canary_draws")
 GPT2_TENSORS, GPT2_ELEMENTS = 148, 124_439_808     # trainable tensors and elements of GPT-2 124M
 # Stage 0b (stage0b.md): filler persons added to the privacy units of a corpus. A filler has
 # 1, 5 or 20 documents in the proportions of the crossover corpora (10%, 30%, 60%), by its
