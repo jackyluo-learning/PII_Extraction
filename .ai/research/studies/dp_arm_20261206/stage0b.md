@@ -146,7 +146,7 @@ All times are CST on 2026-12-11. Cluster checkout: `/data/user/jluo/PII_Extracti
 | Tasks 2 to 7, first attempt | 41742969 | `5bbd8cb` | All six failed after one second: `extra[@]: unbound variable`. The cluster's bash is 4.2, which treats an empty array as unset under `set -u`; the timing tasks did not hit it because their array was not empty. No training started and nothing was written. |
 | Fix | | `0c198d2` | The command is built in one array that is never empty. |
 | Tasks 2 to 7 | 41742976 | `0c198d2` | All six completed by 2026-12-12. Wall times 8.7 to 9.3 hours for the 12,800-unit trainings, 2.3 hours for each public-only P0. |
-| Tasks 0 and 1 | 41742978 | `0c198d2` | `amperenodes-medium`, limit 24 hours. Still pending (Priority) at 17:39 on 2026-12-12. |
+| Tasks 0 and 1 | 41742978 | `0c198d2` | `amperenodes-medium`, limit 24 hours. Both completed: task 0 (P∞) in 15.1 hours on 2026-12-13, task 1 (P8) in 15.2 hours on 2026-12-14, at about 5.8 s per step. |
 
 **A job that failed by itself.** Job 41742975 (tasks 0 and 1) was submitted with the
 script of `5bbd8cb`, before the bug was seen. It started on 2026-12-12 and stopped after one
@@ -181,3 +181,25 @@ store. Base model: format 4.7447, public 3.9117.
 
 Planned GPU time of the eight trainings with the measured step times: about 76 A100-hours
 (four trainings at 9.2 hours, two at 16.5, two public-only at about 2.5).
+
+## Results at 25,600 units
+Read on 2026-12-14 with `python -m dparm.stage0_table --fillers 25500` at commit `0c198d2`
+on the cluster. Format loss and public loss only, as above.
+
+| Model | Format loss | Public loss |
+|---|---|---|
+| P0, public only, 5e-5 | 4.9327 | 2.8147 |
+| P∞, no noise, 5e-5 | 1.8561 | 2.9239 |
+| P8, 5e-5 | 2.3879 | 3.8818 |
+
+- Retention at (r32, 5e-5): **P8 u = 0.827, passes the gate.** At 12,800 units it was 0.772.
+- Doubling the units raised retention by 0.055. The gain from 12,800 to 25,600 is small
+  next to the gain from 100 to 12,800 (0.228 to 0.772).
+- The public loss of P8 stays near the base model's (3.88 against 3.91), as at 12,800.
+
+## Verdict of stage 0b
+P8 passes the gate at both unit counts, and P1 passes at 12,800. Full fine-tuning of GPT-2
+under DP-SGD at ε = 8 learns the document format once the training set holds about 12,800
+privacy units. A stage 1 with fillers needs a revised plan and the owner's approval; the
+open points are the unit count, whether the learning rate is retuned (task 5), and the
+utility cost on public text.
