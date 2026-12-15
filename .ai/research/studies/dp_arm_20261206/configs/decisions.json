@@ -1,0 +1,13 @@
+{
+ "study_id": "dp_arm_20261206",
+ "date": "2026-12-15",
+ "owner_words": "\u53ef\u4ee5\uff0c\u7b2c 18 \u9879\u4e0d\u5199",
+ "note": "Answer to the assistant's proposal for the open decisions of design.md. No dparm model had been attacked.",
+ "decisions": {
+  "8": "Thresholds kept: +10 pp for H1 and H3, -10 pp for the refutation of H2, utility gate 0.5.",
+  "12": "All rules changed by the reviews are confirmed as written in design.md.",
+  "13": "All additions are adopted: the arm P0, the fixed prompts, the gradient-canary check with a planted-bug control.",
+  "17": "Both wording gates use the 95% interval. The near-zero gate is kept although it may be unattainable.",
+  "18": "The owner declined to record a prediction."
+ }
+}

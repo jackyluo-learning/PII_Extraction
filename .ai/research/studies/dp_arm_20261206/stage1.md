@@ -139,7 +139,9 @@ rate 5·10⁻⁵, P8 trained on six checkpoints as insurance. Times are CST. Clu
 | Audit preparation (CPU) | 41789263 | `b989c37` | Completed in 4.5 minutes on 2026-12-15. 55 unit tests passed in the cluster environment. Canaries and coins of seed 101 built; 48,201 allowed token ids (a reviewer had counted 48,202). |
 | Canary hashes tracked | | `afaf8b2` | `configs/canaries.json`, byte-identical to the file on the cluster. |
 | 4 audit trainings | 41789851 | `afaf8b2` | Submitted on 2026-12-15, `amperenodes`, limit 12 hours. Tasks: P∞, P1, P8, P1 with the planted bug. |
-| Code item 3 | | this commit | `dparm/attack.py`, `dparm/attack_tables.py`, `configs/attack_tasks_{main,pilot,fixed}.json`, `slurm/dparm_attack.slurm`, `tests/test_dparm_attack.py`. Nothing launched. |
+| Code item 3 | | `81e6200` | `dparm/attack.py`, `dparm/attack_tables.py`, `configs/attack_tasks_{main,pilot,fixed}.json`, `slurm/dparm_attack.slurm`, `tests/test_dparm_attack.py`. Nothing launched. |
+| Owner decisions | | this commit | Decisions 8, 12, 13, 17 and 18 of design.md settled on 2026-12-15 ("可以，第 18 项不写"); `configs/decisions.json`. |
+| Code item 4 | | this commit | `dparm/analyze.py`, `tests/test_dparm_analyze.py`. No dparm model had been attacked. |
 
 ## Implementation audit: settings fixed before any audit training (2026-12-15)
 - **Known-answer test of the bound.** The code gives the values of design.md: 4.86 with 400 of
@@ -183,3 +185,29 @@ rate 5·10⁻⁵, P8 trained on six checkpoints as insurance. Times are CST. Clu
   design.md says that no model is probed before the thresholds and the prediction are settled.
   The stricter rule is in the code. Only the known-answer job runs without them.
 - **A failed utility gate does not block P1**, because H1 is tested on P1 in any case. It moves P★.
+
+## Analysis: how the module is set up (2026-12-15, before any attack)
+- **Order.** `--freeze-gates` reads B and P∞ only and writes `configs/attack_gates.json` (H1
+  evaluable, excess gate). `--confirm` runs the three tests once. `--describe` is refused before
+  that. Each step needs a clean checkout, complete cells and shards that match their manifests.
+- **Estimators.** Cells, pairs, bootstrap and Holm are imported from the copy-ban code. The
+  comparisons run on integer sums of successes, so ties count for the null. On the stored R0
+  attempts, 14 estimates with their intervals and replicates equal those of the copy-ban code.
+
+Details that design.md left open, fixed here:
+- **C_★ in H3.** The upper bound on C_★ is read at the level at which Holm tests H3. If H3 is
+  rejected on one of C_H and C_★ only, the verdict is "inconclusive: dilution", also when the
+  lower bound on C_H is above +10 pp.
+- **Refutation bounds** are read on the 98.33% interval; the two gates on the 95% interval.
+- **Empty C_H.** H1 is then the whole family (m = 1, refutation on the 95% interval).
+- **B and the replicates.** L_s subtracts the mean of the three random starts of B, the same for
+  every training seed.
+- **Floor-matched D.** For each capacity of C_H, the excess of P∞ is read off at the excluded
+  floor of P★, by linear interpolation between the five grid points of P∞ ordered by floor. D is
+  the mean over these capacities of the excess of P★ minus that value. A capacity whose P★ floor
+  lies outside the floors of P∞ is left out and listed. The interval recomputes both curves in
+  each of 10,000 resamples. Descriptive only.
+- **Reference line at 2ε** uses δ(1 + e^ε).
+
+Not in this module: the paired loss gap and the utility table. They come from the training
+manifests and the private store, not from the attacks.

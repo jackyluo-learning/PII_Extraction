@@ -260,13 +260,13 @@ gate.
 
 **Wording gates, outside the test family.**
 - "Included and excluded records succeed at the same rate under DP" (SSN, open probe) may be
-  written only if the 90% interval of τ̄^{P1}_open(SSN) over k ∈ {16, 24, 32} lies inside
-  (−5, +5) pp. With a true zero this gate is met with probability about 0.62 (0.43 at 95%).
+  written only if the 95% interval of τ̄^{P1}_open(SSN) over k ∈ {16, 24, 32} lies inside
+  (−5, +5) pp. With a true zero this gate is met with probability about 0.43.
 - "The excess is near zero" on the DP arm needs the 95% interval of τ̄^{P★}_own (email) inside
   (−5, +5) pp. H3 alone licenses only "below 10 pp". With a true zero this gate is met with
   probability 0.03 at a standard error of 2.5 pp, 0.41 at 2.0 pp and about 0.8 to 0.9 if the
   arm's pair effects are pure attempt noise (1.4 to 1.55 pp). It may be unattainable.
-- The two gates use different levels. This is an open decision.
+- Both gates use the 95% level (owner, 2026-12-15, decision 17). The draft had 90% for the first.
 - No sentence may say that the study shows DP "works" or "did not fail" for these models. The
   permitted sentence is that no check found a violation, with the list of checks.
 - The DP arm is not called a "second negative control": the guarantee at ε = 1 permits an excess
@@ -283,8 +283,7 @@ gate.
 | any | excess gate fails | No statement about noise. Report what P∞ shows. |
 
 ## Prediction
-**Owner's prediction:** not yet recorded. It is to be written here before approval, or declined
-as in the copy-ban study.
+**Owner's prediction:** declined on 2026-12-15 ("第 18 项不写"), as in the copy-ban study.
 
 **Assistant's expectation, revision 2 (2026-12-06), from the arithmetic above and not from any
 measurement.** P1 fails the utility gate (rough confidence 85%); P8 fails it too (75%). If P1 is
@@ -816,7 +815,8 @@ all of these and is kept only because it matches R0.
 4. Whether held-out public passages can be recovered.
 5. The tolerance in sanity condition 1, measured in the cluster environment.
 6. The power of the gradient-canary check at this sampling rate, and its guess counts.
-7. The definition of the floor-matched D.
+7. The definition of the floor-matched D. (Settled on 2026-12-15, before any attack: see
+   `stage1.md`, "Analysis: how the module is set up".)
 8. The hash of the fresh-persons file, which is not on the drafting machine.
 
 ## Open Decisions for the Owner
@@ -830,6 +830,11 @@ all of these and is kept only because it matches R0.
    before the feasibility problem was known. See decision 10.
 5. **Implementation check (2026-12-06):** a canary audit by loss.
 6. **Reviewers (2026-12-06):** all five domain reviews were run on revision 1.
+
+**Decided on 2026-12-15** ("可以，第 18 项不写"), before any dparm model was attacked; tracked in
+`configs/decisions.json`:
+- 8: thresholds kept as drafted. 12: all rules confirmed. 13: all additions adopted.
+- 17: both wording gates at 95%; the "near zero" gate stays. 18: prediction declined.
 
 **Open from revision 1.**
 7. **Stage 2 (S8).** Run it, and at which ε.
