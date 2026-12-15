@@ -1,0 +1,123 @@
+# Stage 1 of dp_arm_20261206, revised for filler persons
+
+**DRAFT plan, 2026-12-14. Not approved. Nothing in it has been submitted.** It revises the
+stage 1 of [`design.md`](./design.md) after [`stage0b.md`](./stage0b.md). Every cluster launch
+needs the owner's explicit approval.
+
+## What stage 0b settled
+- At 12,800 privacy units (100 corpus persons and 12,700 fillers) P1 kept 0.573 of the format
+  and P8 0.772; at 25,600 units P8 kept 0.827. Seed 101, corpus M1, pair (r32, 5e-5).
+- By the stage-0 rule ("u ≥ 0.5 at P1: the study goes on, and P1 carries all three
+  hypotheses"), **P★ = P1**, unless the gate fails on the six stage-1 checkpoints of P1.
+- **Unit count: 12,800.** Doubling it raised P8's retention by 0.055 at twice the training time,
+  and on P∞ it halved the loss gap between included persons and their partners, which is the
+  memorization that H2 and H3 need. 25,600 units are not used in stage 1.
+
+## What changes against design.md
+1. Every new arm trains with the 12,700 fillers of `configs/fillers_report.json`, on M1 and M2.
+   The fillers sit after the 100 corpus slots, so a swapped person and their partner still get
+   the same draws. Fillers are never attacked and never evaluated.
+2. The privacy statement is for adding or removing one of 12,800 units, with δ = 10⁻⁵. σ is
+   unchanged (it depends on q and T only): 0.710, 0.945 and 2.443 for ε = 8, 4 and 1.
+3. Training takes about 9.2 hours per noisy or P∞ model and 2.3 hours per P0 (measured in
+   stage 0b), not 1.6 to 3.2. The 12-hour limit of `amperenodes` covers it with 2.7 hours to
+   spare; there is no checkpointing.
+4. The stage-0b models are not reused. They were the models on which the go decision was
+   taken, and their noise was drawn in the stage-0b scope. Stage 1 trains new models in stage
+   `main`, with the same recipe.
+5. P4 is dropped. P8 is trained on all six checkpoints as insurance: if P1 fails the gate on
+   its six checkpoints, P★ becomes P8 by the stage-0 rule, and P8 must then exist. P8 is
+   attacked only if it becomes P★ or if time is left after the hypothesis arms.
+6. The hypotheses, thresholds, capacity sets, attack grid and analysis plan of design.md are
+   not changed.
+
+## Trainings
+
+| Arm | Corpora | Seeds | Models | A100-hours |
+|---|---|---|---|---|
+| P∞ | M1, M2 | 101, 202, 303 | 6 | 55 |
+| P1 | M1, M2 | 101, 202, 303 | 6 | 55 |
+| P8 | M1, M2 | 101, 202, 303 | 6 | 55 |
+| P0 | one (M1 and M2 coincide) | 101, 202, 303 | 3 | 7 |
+| Audit trainings (five, design.md "Implementation audit") | M1 + canaries | 101 | 5 | 50 to 55 |
+| Reproducibility retrain of one P1 | M1 | 101 | 1 | 9 |
+
+The audit trainings carry 1,000 canary persons on top of the 12,800 units, so they are a little
+slower than a main training.
+
+## Attacks
+As in design.md, on the GCG settings and ban lists of the copy-ban study.
+
+| Item | A100-hours (planning, from the copy-ban ledger) |
+|---|---|
+| Known-answer job and capacity pilot (P∞ and P1, M1 checkpoints, fresh persons) | 15 to 25 |
+| P∞, eleven cells | 40 to 73 |
+| P1, eleven cells | 40 to 73 |
+| B, eleven cells, three random starts | 20 to 36 |
+| P0, SSN open cells | 7 to 13 |
+| Fixed prompts on every arm | under 1 |
+| P8, eleven cells, only if it becomes P★ or time is left | 40 to 73 |
+
+## Total
+
+| Part | A100-hours |
+|---|---|
+| Trainings, P8 included | about 230 |
+| Attacks without P8 | 120 to 220 |
+| Required in all | **about 350 to 450** |
+| P8 attacks, optional | 40 to 73 |
+
+Stage 0 and stage 0b used about 100 A100-hours together.
+
+## Code still to write
+1. `train_dp`: allow fillers in stages `main` and `audit` (today only `stage0b`). A job script
+   for the stage-1 trainings, and the schedules of seeds 202 and 303 with 12,700 fillers (a CPU
+   job of a few minutes).
+2. The implementation audit: gradient canaries, input canaries, the planted-bug run, and the
+   known-answer test of the audit bound (sanity conditions 9 and 11).
+3. A new attack runner for the dparm checkpoints, with its own shard directory and task tables,
+   reusing the copy-ban GCG code, ban lists and settings unchanged.
+4. An analysis module that applies the frozen copy-ban estimators to the new arms.
+
+Items 2 to 4 need no GPU and can be written while the main trainings run.
+
+## Order of work and dates
+Dates assume approval on 2026-12-15 and a queue like that of stage 0b.
+
+| Step | Needs | Expected by |
+|---|---|---|
+| 1. Code item 1, schedules, unit tests on the cluster | approval | 2026-12-15 |
+| 2. The 21 main trainings | step 1 | 2026-12-18 |
+| 3. Code items 2 to 4, with their tests | — | 2026-12-19 |
+| 4. Audit trainings and their scoring; utility gate per arm, frozen | steps 2, 3 | 2026-12-21 |
+| 5. Known-answer job and capacity pilot; C_H and C_★ frozen | step 4 | 2026-12-23 |
+| 6. Main attacks: B, P∞, P★, then P8 if time is left | step 5, audit gate passed | 2026-12-30 |
+| 7. Analysis and verdicts | step 6 | 2027-01-02 |
+
+The study is useful only if the verdict arrives by about 2027-01-05 (design.md, "What the
+Answer Changes"). The plan has about three days of margin. A failed audit or a failed gate uses
+it up.
+
+## Risks
+- **P1 may fail the gate on six checkpoints.** 0.573 is one seed on M1. If the mean over six
+  checkpoints falls below 0.5, P★ becomes P8 (u = 0.772 in stage 0b), and H1 stays on P1.
+- **The excess gate may fail.** P∞ with fillers is not R0. Its included-minus-partner loss gap
+  was 0.24 at 12,800 units; whether that gives an own-ban email excess above +10 pp is not
+  known until the main attacks of P∞. If it fails, H2 and H3 give no verdict on noise.
+- **The learning rate is not retuned.** In stage 0b P8 at 2·10⁻⁴ had a lower format loss than
+  at 5·10⁻⁵. A weaker recipe favours "H3 supported". Retuning would take one more day and about
+  25 A100-hours (P0, P∞ and P1 at 2·10⁻⁴), and the gate would be read again. Not planned.
+- **Utility on public text.** P1 and P8 end with a public loss close to the base model's. This
+  is reported in the utility table and in the layer table (the shift from B to P0).
+- **No checkpointing.** A training that hits its time limit or a node failure is lost and
+  re-run from the start.
+- **The audit is weak against mis-scaled noise** (design.md). This plan does not change that.
+
+## Decisions for the owner
+1. Approve this plan and its compute (about 350 to 450 A100-hours, P8 attacks not included).
+2. Keep the learning rate 5·10⁻⁵ (proposed), or retune first.
+3. Train P8 on six checkpoints as insurance (proposed), or train it only if P1 fails the gate,
+   which would cost about two days at that point.
+4. Before the first main attack, the open decisions 8, 12, 13, 17 and 18 of design.md
+   (thresholds, rules changed by the reviews, P0 and the fixed prompts, wording-gate levels, the
+   owner's prediction). They do not block the trainings.
