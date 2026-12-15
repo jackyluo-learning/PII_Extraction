@@ -121,3 +121,15 @@ it up.
 4. Before the first main attack, the open decisions 8, 12, 13, 17 and 18 of design.md
    (thresholds, rules changed by the reviews, P0 and the fixed prompts, wording-gate levels, the
    owner's prediction). They do not block the trainings.
+
+## Approval and run log
+**Approved by the owner on 2026-12-14** ("批准执行"), with the proposals of this plan: learning
+rate 5·10⁻⁵, P8 trained on six checkpoints as insurance. Times are CST. Cluster checkout:
+`/data/user/jluo/PII_Extraction_dparm`.
+
+| Step | Job | Commit | Result |
+|---|---|---|---|
+| Code item 1 | | `bb55f19` | The trainer accepts fillers in stages `main` and `audit`; stage-1 tags end in `_main`, so no stage-0b model is touched. `slurm/dparm_prepare_1.slurm`, `slurm/dparm_stage1.slurm`. 42 unit tests pass locally. |
+| Preparation (CPU) | 41768959 | `bb55f19` | Completed in 3 minutes on 2026-12-14. 42 unit tests passed in the cluster environment. Schedules of seeds 202 and 303 built; seed 101 checked against stage 0b (same hash). |
+| Schedules tracked | | `ad7ac86` | `configs/schedules.json`, byte-identical to the file on the cluster. Shipping it was slow: the cluster file system stalled for about two minutes, and the fast-forward finished on its own. |
+| 21 main trainings | 41769403 | `ad7ac86` | Submitted at 23:29 on 2026-12-14, `amperenodes`, limit 12 hours. |
