@@ -134,7 +134,11 @@ rate 5·10⁻⁵, P8 trained on six checkpoints as insurance. Times are CST. Clu
 | Schedules tracked | | `ad7ac86` | `configs/schedules.json`, byte-identical to the file on the cluster. Shipping it was slow: the cluster file system stalled for about two minutes, and the fast-forward finished on its own. |
 | 21 main trainings | 41769403 | `ad7ac86` | Submitted at 23:29 on 2026-12-14, `amperenodes`, limit 12 hours. |
 | First main training done | 41769403_2 | `ad7ac86` | P∞, M1, seed 202: completed on 2026-12-15 in 9.0 hours. |
-| Code item 2 | | this commit | `dparm/canaries.py`, `dparm/audit.py`, hooks in the trainer, `slurm/dparm_prepare_audit.slurm`, `slurm/dparm_audit.slurm`, `tests/test_dparm_audit.py`. 55 unit tests pass locally. Nothing launched. |
+| Code item 2 | | `b989c37` | `dparm/canaries.py`, `dparm/audit.py`, hooks in the trainer, `slurm/dparm_prepare_audit.slurm`, `slurm/dparm_audit.slurm`, `tests/test_dparm_audit.py`. 55 unit tests pass locally. |
+| Second checkout | | `b989c37` | `/data/user/jluo/PII_Extraction_dparm_audit`, for the audit only. Approved by the owner on 2026-12-15 ("可以，提交"), with the preparation job and four audit trainings. |
+| Audit preparation (CPU) | 41789263 | `b989c37` | Completed in 4.5 minutes on 2026-12-15. 55 unit tests passed in the cluster environment. Canaries and coins of seed 101 built; 48,201 allowed token ids (a reviewer had counted 48,202). |
+| Canary hashes tracked | | `afaf8b2` | `configs/canaries.json`, byte-identical to the file on the cluster. |
+| 4 audit trainings | 41789851 | `afaf8b2` | Submitted on 2026-12-15, `amperenodes`, limit 12 hours. Tasks: P∞, P1, P8, P1 with the planted bug. |
 
 ## Implementation audit: settings fixed before any audit training (2026-12-15)
 - **Known-answer test of the bound.** The code gives the values of design.md: 4.86 with 400 of
