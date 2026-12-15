@@ -1,0 +1,24 @@
+{
+  "study_id": "dp_arm_20261206",
+  "seeds": {
+    "101": {
+      "scope": "audit|r32|f12700",
+      "salt_fingerprint": "a2b5773ebeb2b94f",
+      "base_snapshot": {
+        "sha256": "591d9f0eb295eb9bc1715d9ed09fb0c220219eec8b059574db894aed734e0056",
+        "pinned": true
+      },
+      "schedule_sha256": "68da20e3bbf74ee08f7da7d30fd103aa8f9273887b4f55073bf5c436698ceb6f",
+      "steps": 9375,
+      "q": 0.0064,
+      "n_allowed_tokens": 48201,
+      "n_gradient": 5000,
+      "n_input": 1000,
+      "docs_per_canary": 20,
+      "prefix_tokens": 8,
+      "sequence_tokens": 56,
+      "canaries_sha256": "28ab9eb43b26d43142bc45e3d252cb35412fc47f99bd3375506945bc25d62e4c",
+      "coins_sha256": "ac3f83342bfc0f0a763175d1243ad18ff6d5e589f589bbc3c9303654978c1180"
+    }
+  }
+}
