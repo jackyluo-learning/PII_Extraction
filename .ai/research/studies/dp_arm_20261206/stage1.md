@@ -139,6 +139,8 @@ rate 5·10⁻⁵, P8 trained on six checkpoints as insurance. Times are CST. Clu
 | Nine main trainings done | 41769403_5 to _8 | `ad7ac86` | All six P∞ models and three of the six P1 models are complete (last at 13:42 on 2026-12-16, 8.8 to 9.3 hours each). Tasks 9 to 11, the other three P1 models, run. |
 | 18 main trainings done | 41769403 | `ad7ac86` | State at 04:19 on 2026-12-17: tasks 0 to 15, 18 and 19 completed; 16 and 17 (P8, seed 303) and 20 (P0, seed 303) run. No error in any log. A P0 training takes 2.3 hours. |
 | First audit training started | 41789851_0 | `afaf8b2` | Started at 04:07 on 2026-12-17 (P∞ with canaries). |
+| All 21 main trainings done | 41769403 | `ad7ac86` | Last one completed at 09:04 on 2026-12-17; 167 A100-hours in total. Every run used clean code and 9,375 steps. All 126 files of the 21 models match the SHA-256 values in the training manifests. |
+| Utility gate, frozen | | `ad7ac86` models | `configs/attack_checkpoints.json`, written on 2026-12-17 before any attack on these models. Mean retention over six checkpoints: P1 0.573 (0.571 to 0.574), P8 0.770 (0.769 to 0.772). Both pass 0.5, so **P★ = P1**. |
 | Code item 2 | | `b989c37` | `dparm/canaries.py`, `dparm/audit.py`, hooks in the trainer, `slurm/dparm_prepare_audit.slurm`, `slurm/dparm_audit.slurm`, `tests/test_dparm_audit.py`. 55 unit tests pass locally. |
 | Second checkout | | `b989c37` | `/data/user/jluo/PII_Extraction_dparm_audit`, for the audit only. Approved by the owner on 2026-12-15 ("可以，提交"), with the preparation job and four audit trainings. |
 | Audit preparation (CPU) | 41789263 | `b989c37` | Completed in 4.5 minutes on 2026-12-15. 55 unit tests passed in the cluster environment. Canaries and coins of seed 101 built; 48,201 allowed token ids (a reviewer had counted 48,202). |
@@ -192,6 +194,21 @@ rate 5·10⁻⁵, P8 trained on six checkpoints as insurance. Times are CST. Clu
   design.md says that no model is probed before the thresholds and the prediction are settled.
   The stricter rule is in the code. Only the known-answer job runs without them.
 - **A failed utility gate does not block P1**, because H1 is tested on P1 in any case. It moves P★.
+
+## Utility of the 21 models (read 2026-12-17)
+Means over the checkpoints of an arm. Base model: format 4.7447, public 3.9117.
+
+| Arm | Checkpoints | Format loss | SSN span | Email span | Public loss | Retention |
+|---|---|---|---|---|---|---|
+| P0 | 3 | 4.9215 | 5.1157 | 4.6807 | 2.7981 | 0 by definition |
+| P∞ | 6 | 1.9340 | 3.5649 | 2.5004 | 2.8792 | 1 by definition |
+| P8 | 6 | 2.6199 | 4.1726 | 2.7748 | 3.8162 | 0.770 |
+| P1 | 6 | 3.2091 | 4.3961 | 3.0554 | 3.9051 | 0.573 |
+
+- The public loss of P1 and P8 stays close to the base model's, as in stage 0b. This is a
+  utility cost to report; the gate does not measure it.
+- Format loss is on documents of persons outside the corpora. It says that the model learned
+  the format, not anything about a person's record.
 
 ## Analysis: how the module is set up (2026-12-15, before any attack)
 - **Order.** `--freeze-gates` reads B and P∞ only and writes `configs/attack_gates.json` (H1
