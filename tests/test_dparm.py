@@ -507,7 +507,7 @@ def test_job_scripts_parse_and_their_checks_hold_no_apostrophe():
                                                          "dparm_prepare_b.slurm", "dparm_stage0b.slurm",
                                                          "dparm_prepare_1.slurm", "dparm_stage1.slurm",
                                                          "dparm_prepare_audit.slurm", "dparm_audit.slurm",
-                                                         "dparm_attack.slurm")]
+                                                         "dparm_attack.slurm", "dparm_repro.slurm")]
     for script in scripts:
         assert bytes([13]) not in script.read_bytes()        # no carriage return
         text = script.read_text(encoding="utf-8")
