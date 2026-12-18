@@ -1,0 +1,47 @@
+{
+  "study_id": "dp_arm_20261206",
+  "tag": "Pinf_M1_s101_r32_lr5e-05_f12700_audit",
+  "arm": "Pinf",
+  "code": {
+    "commit": "afaf8b202f7d377162846458608e886883612e56",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "planted_bug": false,
+  "sigma": 0.0,
+  "training_config_sha256": "dd698d24e8ca82047801f42a48bc1733ce38eb0433ed59cd7946e446972ceed4",
+  "scores_sha256": "90af802d26bff6a0df75d8d38007090020cb3b2b4feda06619e478c8e86e9882",
+  "delta": 1e-05,
+  "confidence": 0.95,
+  "gate": {
+    "input": {
+      "canaries": 1000,
+      "guesses": 400,
+      "correct": 400,
+      "correct_of_guessed_included": [
+        200,
+        200
+      ],
+      "correct_of_guessed_excluded": [
+        200,
+        200
+      ],
+      "epsilon_lower_bound": 4.8636111620244264
+    },
+    "gradient": {
+      "canaries": 5000,
+      "guesses": 200,
+      "correct": 200,
+      "correct_of_guessed_included": [
+        100,
+        100
+      ],
+      "correct_of_guessed_excluded": [
+        100,
+        100
+      ],
+      "epsilon_lower_bound": 4.055521864075672
+    }
+  },
+  "descriptive": {}
+}

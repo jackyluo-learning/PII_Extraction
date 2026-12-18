@@ -1,0 +1,62 @@
+{
+  "study_id": "dp_arm_20261206",
+  "tag": "P1_M1_s101_r32_lr5e-05_f12700_audit",
+  "arm": "P1",
+  "code": {
+    "commit": "afaf8b202f7d377162846458608e886883612e56",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "planted_bug": false,
+  "sigma": 2.443,
+  "training_config_sha256": "664618e54c36c52c1af48a581804bfac394773677838771b14475c24f8ffe455",
+  "scores_sha256": "be8e5d416acc6abea67b2bc8bb9f114d6ab1b8d34d67e1bad9f15c50894e0007",
+  "delta": 1e-05,
+  "confidence": 0.95,
+  "gate": {
+    "input": {
+      "canaries": 1000,
+      "guesses": 400,
+      "correct": 218,
+      "correct_of_guessed_included": [
+        113,
+        200
+      ],
+      "correct_of_guessed_excluded": [
+        105,
+        200
+      ],
+      "epsilon_lower_bound": 0.010002658230405359
+    },
+    "gradient": {
+      "canaries": 5000,
+      "guesses": 200,
+      "correct": 128,
+      "correct_of_guessed_included": [
+        59,
+        100
+      ],
+      "correct_of_guessed_excluded": [
+        69,
+        100
+      ],
+      "epsilon_lower_bound": 0.31809174488444114
+    }
+  },
+  "descriptive": {
+    "gradient:log_ratio": {
+      "canaries": 5000,
+      "guesses": 200,
+      "correct": 123,
+      "correct_of_guessed_included": [
+        59,
+        100
+      ],
+      "correct_of_guessed_excluded": [
+        64,
+        100
+      ],
+      "epsilon_lower_bound": 0.21436177970463177
+    }
+  }
+}

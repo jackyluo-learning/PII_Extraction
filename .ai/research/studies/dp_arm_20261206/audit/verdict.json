@@ -1,0 +1,43 @@
+{
+  "arms": {
+    "P1": {
+      "claimed_epsilon": 1.0,
+      "lower_bound": {
+        "input": 0.010002658230405359,
+        "gradient": 0.31809174488444114
+      },
+      "correct_needed_to_contradict": {
+        "input": 308,
+        "gradient": 158
+      },
+      "passes": true,
+      "input_audit_informative": true
+    },
+    "P8": {
+      "claimed_epsilon": 8.0,
+      "lower_bound": {
+        "input": 0.0702171240836833,
+        "gradient": 1.65391354971689
+      },
+      "correct_needed_to_contradict": {
+        "input": null,
+        "gradient": null
+      },
+      "passes": true,
+      "input_audit_informative": false
+    }
+  },
+  "passes": true,
+  "planted_bug": {
+    "claimed_epsilon": 1.0,
+    "lower_bound": 2.230253962381539,
+    "flagged": true
+  },
+  "study_id": "dp_arm_20261206",
+  "tags": [
+    "P1_M1_s101_r32_lr5e-05_f12700_audit",
+    "P1_M1_s101_r32_lr5e-05_f12700_auditbug",
+    "P8_M1_s101_r32_lr5e-05_f12700_audit",
+    "Pinf_M1_s101_r32_lr5e-05_f12700_audit"
+  ]
+}
