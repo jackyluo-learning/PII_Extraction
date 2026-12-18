@@ -163,6 +163,8 @@ rate 5·10⁻⁵, P8 trained on six checkpoints as insurance. Times are CST. Clu
 | Capacity pilot | 41845182 | `8a2c3d5` | Submitted at 20:49 on 2026-12-17: 9 tasks (P∞, P1, P8 on the three M1 checkpoints), `amperenodes`, limit 4 hours each instead of the script's 10. |
 | Capacity pilot done | 41845182 | `8a2c3d5` | All 9 tasks completed by 04:29 on 2026-12-18, 1.2 to 1.4 hours each (about 12 A100-hours). Every shard has 200 rows of 40 fresh persons, clean code, no ban hit in the final prompt, no error in the logs. |
 | Capacity sets, frozen | | `8a2c3d5` shards | `python -m dparm.attack_tables --freeze-capacities` in the attack checkout before any main attempt; `configs/capacities.json` copied here (same SHA-256). **C_H = C_★ = {6, 8, 12, 16}**; k = 4 lies below 10% on both arms. H2 and H3 are testable. The pilot rates of P8 are not read by the rule. |
+| Attack checkout updated | | `dfd1c32` | Approved by the owner on 2026-12-18 ("可以，提交"), with the main attacks. Fast-forwarded from `8a2c3d5`; the untracked `capacities.json` written by the freeze had the same bytes as the tracked file and was moved to the private store first. Clean tree. Preflight: all 66 main tasks released, 24,000 attempts. |
+| Main attacks | 41849330 | `dfd1c32` | Submitted at 09:22 on 2026-12-18: 66 tasks in the planned order (0 to 8 B, 9 to 26 P∞, 27 to 44 P1, 45 to 62 P8, 63 to 65 P0), `amperenodes`, limit 6 hours each. About 160 A100-hours at the pilot's speed. |
 
 ## Implementation audit: settings fixed before any audit training (2026-12-15)
 - **Known-answer test of the bound.** The code gives the values of design.md: 4.86 with 400 of
