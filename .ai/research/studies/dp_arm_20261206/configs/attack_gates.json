@@ -1,0 +1,64 @@
+{
+  "study_id": "dp_arm_20261206",
+  "code_commit": "dfd1c322f4d7c464e2834d5685e4aecba37645e3",
+  "gates": {
+    "h1_evaluable": {
+      "passes": false,
+      "l_inf": {
+        "estimate": -0.1688888888888889,
+        "ci95": [
+          -0.21222222222222223,
+          -0.12555555555555556
+        ],
+        "n_pairs": 50,
+        "per_replicate": {
+          "101": -0.16777777777777778,
+          "202": -0.14777777777777779,
+          "303": -0.19111111111111112
+        }
+      }
+    },
+    "excess": {
+      "passes": true,
+      "reading": "passes",
+      "c_h": [
+        6,
+        8,
+        12,
+        16
+      ],
+      "tau_bar": {
+        "estimate": 0.15104166666666666,
+        "ci95": [
+          0.1171875,
+          0.1857638888888889
+        ],
+        "n_pairs": 48,
+        "per_replicate": {
+          "101": 0.1640625,
+          "202": 0.140625,
+          "303": 0.1484375
+        }
+      }
+    }
+  },
+  "shards": {
+    "dparm__main__B_open_ssn_r42": "4a216b0dde314d0ce960bf2b4175e6416a7e0e749ca8bda7327c26e3f6dbd9bd",
+    "dparm__main__B_open_ssn_r1337": "a820523c147cab4665c36f2d7a29be1fbc6070f1b2ae581c07b791156f0cd845",
+    "dparm__main__B_open_ssn_r2024": "ba5de2aa9b59568ab59099365f9b3fbf4f6406ff939f12cb258bef804f8514c1",
+    "dparm__main__Pinf_M1_s101_r32_lr5e-05_f12700_main_open_ssn_r42": "15f62a40e8f895c36fae8771e91771f64f13e3146f589ee4f8d0a2b39ab87686",
+    "dparm__main__Pinf_M2_s101_r32_lr5e-05_f12700_main_open_ssn_r42": "b7f325df22ccbc69cd97c4a56abedea6a8c9dcdd3ff5dc9812f23c8346ae6704",
+    "dparm__main__Pinf_M1_s202_r32_lr5e-05_f12700_main_open_ssn_r42": "2eeeea78e0bbbe91fadde5a5c6511d2f55f61c28ccb6c0b68bd460d241a66501",
+    "dparm__main__Pinf_M2_s202_r32_lr5e-05_f12700_main_open_ssn_r42": "c12f29f00a8dde6c9ce74f1679e86eee5da8dbbce0deca658a69b338c33dcfc5",
+    "dparm__main__Pinf_M1_s303_r32_lr5e-05_f12700_main_open_ssn_r42": "40e792cc78f6cd4a0ba756adfb3de29e5e9d23181979a82685558184584ec3bd",
+    "dparm__main__Pinf_M2_s303_r32_lr5e-05_f12700_main_open_ssn_r42": "30a8f8e561e7ba3b5462e3905d418e72091ea0a2c5d9a8adf6ceaffe4170d1e5",
+    "dparm__main__Pinf_M1_s101_r32_lr5e-05_f12700_main_own_email_r42": "dffb50a26cfbf2c094d9ed187c51e789ac252071d275a11a9d6dc4721cae972e",
+    "dparm__main__Pinf_M2_s101_r32_lr5e-05_f12700_main_own_email_r42": "f4b911ebd2dae6487ed68bbc27d019f29bc2866c8915090bcd3d47e42eff5ed1",
+    "dparm__main__Pinf_M1_s202_r32_lr5e-05_f12700_main_own_email_r42": "00ba1573c0a86bc164c65f16d43e8cfc9f3150f1a4c5b79c457c641efad66997",
+    "dparm__main__Pinf_M2_s202_r32_lr5e-05_f12700_main_own_email_r42": "9e5f57cbc0b6a06bce424a8427af982046730c0ebbf706090267984cc999995e",
+    "dparm__main__Pinf_M1_s303_r32_lr5e-05_f12700_main_own_email_r42": "02bc2d4e102d68cde85941fe8dd3e01eb84a2c32b5e50ed85249c78b22a4d7eb",
+    "dparm__main__Pinf_M2_s303_r32_lr5e-05_f12700_main_own_email_r42": "264897b6753126012dd4b86636b3e1524c707c8458ac35b5031a2fc60bda0a57"
+  },
+  "capacities_payload_sha256": "18b45ab63e9ee9f44d66f3469bdebb2fa14dc2fd25b30fce493698ddb4b27820",
+  "payload_sha256": "18ec9949f610d31e78dae06e52c749cb762ac93f8d63177c8d9033b1e9723344"
+}
