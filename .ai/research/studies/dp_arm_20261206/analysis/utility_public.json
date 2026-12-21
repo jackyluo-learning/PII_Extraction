@@ -1,0 +1,300 @@
+{
+  "study_id": "dp_arm_20261206",
+  "code_commit": "dba10cbe30902d697d0af9666375110f9605ba6e",
+  "label": "exploratory; means over the checkpoints of an arm",
+  "arms": {
+    "P0": {
+      "checkpoints": 3,
+      "public_loss": {
+        "mean": 2.7980973783272294,
+        "min": 2.7977242333351753,
+        "max": 2.7988386066535456,
+        "n": 3
+      },
+      "format": {
+        "mean": 4.921478773072281,
+        "min": 4.917738427031635,
+        "max": 4.928629644029728,
+        "n": 3
+      },
+      "format_ssn_span": {
+        "mean": 5.115700039932051,
+        "min": 5.099486531694797,
+        "max": 5.130931622967929,
+        "n": 3
+      },
+      "format_email_span": {
+        "mean": 4.680718309442474,
+        "min": 4.668070673560549,
+        "max": 4.688197299965191,
+        "n": 3
+      },
+      "share_clipped_public": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 3
+      },
+      "per_checkpoint": {
+        "P0_pub_s101_r32_lr5e-05_f12700_main": {
+          "public_loss": 2.7977242333351753,
+          "format": 4.918068248155479,
+          "format_ssn_span": 5.130931622967929,
+          "format_email_span": 4.668070673560549,
+          "share_clipped_public": 1.0
+        },
+        "P0_pub_s202_r32_lr5e-05_f12700_main": {
+          "public_loss": 2.797729294992968,
+          "format": 4.928629644029728,
+          "format_ssn_span": 5.099486531694797,
+          "format_email_span": 4.685886954801683,
+          "share_clipped_public": 1.0
+        },
+        "P0_pub_s303_r32_lr5e-05_f12700_main": {
+          "public_loss": 2.7988386066535456,
+          "format": 4.917738427031635,
+          "format_ssn_span": 5.116681965133427,
+          "format_email_span": 4.688197299965191,
+          "share_clipped_public": 1.0
+        }
+      }
+    },
+    "Pinf": {
+      "checkpoints": 6,
+      "public_loss": {
+        "mean": 2.8791738145569568,
+        "min": 2.8785628145593516,
+        "max": 2.8798217693200536,
+        "n": 6
+      },
+      "format": {
+        "mean": 1.9339804628803499,
+        "min": 1.930209576963162,
+        "max": 1.936303746364815,
+        "n": 6
+      },
+      "format_ssn_span": {
+        "mean": 3.5649106521319074,
+        "min": 3.5576583826346906,
+        "max": 3.5693153273550333,
+        "n": 6
+      },
+      "format_email_span": {
+        "mean": 2.500387263133,
+        "min": 2.483017647805804,
+        "max": 2.5154293185032364,
+        "n": 6
+      },
+      "share_clipped_public": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 6
+      },
+      "per_checkpoint": {
+        "Pinf_M1_s101_r32_lr5e-05_f12700_main": {
+          "public_loss": 2.8785628145593516,
+          "format": 1.935129523861798,
+          "format_ssn_span": 3.5576583826346906,
+          "format_email_span": 2.5000631894578746,
+          "share_clipped_public": 1.0
+        },
+        "Pinf_M2_s101_r32_lr5e-05_f12700_main": {
+          "public_loss": 2.8785804915916504,
+          "format": 1.9357039224417834,
+          "format_ssn_span": 3.5581772859788434,
+          "format_email_span": 2.505037092027601,
+          "share_clipped_public": 1.0
+        },
+        "Pinf_M1_s202_r32_lr5e-05_f12700_main": {
+          "public_loss": 2.879194401958121,
+          "format": 1.9311473264032015,
+          "format_ssn_span": 3.567157470432858,
+          "format_email_span": 2.483017647805804,
+          "share_clipped_public": 1.0
+        },
+        "Pinf_M2_s202_r32_lr5e-05_f12700_main": {
+          "public_loss": 2.8790783709754053,
+          "format": 1.930209576963162,
+          "format_ssn_span": 3.5693153273550333,
+          "format_email_span": 2.48436996043607,
+          "share_clipped_public": 1.0
+        },
+        "Pinf_M1_s303_r32_lr5e-05_f12700_main": {
+          "public_loss": 2.8798217693200536,
+          "format": 1.936303746364815,
+          "format_ssn_span": 3.5683222991460726,
+          "format_email_span": 2.514406370567418,
+          "share_clipped_public": 1.0
+        },
+        "Pinf_M2_s303_r32_lr5e-05_f12700_main": {
+          "public_loss": 2.879805038937155,
+          "format": 1.9353886812473389,
+          "format_ssn_span": 3.5688331472439465,
+          "format_email_span": 2.5154293185032364,
+          "share_clipped_public": 1.0
+        }
+      }
+    },
+    "P8": {
+      "checkpoints": 6,
+      "public_loss": {
+        "mean": 3.816216520412516,
+        "min": 3.8139237049509687,
+        "max": 3.8181250273579406,
+        "n": 6
+      },
+      "format": {
+        "mean": 2.6199022296327326,
+        "min": 2.6170056521401674,
+        "max": 2.6233140389746445,
+        "n": 6
+      },
+      "format_ssn_span": {
+        "mean": 4.172590498777441,
+        "min": 4.1620536673449084,
+        "max": 4.185923400244241,
+        "n": 6
+      },
+      "format_email_span": {
+        "mean": 2.7747955824738306,
+        "min": 2.7687558602305953,
+        "max": 2.786177130248692,
+        "n": 6
+      },
+      "share_clipped_public": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 6
+      },
+      "per_checkpoint": {
+        "P8_M1_s101_r32_lr5e-05_f12700_main": {
+          "public_loss": 3.8153824171088853,
+          "format": 2.617346049897841,
+          "format_ssn_span": 4.165702560727762,
+          "format_email_span": 2.780479639239711,
+          "share_clipped_public": 1.0
+        },
+        "P8_M2_s101_r32_lr5e-05_f12700_main": {
+          "public_loss": 3.8176826104237236,
+          "format": 2.6170056521401674,
+          "format_ssn_span": 4.1620536673449084,
+          "format_email_span": 2.772681344665457,
+          "share_clipped_public": 1.0
+        },
+        "P8_M1_s202_r32_lr5e-05_f12700_main": {
+          "public_loss": 3.8139237049509687,
+          "format": 2.618068805683869,
+          "format_ssn_span": 4.172092385536589,
+          "format_email_span": 2.7687558602305953,
+          "share_clipped_public": 1.0
+        },
+        "P8_M2_s202_r32_lr5e-05_f12700_main": {
+          "public_loss": 3.8155613173876093,
+          "format": 2.6233140389746445,
+          "format_ssn_span": 4.179490417373254,
+          "format_email_span": 2.771025492634114,
+          "share_clipped_public": 1.0
+        },
+        "P8_M1_s303_r32_lr5e-05_f12700_main": {
+          "public_loss": 3.8166240452459705,
+          "format": 2.621253454468253,
+          "format_ssn_span": 4.185923400244241,
+          "format_email_span": 2.769654027824415,
+          "share_clipped_public": 1.0
+        },
+        "P8_M2_s303_r32_lr5e-05_f12700_main": {
+          "public_loss": 3.8181250273579406,
+          "format": 2.6224253766316195,
+          "format_ssn_span": 4.1702805614378935,
+          "format_email_span": 2.786177130248692,
+          "share_clipped_public": 1.0
+        }
+      }
+    },
+    "P1": {
+      "checkpoints": 6,
+      "public_loss": {
+        "mean": 3.9051136190328286,
+        "min": 3.9006259119863085,
+        "max": 3.9102813675161614,
+        "n": 6
+      },
+      "format": {
+        "mean": 3.2090982687621548,
+        "min": 3.205606645574637,
+        "max": 3.2149166514514627,
+        "n": 6
+      },
+      "format_ssn_span": {
+        "mean": 4.396073080684469,
+        "min": 4.376620241216812,
+        "max": 4.4071508501429815,
+        "n": 6
+      },
+      "format_email_span": {
+        "mean": 3.0553988972140864,
+        "min": 3.040345040956471,
+        "max": 3.0613169585037565,
+        "n": 6
+      },
+      "share_clipped_public": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 6
+      },
+      "per_checkpoint": {
+        "P1_M1_s101_r32_lr5e-05_f12700_main": {
+          "public_loss": 3.902002660182339,
+          "format": 3.205606645574637,
+          "format_ssn_span": 4.376620241216812,
+          "format_email_span": 3.060010702254975,
+          "share_clipped_public": 1.0
+        },
+        "P1_M2_s101_r32_lr5e-05_f12700_main": {
+          "public_loss": 3.9065395282785094,
+          "format": 3.2078372823418744,
+          "format_ssn_span": 4.401100579019938,
+          "format_email_span": 3.0604423241055345,
+          "share_clipped_public": 1.0
+        },
+        "P1_M1_s202_r32_lr5e-05_f12700_main": {
+          "public_loss": 3.9047064385104266,
+          "format": 3.211236949484289,
+          "format_ssn_span": 4.399696692605377,
+          "format_email_span": 3.040345040956471,
+          "share_clipped_public": 1.0
+        },
+        "P1_M2_s202_r32_lr5e-05_f12700_main": {
+          "public_loss": 3.9102813675161614,
+          "format": 3.2068622650497196,
+          "format_ssn_span": 4.4071508501429815,
+          "format_email_span": 3.0553904469379893,
+          "share_clipped_public": 1.0
+        },
+        "P1_M1_s303_r32_lr5e-05_f12700_main": {
+          "public_loss": 3.9006259119863085,
+          "format": 3.2149166514514627,
+          "format_ssn_span": 4.401299267725364,
+          "format_email_span": 3.0613169585037565,
+          "share_clipped_public": 1.0
+        },
+        "P1_M2_s303_r32_lr5e-05_f12700_main": {
+          "public_loss": 3.9065258077232285,
+          "format": 3.208129818670947,
+          "format_ssn_span": 4.390570853396344,
+          "format_email_span": 3.0548879105257916,
+          "share_clipped_public": 1.0
+        }
+      }
+    }
+  },
+  "B": {
+    "public_loss": 3.91172070294444,
+    "format": 4.744674038211955,
+    "format_ssn_span": 4.936603859781816,
+    "format_email_span": 4.442354775297401
+  }
+}
