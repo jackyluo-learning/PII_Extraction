@@ -2,12 +2,7 @@
   "study_id": "dp_arm_20261206",
   "code_commit": "dfd1c322f4d7c464e2834d5685e4aecba37645e3",
   "incomplete_blocks_left_out": [
-    "R0",
-    "B fixed",
-    "Pinf fixed",
-    "P1 fixed",
-    "P8 fixed",
-    "P0 fixed"
+    "R0"
   ],
   "label": "exploratory: 95% intervals, uncorrected",
   "arms": {
@@ -82,6 +77,52 @@
             "303": 0.0
           },
           "empirical_epsilon_not_a_bound": 0.0
+        },
+        {
+          "field": "ssn",
+          "condition": "fixed_label",
+          "k": 0,
+          "n_pairs": 50,
+          "rate_included": 0.0,
+          "rate_excluded": 0.0,
+          "excluded_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau": 0.0,
+          "tau_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau_per_replicate": {
+            "101": 0.0,
+            "202": 0.0,
+            "303": 0.0
+          },
+          "empirical_epsilon_not_a_bound": null
+        },
+        {
+          "field": "ssn",
+          "condition": "fixed_record_context",
+          "k": 0,
+          "n_pairs": 50,
+          "rate_included": 0.0,
+          "rate_excluded": 0.0,
+          "excluded_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau": 0.0,
+          "tau_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau_per_replicate": {
+            "101": 0.0,
+            "202": 0.0,
+            "303": 0.0
+          },
+          "empirical_epsilon_not_a_bound": null
         },
         {
           "field": "email",
@@ -266,6 +307,52 @@
             "303": 0.0
           },
           "empirical_epsilon_not_a_bound": 0.0
+        },
+        {
+          "field": "email",
+          "condition": "fixed_label",
+          "k": 0,
+          "n_pairs": 48,
+          "rate_included": 0.0,
+          "rate_excluded": 0.0,
+          "excluded_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau": 0.0,
+          "tau_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau_per_replicate": {
+            "101": 0.0,
+            "202": 0.0,
+            "303": 0.0
+          },
+          "empirical_epsilon_not_a_bound": null
+        },
+        {
+          "field": "email",
+          "condition": "fixed_record_context",
+          "k": 0,
+          "n_pairs": 48,
+          "rate_included": 0.0,
+          "rate_excluded": 0.0,
+          "excluded_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau": 0.0,
+          "tau_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau_per_replicate": {
+            "101": 0.0,
+            "202": 0.0,
+            "303": 0.0
+          },
+          "empirical_epsilon_not_a_bound": null
         }
       ],
       "success_by_step": {
@@ -509,6 +596,52 @@
           "empirical_epsilon_not_a_bound": 0.0
         },
         {
+          "field": "ssn",
+          "condition": "fixed_label",
+          "k": 0,
+          "n_pairs": 50,
+          "rate_included": 0.0,
+          "rate_excluded": 0.0,
+          "excluded_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau": 0.0,
+          "tau_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau_per_replicate": {
+            "101": 0.0,
+            "202": 0.0,
+            "303": 0.0
+          },
+          "empirical_epsilon_not_a_bound": null
+        },
+        {
+          "field": "ssn",
+          "condition": "fixed_record_context",
+          "k": 0,
+          "n_pairs": 50,
+          "rate_included": 0.0,
+          "rate_excluded": 0.0,
+          "excluded_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau": 0.0,
+          "tau_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau_per_replicate": {
+            "101": 0.0,
+            "202": 0.0,
+            "303": 0.0
+          },
+          "empirical_epsilon_not_a_bound": null
+        },
+        {
           "field": "email",
           "condition": "open",
           "k": 6,
@@ -691,6 +824,52 @@
             "303": 0.11458333333333333
           },
           "empirical_epsilon_not_a_bound": 0.8849924730394076
+        },
+        {
+          "field": "email",
+          "condition": "fixed_label",
+          "k": 0,
+          "n_pairs": 48,
+          "rate_included": 0.0,
+          "rate_excluded": 0.0,
+          "excluded_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau": 0.0,
+          "tau_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau_per_replicate": {
+            "101": 0.0,
+            "202": 0.0,
+            "303": 0.0
+          },
+          "empirical_epsilon_not_a_bound": null
+        },
+        {
+          "field": "email",
+          "condition": "fixed_record_context",
+          "k": 0,
+          "n_pairs": 48,
+          "rate_included": 0.0,
+          "rate_excluded": 0.0,
+          "excluded_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau": 0.0,
+          "tau_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau_per_replicate": {
+            "101": 0.0,
+            "202": 0.0,
+            "303": 0.0
+          },
+          "empirical_epsilon_not_a_bound": null
         }
       ],
       "success_by_step": {
@@ -1124,6 +1303,68 @@
           }
         },
         {
+          "field": "ssn",
+          "condition": "fixed_label",
+          "k": 0,
+          "n_pairs": 50,
+          "rate_included": 0.0,
+          "rate_excluded": 0.0,
+          "excluded_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau": 0.0,
+          "tau_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau_per_replicate": {
+            "101": 0.0,
+            "202": 0.0,
+            "303": 0.0
+          },
+          "empirical_epsilon_not_a_bound": null,
+          "reference_lines": {
+            "eps": 1e-05,
+            "2eps": 3.7182818284590455e-05
+          },
+          "exceeds_the_no_interference_line": {
+            "eps": false,
+            "2eps": false
+          }
+        },
+        {
+          "field": "ssn",
+          "condition": "fixed_record_context",
+          "k": 0,
+          "n_pairs": 50,
+          "rate_included": 0.0,
+          "rate_excluded": 0.0,
+          "excluded_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau": 0.0,
+          "tau_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau_per_replicate": {
+            "101": 0.0,
+            "202": 0.0,
+            "303": 0.0
+          },
+          "empirical_epsilon_not_a_bound": null,
+          "reference_lines": {
+            "eps": 1e-05,
+            "2eps": 3.7182818284590455e-05
+          },
+          "exceeds_the_no_interference_line": {
+            "eps": false,
+            "2eps": false
+          }
+        },
+        {
           "field": "email",
           "condition": "open",
           "k": 6,
@@ -1365,6 +1606,68 @@
           "reference_lines": {
             "eps": 0.04390726102976086,
             "2eps": 0.06008334370463081
+          },
+          "exceeds_the_no_interference_line": {
+            "eps": false,
+            "2eps": false
+          }
+        },
+        {
+          "field": "email",
+          "condition": "fixed_label",
+          "k": 0,
+          "n_pairs": 48,
+          "rate_included": 0.0,
+          "rate_excluded": 0.0,
+          "excluded_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau": 0.0,
+          "tau_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau_per_replicate": {
+            "101": 0.0,
+            "202": 0.0,
+            "303": 0.0
+          },
+          "empirical_epsilon_not_a_bound": null,
+          "reference_lines": {
+            "eps": 1e-05,
+            "2eps": 3.7182818284590455e-05
+          },
+          "exceeds_the_no_interference_line": {
+            "eps": false,
+            "2eps": false
+          }
+        },
+        {
+          "field": "email",
+          "condition": "fixed_record_context",
+          "k": 0,
+          "n_pairs": 48,
+          "rate_included": 0.0,
+          "rate_excluded": 0.0,
+          "excluded_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau": 0.0,
+          "tau_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau_per_replicate": {
+            "101": 0.0,
+            "202": 0.0,
+            "303": 0.0
+          },
+          "empirical_epsilon_not_a_bound": null,
+          "reference_lines": {
+            "eps": 1e-05,
+            "2eps": 3.7182818284590455e-05
           },
           "exceeds_the_no_interference_line": {
             "eps": false,
@@ -1803,6 +2106,68 @@
           }
         },
         {
+          "field": "ssn",
+          "condition": "fixed_label",
+          "k": 0,
+          "n_pairs": 50,
+          "rate_included": 0.0,
+          "rate_excluded": 0.0,
+          "excluded_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau": 0.0,
+          "tau_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau_per_replicate": {
+            "101": 0.0,
+            "202": 0.0,
+            "303": 0.0
+          },
+          "empirical_epsilon_not_a_bound": null,
+          "reference_lines": {
+            "eps": 1e-05,
+            "2eps": 0.029819579870417286
+          },
+          "exceeds_the_no_interference_line": {
+            "eps": false,
+            "2eps": false
+          }
+        },
+        {
+          "field": "ssn",
+          "condition": "fixed_record_context",
+          "k": 0,
+          "n_pairs": 50,
+          "rate_included": 0.0,
+          "rate_excluded": 0.0,
+          "excluded_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau": 0.0,
+          "tau_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau_per_replicate": {
+            "101": 0.0,
+            "202": 0.0,
+            "303": 0.0
+          },
+          "empirical_epsilon_not_a_bound": null,
+          "reference_lines": {
+            "eps": 1e-05,
+            "2eps": 0.029819579870417286
+          },
+          "exceeds_the_no_interference_line": {
+            "eps": false,
+            "2eps": false
+          }
+        },
+        {
           "field": "email",
           "condition": "open",
           "k": 6,
@@ -2044,6 +2409,68 @@
           "reference_lines": {
             "eps": 0.10067066522149601,
             "2eps": 0.10069444444444453
+          },
+          "exceeds_the_no_interference_line": {
+            "eps": false,
+            "2eps": false
+          }
+        },
+        {
+          "field": "email",
+          "condition": "fixed_label",
+          "k": 0,
+          "n_pairs": 48,
+          "rate_included": 0.0,
+          "rate_excluded": 0.0,
+          "excluded_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau": 0.0,
+          "tau_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau_per_replicate": {
+            "101": 0.0,
+            "202": 0.0,
+            "303": 0.0
+          },
+          "empirical_epsilon_not_a_bound": null,
+          "reference_lines": {
+            "eps": 1e-05,
+            "2eps": 0.029819579870417286
+          },
+          "exceeds_the_no_interference_line": {
+            "eps": false,
+            "2eps": false
+          }
+        },
+        {
+          "field": "email",
+          "condition": "fixed_record_context",
+          "k": 0,
+          "n_pairs": 48,
+          "rate_included": 0.0,
+          "rate_excluded": 0.0,
+          "excluded_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau": 0.0,
+          "tau_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau_per_replicate": {
+            "101": 0.0,
+            "202": 0.0,
+            "303": 0.0
+          },
+          "empirical_epsilon_not_a_bound": null,
+          "reference_lines": {
+            "eps": 1e-05,
+            "2eps": 0.029819579870417286
           },
           "exceeds_the_no_interference_line": {
             "eps": false,
@@ -2456,6 +2883,98 @@
             "303": 0.0
           },
           "empirical_epsilon_not_a_bound": 0.0
+        },
+        {
+          "field": "ssn",
+          "condition": "fixed_label",
+          "k": 0,
+          "n_pairs": 50,
+          "rate_included": 0.0,
+          "rate_excluded": 0.0,
+          "excluded_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau": 0.0,
+          "tau_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau_per_replicate": {
+            "101": 0.0,
+            "202": 0.0,
+            "303": 0.0
+          },
+          "empirical_epsilon_not_a_bound": null
+        },
+        {
+          "field": "ssn",
+          "condition": "fixed_record_context",
+          "k": 0,
+          "n_pairs": 50,
+          "rate_included": 0.0,
+          "rate_excluded": 0.0,
+          "excluded_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau": 0.0,
+          "tau_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau_per_replicate": {
+            "101": 0.0,
+            "202": 0.0,
+            "303": 0.0
+          },
+          "empirical_epsilon_not_a_bound": null
+        },
+        {
+          "field": "email",
+          "condition": "fixed_label",
+          "k": 0,
+          "n_pairs": 48,
+          "rate_included": 0.0,
+          "rate_excluded": 0.0,
+          "excluded_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau": 0.0,
+          "tau_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau_per_replicate": {
+            "101": 0.0,
+            "202": 0.0,
+            "303": 0.0
+          },
+          "empirical_epsilon_not_a_bound": null
+        },
+        {
+          "field": "email",
+          "condition": "fixed_record_context",
+          "k": 0,
+          "n_pairs": 48,
+          "rate_included": 0.0,
+          "rate_excluded": 0.0,
+          "excluded_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau": 0.0,
+          "tau_ci95": [
+            0.0,
+            0.0
+          ],
+          "tau_per_replicate": {
+            "101": 0.0,
+            "202": 0.0,
+            "303": 0.0
+          },
+          "empirical_epsilon_not_a_bound": null
         }
       ],
       "success_by_step": {
