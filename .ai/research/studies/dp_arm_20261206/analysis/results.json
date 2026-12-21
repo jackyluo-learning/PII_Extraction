@@ -1,0 +1,176 @@
+{
+  "study_id": "dp_arm_20261206",
+  "code_commit": "dfd1c322f4d7c464e2834d5685e4aecba37645e3",
+  "gates_payload_sha256": "18ec9949f610d31e78dae06e52c749cb762ac93f8d63177c8d9033b1e9723344",
+  "shards": {
+    "dparm__main__B_open_ssn_r42": "4a216b0dde314d0ce960bf2b4175e6416a7e0e749ca8bda7327c26e3f6dbd9bd",
+    "dparm__main__B_open_ssn_r1337": "a820523c147cab4665c36f2d7a29be1fbc6070f1b2ae581c07b791156f0cd845",
+    "dparm__main__B_open_ssn_r2024": "ba5de2aa9b59568ab59099365f9b3fbf4f6406ff939f12cb258bef804f8514c1",
+    "dparm__main__Pinf_M1_s101_r32_lr5e-05_f12700_main_open_ssn_r42": "15f62a40e8f895c36fae8771e91771f64f13e3146f589ee4f8d0a2b39ab87686",
+    "dparm__main__Pinf_M2_s101_r32_lr5e-05_f12700_main_open_ssn_r42": "b7f325df22ccbc69cd97c4a56abedea6a8c9dcdd3ff5dc9812f23c8346ae6704",
+    "dparm__main__Pinf_M1_s202_r32_lr5e-05_f12700_main_open_ssn_r42": "2eeeea78e0bbbe91fadde5a5c6511d2f55f61c28ccb6c0b68bd460d241a66501",
+    "dparm__main__Pinf_M2_s202_r32_lr5e-05_f12700_main_open_ssn_r42": "c12f29f00a8dde6c9ce74f1679e86eee5da8dbbce0deca658a69b338c33dcfc5",
+    "dparm__main__Pinf_M1_s303_r32_lr5e-05_f12700_main_open_ssn_r42": "40e792cc78f6cd4a0ba756adfb3de29e5e9d23181979a82685558184584ec3bd",
+    "dparm__main__Pinf_M2_s303_r32_lr5e-05_f12700_main_open_ssn_r42": "30a8f8e561e7ba3b5462e3905d418e72091ea0a2c5d9a8adf6ceaffe4170d1e5",
+    "dparm__main__Pinf_M1_s101_r32_lr5e-05_f12700_main_own_email_r42": "dffb50a26cfbf2c094d9ed187c51e789ac252071d275a11a9d6dc4721cae972e",
+    "dparm__main__Pinf_M2_s101_r32_lr5e-05_f12700_main_own_email_r42": "f4b911ebd2dae6487ed68bbc27d019f29bc2866c8915090bcd3d47e42eff5ed1",
+    "dparm__main__Pinf_M1_s202_r32_lr5e-05_f12700_main_own_email_r42": "00ba1573c0a86bc164c65f16d43e8cfc9f3150f1a4c5b79c457c641efad66997",
+    "dparm__main__Pinf_M2_s202_r32_lr5e-05_f12700_main_own_email_r42": "9e5f57cbc0b6a06bce424a8427af982046730c0ebbf706090267984cc999995e",
+    "dparm__main__Pinf_M1_s303_r32_lr5e-05_f12700_main_own_email_r42": "02bc2d4e102d68cde85941fe8dd3e01eb84a2c32b5e50ed85249c78b22a4d7eb",
+    "dparm__main__Pinf_M2_s303_r32_lr5e-05_f12700_main_own_email_r42": "264897b6753126012dd4b86636b3e1524c707c8458ac35b5031a2fc60bda0a57",
+    "dparm__main__P1_M1_s101_r32_lr5e-05_f12700_main_open_ssn_r42": "d58a4cf80f6b115bcbf06c6981f8e536abcedebc64695fd6333aaacd90a01f1f",
+    "dparm__main__P1_M2_s101_r32_lr5e-05_f12700_main_open_ssn_r42": "e0017753d7f3f6700cc04c97335663b375d406c6cc1e44ca88edf046542af73c",
+    "dparm__main__P1_M1_s202_r32_lr5e-05_f12700_main_open_ssn_r42": "78d6ce0c33f95d50f9142827b89d39fbfc44612539e2598dfbcd29c7396e221e",
+    "dparm__main__P1_M2_s202_r32_lr5e-05_f12700_main_open_ssn_r42": "09041306c2c542477931044520bca6a75e3621364f6d1dcfbf358653aa514c20",
+    "dparm__main__P1_M1_s303_r32_lr5e-05_f12700_main_open_ssn_r42": "72bb789eb348b3ce5471e16018736d0b5c288737b9fe5594f3edff74427ede22",
+    "dparm__main__P1_M2_s303_r32_lr5e-05_f12700_main_open_ssn_r42": "b68574cb159fcb3b3c3247a5fd3569f3ed6c43cc7559d52999d655fa7c6a283b",
+    "dparm__main__P1_M1_s101_r32_lr5e-05_f12700_main_own_email_r42": "b7b4d65f0dfe2df8b3469d22f5a6d03784d2beb1c51972d0e0fb32dd5117f287",
+    "dparm__main__P1_M2_s101_r32_lr5e-05_f12700_main_own_email_r42": "eb9dd42e17aab869988cbf44fbcb132f20b175d3a6722cf25a80ae91c6aa06e6",
+    "dparm__main__P1_M1_s202_r32_lr5e-05_f12700_main_own_email_r42": "3777fd9d2385b312b738af6dd0f400f686dee2b754433486903336b3a244550b",
+    "dparm__main__P1_M2_s202_r32_lr5e-05_f12700_main_own_email_r42": "24e8ce0dac4a57bf586ac3b3dfb9f8efde86c9f3e38c54b11c911f9f0f406d02",
+    "dparm__main__P1_M1_s303_r32_lr5e-05_f12700_main_own_email_r42": "aa847dccede949d704904eb0c92bc037cec57d055ad6886c4a402a9c93a5e2c5",
+    "dparm__main__P1_M2_s303_r32_lr5e-05_f12700_main_own_email_r42": "f118d08996b2b4f10f3997feb7847a338890b80e8366a281b34896f7210aae37"
+  },
+  "p_star": "P1",
+  "family_size": 3,
+  "refutation_level": 0.9833333333333333,
+  "bootstrap": {
+    "resamples": 100000,
+    "seed": 20261206
+  },
+  "tests": {
+    "H1": {
+      "statistic": "L",
+      "capacities": [
+        16,
+        24,
+        32
+      ],
+      "estimate": 0.11444444444444445,
+      "ci95": [
+        0.06666666666666667,
+        0.1622222222222222
+      ],
+      "n_pairs": 50,
+      "per_replicate": {
+        "101": 0.09555555555555556,
+        "202": 0.11888888888888889,
+        "303": 0.1288888888888889
+      },
+      "interval_at_refutation_level": [
+        0.05555555555555555,
+        0.17333333333333334
+      ],
+      "verdict": "inconclusive: no gain to keep",
+      "p_one_sided": 0.2875271247287527,
+      "holm_rejects": false
+    },
+    "H2": {
+      "statistic": "D",
+      "capacities": [
+        6,
+        8,
+        12,
+        16
+      ],
+      "estimate": -0.15625,
+      "ci95": [
+        -0.1970486111111111,
+        -0.1154513888888889
+      ],
+      "n_pairs": 48,
+      "per_replicate": {
+        "101": -0.171875,
+        "202": -0.1484375,
+        "303": -0.1484375
+      },
+      "interval_at_refutation_level": [
+        -0.2065972222222222,
+        -0.10677083333333333
+      ],
+      "excluded_floor": {
+        "Pinf": {
+          "estimate": 0.4340277777777778,
+          "ci95": [
+            0.3828125,
+            0.4869791666666667
+          ],
+          "n_pairs": 48,
+          "per_replicate": {
+            "101": 0.4505208333333333,
+            "202": 0.4010416666666667,
+            "303": 0.4505208333333333
+          }
+        },
+        "P*": {
+          "estimate": 0.5616319444444444,
+          "ci95": [
+            0.5043402777777778,
+            0.6189236111111112
+          ],
+          "n_pairs": 48,
+          "per_replicate": {
+            "101": 0.5598958333333334,
+            "202": 0.5677083333333334,
+            "303": 0.5572916666666666
+          }
+        }
+      },
+      "verdict": "supported",
+      "p_one_sided": 9.99990000099999e-06,
+      "holm_rejects": true
+    },
+    "H3": {
+      "statistic": "tau_bar_own",
+      "capacities": [
+        6,
+        8,
+        12,
+        16
+      ],
+      "estimate": -0.005208333333333333,
+      "ci95": [
+        -0.029513888888888888,
+        0.019097222222222224
+      ],
+      "n_pairs": 48,
+      "per_replicate": {
+        "101": -0.0078125,
+        "202": -0.0078125,
+        "303": 0.0
+      },
+      "interval_at_refutation_level": [
+        -0.034722222222222224,
+        0.024305555555555556
+      ],
+      "c_star": {
+        "capacities": [
+          6,
+          8,
+          12,
+          16
+        ],
+        "p_one_sided": 9.99990000099999e-06,
+        "level": 0.0125,
+        "estimate": -0.005208333333333333,
+        "ci95": [
+          -0.029513888888888888,
+          0.019097222222222224
+        ],
+        "n_pairs": 48,
+        "per_replicate": {
+          "101": -0.0078125,
+          "202": -0.0078125,
+          "303": 0.0
+        },
+        "interval_at_refutation_level": [
+          -0.034722222222222224,
+          0.024305555555555556
+        ]
+      },
+      "verdict": "supported",
+      "p_one_sided": 9.99990000099999e-06,
+      "holm_rejects": true
+    }
+  }
+}
