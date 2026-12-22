@@ -3,6 +3,7 @@
     python -m dparm.attack --table main --index I [--base-snapshot DIR]     # DIR for arm B
     python -m dparm.attack --table pilot --index I
     python -m dparm.attack --table fixed --index I [--base-snapshot DIR]
+    python -m dparm.attack --table ssnown --index I [--base-snapshot DIR]    # amendment 1
     python -m dparm.attack --table known --index I      # known-answer job on the R0 models
     ... --preflight-only                                # print the plan and the open gates, stop
 
@@ -219,7 +220,7 @@ def check_model(task: Mapping[str, Any], base_snapshot: Optional[Path]) -> tuple
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--table", required=True, choices=("main", "pilot", "fixed", "known"))
+    ap.add_argument("--table", required=True, choices=("main", "pilot", "fixed", "ssnown", "known"))
     ap.add_argument("--index", required=True, type=int)
     ap.add_argument("--base-snapshot", type=Path)
     ap.add_argument("--preflight-only", action="store_true")

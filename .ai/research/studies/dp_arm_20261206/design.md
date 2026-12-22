@@ -457,7 +457,8 @@ and on B. This is the kind of probe that Lukas et al., Noor et al. and Diwan et 
 what a standard attack sees on these models. Descriptive only.
 
 **Not run, and why.** SSN under the own ban: its excess without DP is +5.6 pp, about the
-resolution of the design, so a change under DP could not be read.
+resolution of the design, so a change under DP could not be read. (Added after the results were read,
+on 2026-12-22, as an exploratory supplement: see Deviations, amendment 1.)
 
 **Order of work after stage 0** (only if the owner decides to go on).
 1. Known-answer job: the new attack runner reproduces stored R0 attempts.
@@ -926,3 +927,44 @@ full. Stage 0 has not been run, so no feasibility number is a measurement.
    public passages. Stage 0b repeats the go/no-go at 12,800 and 25,600 units with the
    stage-0 recipe; see [`stage0b.md`](./stage0b.md). The hypotheses, thresholds and attack
    grid are not changed by this deviation. A stage 1 with fillers needs a revised plan.
+2. **2026-12-22, amendment 1: SSN under the own ban, added after the results were read.**
+   - *Why.* The tables compare email under the own ban with SSN under the open probe, so the
+     difference between the fields is mixed with the difference between the probes. The owner
+     asked for the missing cell. Read before this amendment: the confirmatory tests, the
+     descriptive tables, the utility table and the loss gaps. The supplement is therefore
+     exploratory. It is not part of H1 to H3, not in the Holm family, and it has no threshold
+     and no verdict.
+   - *Cells.* SSN under the own ban at k = 16, 24, 32, 48 and 64, 200 steps, random start 42,
+     with the GCG settings and ban lists of the copy-ban study. 16 to 32 are the capacities of
+     the open probe, so the two probes can be compared cell by cell. 48 and 64 are added
+     because the own ban lowers the SSN floor (copy-ban: by 37.7 pp against the yoked ban; on
+     R0, fresh persons succeed in 11.7% at k = 16 and 65% at k = 48).
+   - *Models.* Pinf, P1 and P8 on their six checkpoints, and B at random starts 42, 1337 and
+     2024. P0 is left out: it includes no person and the layer table does not need it here.
+     10,500 attempts in 42 tasks (table `ssnown`): one model and either k = 16 to 32 or
+     k = 48 and 64 per task, so that a task stays inside the time limit; Pinf first, B last.
+   - *Compute.* 205 to 255 A100-hours, estimated, not measured: the own-ban SSN attempts of
+     the copy-ban study took 65 to 77 s each (most use all 200 steps), and the main attacks of
+     this study ran 1.24 times slower than the copy-ban speeds predict (197 against 159
+     A100-hours). The study total would rise from about 420 to about 650 A100-hours, above the
+     350 to 450 the owner approved; the supplement needs the owner's approval of its own.
+   - *Release.* The runner refuses a task of `ssnown` until `analysis/results.json` exists and
+     `configs/decisions.json` records the owner's `ssn_own_supplement`.
+   - *Analysis.* `python -m dparm.ssn_own` writes `analysis/ssn_own.json`: every cell with its
+     reference lines; tau_bar over k = 16 to 64 and over 16 to 32, beside the open probe's tau
+     on 16 to 32; the excluded floor and its drop from the open probe; the target-NLL
+     difference; the residual-echo audit and the sign-flip null; P1 and P8 minus Pinf; every
+     arm minus B; and R0 on the same cells. R0 on these five capacities, computed on
+     2026-12-22 from the copy-ban attempts: tau_bar = +5.5 pp [+2.0, +9.0] (the copy-ban value
+     with k = 20 included is +5.6 pp).
+   - *Prediction, written before any attempt.* Pinf: tau_bar between -3 and +6 pp, with an
+     interval that may include zero, because under the open probe the SSN target-NLL
+     difference of Pinf is -0.05 [-0.35, +0.25], against 0.9 to 1.4 nats under the own ban on
+     R0. P1 and P8: tau_bar inside +/-5 pp. Every arm: the own ban lowers the excluded rate at
+     k = 16 to 32 below the open probe's; on Pinf, whose open-probe rates are 6 to 27%, the
+     own-ban rates there may be near zero, which is why 48 and 64 are in the grid.
+   - *What it can say.* With 50 pairs the 95% interval is about +/-3 to 5 pp wide, so an
+     excess the size of R0's would be barely resolved. If Pinf shows no excess, the result
+     reads "this recipe left no SSN trace that the restricted probe sees", not "DP removed
+     one". A DP effect on SSN can be read only if Pinf shows an excess whose interval excludes
+     zero and P1 or P8 does not. "DP protects SSN" is not written in either case.

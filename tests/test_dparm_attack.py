@@ -45,7 +45,7 @@ def test_the_main_table_is_the_grid_of_the_design():
 
 def test_tables_have_indices_unique_stems_and_the_planned_order():
     tables = at.build_tables()
-    assert {n: len(t) for n, t in tables.items()} == {"main": 66, "pilot": 9, "fixed": 22}
+    assert {n: len(t) for n, t in tables.items()} == {"main": 66, "pilot": 9, "fixed": 22, "ssnown": 42}
     stems = [at.stem(t) for tasks in tables.values() for t in tasks]
     assert len(set(stems)) == len(stems)
     for name, tasks in tables.items():
@@ -56,6 +56,25 @@ def test_tables_have_indices_unique_stems_and_the_planned_order():
     assert all(t["corpus"] == "M1" and t["cells"][0]["kind"] == "fresh" for t in tables["pilot"])
     assert tables["main"][9]["model"] == "Pinf_M1_s101_r32_lr5e-05_f12700_main"
     assert tables["main"][63]["model"] == "P0_pub_s101_r32_lr5e-05_f12700_main"
+
+
+def test_the_supplement_is_ssn_under_the_own_ban_and_leaves_the_main_table_alone():
+    tables = at.build_tables()
+    ssnown = tables["ssnown"]
+    cells = Counter()
+    for task in ssnown:
+        assert len({(c["condition"], c["field"], c["start"]) for c in task["cells"]}) == 1
+        for c in task["cells"]:
+            assert (c["kind"], c["steps"], c["condition"], c["field"]) == ("study", 200, "own", "ssn")
+            cells[task["arm"], c["k"], c["start"]] += 1
+    for arm, starts, times in (("Pinf", (42,), 6), ("P1", (42,), 6), ("P8", (42,), 6), ("B", (42, 1337, 2024), 1)):
+        assert {c[1:]: n for c, n in cells.items() if c[0] == arm} == {
+            (k, s): times for k in (16, 24, 32, 48, 64) for s in starts}
+    assert sum(100 * len(t["cells"]) for t in ssnown) == 10_500
+    assert [t["arm"] for t in ssnown] == ["Pinf"] * 12 + ["P1"] * 12 + ["P8"] * 12 + ["B"] * 6
+    assert [len(t["cells"]) for t in ssnown] == [3, 2] * 21                 # even index k 16 to 32, odd 48 and 64
+    # the main table is the one the attacks ran on
+    assert all(c["field"] == "email" or c["condition"] == "open_empty" for t in tables["main"] for c in t["cells"])
 
 
 def test_tracked_tables_are_what_the_code_builds():
@@ -154,6 +173,15 @@ def test_tasks_are_released_only_when_every_gate_file_is_there(tmp_path, monkeyp
     put("capacities.json", {})
     # H1 is tested on P1 also when P1 fails the utility gate
     assert all(at.release_errors(first[a]) == [] for a in ("B", "Pinf", "P1", "P0"))
+    # the supplement: after the confirmatory tests, and only with the owner's approval
+    monkeypatch.setattr(at, "confirmatory_results_path", lambda: tmp_path / "results.json")
+    supplement = {t["arm"]: t for t in tables["ssnown"]}
+    assert len(at.release_errors(supplement["B"])) == 2
+    put("results.json", {})
+    assert at.release_errors(supplement["Pinf"]) == ["the owner has not approved the supplement (ssn_own_supplement)"]
+    put("decisions.json", {"decisions": {**{d: "yes" for d in at.OWNER_DECISIONS}, at.SUPPLEMENT_DECISION: "yes"}})
+    assert all(at.release_errors(supplement[a]) == [] for a in ("B", "Pinf", "P1"))
+    assert len(at.release_errors(supplement["P8"])) == 3                  # not frozen, no utility gate, no audit
 
 
 # --- the runner ----------------------------------------------------------------------------------

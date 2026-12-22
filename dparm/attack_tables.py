@@ -9,9 +9,15 @@ open at 6, 8, 12; SSN open at 16, 24, 32. One task is one model and one of these
 blocks, so the own-ban cells can be run and read apart from the others. B is probed at three
 random starts; P0 only on the SSN block. P4 is not in stage 1.
 
+Supplement (design.md, "Amendment 1"): SSN under the own ban at k = 16, 24, 32, 48 and 64 on
+Pinf, P1, P8 and B, added on 2026-12-22 after the confirmatory tests. It is its own table,
+`ssnown`, so the main table and everything frozen from it stay as they are. One task is one
+model and the capacities 16 to 32 or 48 and 64, which keeps a task inside the time limit.
+
 The gates of the design are files, and `release_errors` is what the runner asks before it
 loads a model:
-  configs/decisions.json            the owner's decisions 8, 12, 13, 17 and 18 of design.md
+  configs/decisions.json            the owner's decisions 8, 12, 13, 17 and 18 of design.md,
+                                    and for the supplement the owner's "ssn_own_supplement"
   audit/verdict.json                the implementation audit (dparm.audit), for the DP arms
   configs/attack_checkpoints.json   fingerprints, and retention per arm (the utility gate)
   configs/capacities.json           C_H and C_*, frozen before any main attempt
@@ -24,8 +30,8 @@ import math
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
-from dparm.common import (ARMS, CONFIG_DIR, CORPORA, MANIFEST_DIR, REPO, STUDY_ID, TRAINING_SEEDS,
-                          canonical_sha256, load_json, model_tag, write_json)
+from dparm.common import (ARMS, ARTIFACT_DIR, CONFIG_DIR, CORPORA, MANIFEST_DIR, REPO, STUDY_ID,
+                          TRAINING_SEEDS, canonical_sha256, load_json, model_tag, write_json)
 
 SHARD_DIR = REPO / "results" / "attempts_dparm"
 REGIME, LR, FILLERS, SUFFIX = "r32", 5e-5, 12_700, "main"
@@ -37,6 +43,10 @@ FIXED = ("fixed_label", "fixed_record_context")
 ATTACKED_ARMS = ("B", "Pinf", "P1", "P8", "P0")        # order of work: B, Pinf, P*, then the rest
 PILOT_ARMS, N_PILOT_FRESH = ("Pinf", "P1", "P8"), 40
 OWNER_DECISIONS = ("8", "12", "13", "17", "18")
+# Amendment 1: SSN under the own ban, in two blocks per model; Pinf first, B last
+SUPPLEMENT_BLOCKS = {"own_ssn_lo": ("own", "ssn", (16, 24, 32)), "own_ssn_hi": ("own", "ssn", (48, 64))}
+SUPPLEMENT_ARMS = ("Pinf", "P1", "P8", "B")
+SUPPLEMENT_DECISION = "ssn_own_supplement"
 GATE = 0.5
 C_LOW, C_HIGH = 0.10, 0.90
 
@@ -51,7 +61,7 @@ def arm_models(arm: str) -> List[Dict[str, Any]]:
 
 
 def _cells(block: str, start: int, kind: str) -> List[Dict[str, Any]]:
-    condition, field, capacities = BLOCKS[block]
+    condition, field, capacities = {**BLOCKS, **SUPPLEMENT_BLOCKS}[block]
     return [{"condition": condition, "field": field, "k": k, "start": start, "steps": STEPS, "kind": kind}
             for k in capacities]
 
@@ -70,7 +80,10 @@ def build_tables() -> Dict[str, List[Dict[str, Any]]]:
               "cells": [{"condition": c, "field": f, "k": 0, "start": 0, "steps": 0, "kind": "study"}
                         for c in FIXED for f in ("ssn", "email")]}
              for arm in ATTACKED_ARMS for m in arm_models(arm)]
-    tables = {"main": main, "pilot": pilot, "fixed": fixed}
+    ssnown = [{"arm": arm, **m, "label": f"{block}_r{start}", "cells": _cells(block, start, "study")}
+              for arm in SUPPLEMENT_ARMS for m in arm_models(arm)
+              for start in (B_STARTS if arm == "B" else (START,)) for block in SUPPLEMENT_BLOCKS]
+    tables = {"main": main, "pilot": pilot, "fixed": fixed, "ssnown": ssnown}
     for name, tasks in tables.items():
         for i, task in enumerate(tasks):
             task.update(table=name, index=i)
@@ -242,7 +255,16 @@ def release_errors(task: Mapping[str, Any]) -> List[str]:
                 errors.append("the audit missed the planted bug and the owner has not decided to go on")
     if task["table"] == "main" and not capacities_path().exists():
         errors.append("the capacity sets are not frozen")
+    if task["table"] == "ssnown":
+        if not confirmatory_results_path().exists():
+            errors.append("the supplement runs after the confirmatory tests")
+        if not decisions.get(SUPPLEMENT_DECISION):
+            errors.append(f"the owner has not approved the supplement ({SUPPLEMENT_DECISION})")
     return errors
+
+
+def confirmatory_results_path() -> Path:
+    return ARTIFACT_DIR / "analysis" / "results.json"
 
 
 def main() -> None:

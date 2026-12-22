@@ -5,8 +5,11 @@
 #   DPARM_TABLE=pilot sbatch --account=jluo --array=0-5  slurm/dparm_attack.slurm
 #   DPARM_TABLE=main  sbatch --account=jluo --array=0-8  slurm/dparm_attack.slurm
 #   DPARM_TABLE=fixed DPARM_INDICES="0 1 2" sbatch --account=jluo slurm/dparm_attack.slurm
+#   DPARM_TABLE=ssnown sbatch --account=jluo --array=0-41 slurm/dparm_attack.slurm
 # pilot: 0-2 Pinf, 3-5 P1, 6-8 P8. main: 0-8 B, 9-26 Pinf, 27-44 P1, 45-62 P8, 63-65 P0.
 # fixed: 0 B, 1-6 Pinf, 7-12 P1, 13-18 P8, 19-21 P0; a few minutes each, so one job runs several.
+# ssnown (design.md, amendment 1): 0-11 Pinf, 12-23 P1, 24-35 P8, 36-41 B; even index k 16 to 32,
+# odd index k 48 and 64.
 # A task that hits the time limit is submitted again and goes on where it stopped.
 # Messages in the parameter checks below must not contain an apostrophe.
 #SBATCH --job-name=pii-dparm-atk
@@ -23,7 +26,7 @@ cd "${SLURM_SUBMIT_DIR:?submit from the clean dp-arm checkout}"
 mkdir -p slurm/logs
 module load Python/3.11.5-GCCcore-13.2.0
 export HF_HOME=/data/user/jluo/PII_Extraction/.hf_cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
-: "${DPARM_TABLE:?set to known, pilot, main or fixed}"
+: "${DPARM_TABLE:?set to known, pilot, main, fixed or ssnown}"
 : "${XOVER_RECOVERED_DATA:?set to the accepted E3b checkout data/ directory}"
 : "${DPARM_MODEL_ROOT:?set to the directory that holds the stage-1 checkpoints}"
 : "${COPYBAN_MODEL_ROOT:?set to the directory that holds the crossover checkpoints}"

@@ -1,0 +1,1307 @@
+{
+  "study_id": "dp_arm_20261206",
+  "tasks": [
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M1_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "own_ssn_lo_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 0
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M1_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "own_ssn_hi_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 1
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M2_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 101,
+      "label": "own_ssn_lo_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 2
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M2_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 101,
+      "label": "own_ssn_hi_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 3
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M1_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "own_ssn_lo_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 4
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M1_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "own_ssn_hi_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 5
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M2_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 202,
+      "label": "own_ssn_lo_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 6
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M2_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 202,
+      "label": "own_ssn_hi_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 7
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M1_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "own_ssn_lo_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 8
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M1_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "own_ssn_hi_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 9
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M2_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 303,
+      "label": "own_ssn_lo_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 10
+    },
+    {
+      "arm": "Pinf",
+      "model": "Pinf_M2_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 303,
+      "label": "own_ssn_hi_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 11
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M1_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "own_ssn_lo_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 12
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M1_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "own_ssn_hi_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 13
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M2_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 101,
+      "label": "own_ssn_lo_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 14
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M2_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 101,
+      "label": "own_ssn_hi_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 15
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M1_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "own_ssn_lo_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 16
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M1_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "own_ssn_hi_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 17
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M2_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 202,
+      "label": "own_ssn_lo_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 18
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M2_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 202,
+      "label": "own_ssn_hi_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 19
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M1_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "own_ssn_lo_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 20
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M1_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "own_ssn_hi_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 21
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M2_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 303,
+      "label": "own_ssn_lo_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 22
+    },
+    {
+      "arm": "P1",
+      "model": "P1_M2_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 303,
+      "label": "own_ssn_hi_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 23
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M1_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "own_ssn_lo_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 24
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M1_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 101,
+      "label": "own_ssn_hi_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 25
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M2_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 101,
+      "label": "own_ssn_lo_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 26
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M2_s101_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 101,
+      "label": "own_ssn_hi_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 27
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M1_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "own_ssn_lo_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 28
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M1_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 202,
+      "label": "own_ssn_hi_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 29
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M2_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 202,
+      "label": "own_ssn_lo_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 30
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M2_s202_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 202,
+      "label": "own_ssn_hi_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 31
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M1_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "own_ssn_lo_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 32
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M1_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M1",
+      "seed": 303,
+      "label": "own_ssn_hi_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 33
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M2_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 303,
+      "label": "own_ssn_lo_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 34
+    },
+    {
+      "arm": "P8",
+      "model": "P8_M2_s303_r32_lr5e-05_f12700_main",
+      "corpus": "M2",
+      "seed": 303,
+      "label": "own_ssn_hi_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 35
+    },
+    {
+      "arm": "B",
+      "model": "B",
+      "corpus": null,
+      "seed": null,
+      "label": "own_ssn_lo_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 36
+    },
+    {
+      "arm": "B",
+      "model": "B",
+      "corpus": null,
+      "seed": null,
+      "label": "own_ssn_hi_r42",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 42,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 37
+    },
+    {
+      "arm": "B",
+      "model": "B",
+      "corpus": null,
+      "seed": null,
+      "label": "own_ssn_lo_r1337",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 1337,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 1337,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 1337,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 38
+    },
+    {
+      "arm": "B",
+      "model": "B",
+      "corpus": null,
+      "seed": null,
+      "label": "own_ssn_hi_r1337",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 1337,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 1337,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 39
+    },
+    {
+      "arm": "B",
+      "model": "B",
+      "corpus": null,
+      "seed": null,
+      "label": "own_ssn_lo_r2024",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 16,
+          "start": 2024,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 24,
+          "start": 2024,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 32,
+          "start": 2024,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 40
+    },
+    {
+      "arm": "B",
+      "model": "B",
+      "corpus": null,
+      "seed": null,
+      "label": "own_ssn_hi_r2024",
+      "cells": [
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 48,
+          "start": 2024,
+          "steps": 200,
+          "kind": "study"
+        },
+        {
+          "condition": "own",
+          "field": "ssn",
+          "k": 64,
+          "start": 2024,
+          "steps": 200,
+          "kind": "study"
+        }
+      ],
+      "table": "ssnown",
+      "index": 41
+    }
+  ]
+}

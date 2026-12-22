@@ -257,3 +257,31 @@ def test_order_of_reading(tmp_path, monkeypatch):
 def test_owner_decisions_are_recorded():
     doc = common.load_json(common.CONFIG_DIR / "decisions.json")["decisions"]
     assert all(doc.get(d) for d in at.OWNER_DECISIONS) and "audit_without_power" not in doc
+
+
+# --- amendment 1: SSN under the own ban --------------------------------------------------------------
+def test_the_supplement_reports_the_simulated_excess_against_pinf_base_and_the_open_probe():
+    from dparm import ssn_own
+
+    def own(arm, floor, excess=lambda f, k: 0.0):
+        return pd.concat([da.crossover_frame(simulate(t, floor, excess), arm, t["seed"]) for t in ssn_own.tasks_of(arm)],
+                         ignore_index=True)
+    floor = lambda f, k: {16: 0.05, 24: 0.15, 32: 0.3, 48: 0.5, 64: 0.55}[k]        # noqa: E731
+    blocks = {"Pinf": own("Pinf", floor, lambda f, k: 0.1), "P1": own("P1", floor), "B": own("B", lambda f, k: 0.02)}
+    opened = {arm: block(arm, "open_ssn", lambda f, k: 0.6) for arm in blocks}
+    doc = ssn_own.summarize(blocks, opened, TARGETS, n_boot=BOOT)
+    pairs, _ = da.field_pairs("ssn", TARGETS, 10)
+    assert ssn_own.CAPS == (16, 24, 32, 48, 64) and ssn_own.SHARED == (16, 24, 32)
+    raw = pd.concat([simulate(t, floor, lambda f, k: 0.1) for t in ssn_own.tasks_of("Pinf")]).merge(pairs, on="person_id")
+    want = (raw[raw.target_membership == "trained"].exact_match.mean()
+            - raw[raw.target_membership == "control"].exact_match.mean())
+    tau = doc["tau_bar_own_ssn"]
+    assert tau["Pinf"]["full_grid"]["estimate"] == pytest.approx(want, abs=1e-12)
+    assert 0.05 < want < 0.15 and abs(tau["P1"]["full_grid"]["estimate"]) < 0.05
+    assert doc["against_pinf"]["P1"]["estimate"] == pytest.approx(tau["P1"]["full_grid"]["estimate"] - want, abs=1e-12)
+    assert set(tau) == {"Pinf", "P1"} and "B" in doc["arms"]                  # B has no excess to report
+    assert doc["floor_drop_own_minus_open"]["P1"]["estimate"] < -0.3
+    assert doc["against_base"]["P1"]["excluded_minus_base"]["estimate"] > 0.2
+    assert tau["Pinf"]["target_nll_included_minus_excluded"]["estimate"] < 0
+    assert "residual_echo" in tau["P1"] and tau["P1"]["open_probe_same_capacities"]["n_pairs"] == len(pairs.pair.unique())
+
