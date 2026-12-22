@@ -8,6 +8,11 @@
   "12": "All rules changed by the reviews are confirmed as written in design.md.",
   "13": "All additions are adopted: the arm P0, the fixed prompts, the gradient-canary check with a planted-bug control.",
   "17": "Both wording gates use the 95% interval. The near-zero gate is kept although it may be unattainable.",
-  "18": "The owner declined to record a prediction."
+  "18": "The owner declined to record a prediction.",
+  "ssn_own_supplement": "Amendment 1 approved on 2026-12-22: all 42 tasks of the table ssnown (Pinf, P1, P8 and B), about 205 to 255 A100-hours, after the confirmatory tests and the descriptive tables were read."
+ },
+ "amendment_1": {
+  "date": "2026-12-22",
+  "owner_words": "\u63d0\u4ea4\u5168\u90e8 42 \u4e2a"
  }
 }
