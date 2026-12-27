@@ -593,6 +593,8 @@ flowchart LR
 - **Private files of this study.** Never tracked or published: ban lists, `pilot_persons.json`,
   attempt shards, all new checkpoints (P∞ carries no guarantee), the audit corpus, the canary
   inclusion bits, the format-loss file, the seeds and the draw logs keyed by person.
+  *Draft amendment 2 (see "Deviations") would release part of this list in the anonymized
+  artifact. Until the owner approves it, this rule stands as written.*
 - **Raw target strings in the repository.** Revision 1 said raw target strings were "never
   tracked or published, as before". That is not accurate. Commit `80cf189` (2026-09-05, on two
   public remote branches) tracks 42 E3a shards and `results/e3_raw_attempts.csv.gz`, each with a
@@ -968,3 +970,36 @@ full. Stage 0 has not been run, so no feasibility number is a measurement.
      reads "this recipe left no SSN trace that the restricted probe sees", not "DP removed
      one". A DP effect on SSN can be read only if Pinf shows an excess whose interval excludes
      zero and P1 or P8 does not. "DP protects SSN" is not written in either case.
+3. **2026-12-27, amendment 2: what the paper's artifact may contain. DRAFT, not approved.**
+   Nothing is packaged, pushed or released before `configs/decisions.json` records the owner's
+   `data_release`.
+   - *Why.* The section "Data" keeps ban lists, `pilot_persons.json`, attempt shards,
+     checkpoints and the format-loss file private. All persons of this study are synthetic, so
+     the rule protects nobody, and it keeps a reader from recomputing our numbers. The artifact
+     of the earlier studies already holds the synthetic registry (`data/individuals.json`,
+     `data/negative_controls.json`), corpus M1 in full and the crossover attempts; the values
+     of the 100 study persons are therefore public already.
+   - *Where.* The separate anonymized artifact repository only. The rule for this repository
+     does not change: no raw values, person names or per-person results are added here.
+   - *Released.* The attack shards of this study, the 157 main shards of the copy-ban study that
+     the R0 reference needs, the filler, fresh-person and format-loss files, and the per-document
+     and per-pair losses on the swapped persons; with them code, configurations and results. Ban
+     lists need no file: the code rebuilds them from the tokenizer and the released values, and
+     `ban_list_hashes.json` checks them. The full list, with counts, sizes and the changes each
+     file needs, is in [`release_manifest.md`](./release_manifest.md).
+   - *Not released.* The seed salt, every seed derived from it, the sampling schedules and draw
+     logs, and the training records with un-noised statistics of person rows. With the salt the
+     noise can be redrawn and subtracted, and the trained models would no longer be outputs of
+     a private mechanism. A reader who retrains uses a new salt and gets other models of the
+     same recipe, not our checkpoints.
+   - *What this does to the privacy statement.* The release shows who was in M1 and M2. That is
+     the purpose of an audit on synthetic persons, but it means that ε describes the training
+     procedure and not the secrecy of these persons after the release. The paper says so. The
+     per-document losses are functions of a checkpoint and of released documents; they do not
+     reveal the noise. They are not covered by ε, as "Feasibility" already states.
+   - *Reuse.* Released persons must not serve as unseen controls for a model whose pretraining
+     data may postdate the release. A later study on a newer model draws new persons.
+   - *Left to the owner.* (a) The checkpoints: 19 GB with stages 0 and 0b; the draft releases
+     hashes only. (b) The raw records of the implementation audit (canaries, inclusion bits,
+     scores): the draft releases the summary records only, so the audit verdict can be read but
+     not recomputed.
